@@ -1,6 +1,6 @@
 package ru.selezneva.nftables;
 
-import javax.swing.*;
+import ru.selezneva.nftables.View.MainFrame;
 
 public class GUIConctructor implements Runnable{
     @Override
