@@ -1,26 +1,27 @@
 package ru.selezneva.nftables.View;
 
+import ru.selezneva.nftables.PanelSwitcher;
+
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.text.ParseException;
 
-public class MainFrame extends JFrame {
-
-    private CardLayout cardLayout;
-    private JPanel cardPanel;
+public  class MainFrame extends JFrame {
+    private final PanelSwitcher panelSwitcher= PanelSwitcher.get();
     JPanel showPanel;
-    public MainFrame() {
+    public MainFrame() throws ParseException {
         super("NFTables GUI Manager");
-        cardLayout = new CardLayout();
-        cardPanel = new JPanel(cardLayout);
         createShowPanel();
-        setLayout(cardLayout);
-        cardPanel.add(showPanel,"show");
-        cardPanel.add(new RuleBuilderPanel(),"builder");
-        add(cardPanel, BorderLayout.CENTER);
-        cardLayout.show(cardPanel,"builder");
+        setLayout(new BorderLayout());
+        panelSwitcher.addWhatToSwitch(showPanel,"show");
+        panelSwitcher.addWhatToSwitch(new RuleBuilderPanel(),"builder");
+        add(panelSwitcher, BorderLayout.CENTER);
+
+       panelSwitcher.switchIt("builder");
 
 
-        setSize(new Dimension(500, 500));
+        setSize(new Dimension(800, 500));
         setDefaultLookAndFeelDecorated(true);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setVisible(true);
@@ -29,10 +30,19 @@ public class MainFrame extends JFrame {
 
     }
 
+    private void initListeners()
+    {
+
+    }
+
     private JMenuBar createUpMenu() {
         JMenuBar jMenu = new JMenuBar();
         JMenu filе = new JMenu("Файл");
         JMenuItem addRule = new JMenuItem("Создать");
+        addRule.addActionListener((ActionEvent e)->{
+            if(e.getSource().equals(addRule)){
+             panelSwitcher.switchIt("builder");}
+        });
         JMenuItem editRule = new JMenuItem("Редактировать");
         JMenuItem deleteRule = new JMenuItem("Удалить");
         JMenuItem addTable = new JMenuItem("Создать");
@@ -90,9 +100,6 @@ public class MainFrame extends JFrame {
         showPanel.add(splitPane, BorderLayout.CENTER);
     }
 
-    public void showPanel(String panelName) {
-        cardLayout.show(cardPanel, panelName);
-    }
 
 
 
