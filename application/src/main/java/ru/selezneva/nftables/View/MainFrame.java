@@ -21,7 +21,7 @@ public  class MainFrame extends JFrame {
        panelSwitcher.switchIt("builder");
 
 
-        setSize(new Dimension(800, 500));
+        setSize(new Dimension(1200, 1000));
         setDefaultLookAndFeelDecorated(true);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setVisible(true);
