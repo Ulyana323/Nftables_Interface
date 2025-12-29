@@ -1,4 +1,4 @@
-package ru.selezneva.nftables.View;
+package ru.selezneva.nftables.View.Frame;
 
 import ru.selezneva.nftables.View.Panel.PanelCreator;
 import ru.selezneva.nftables.View.Panel.PanelType;
@@ -15,19 +15,13 @@ public class RuleBuilderFrame extends JFrame {
 
     public RuleBuilderFrame() throws ParseException {
 
-//        sections.addTab("таблица", ruleBuilderPanel.createTablePanel());
-//        sections.addTab("сетевой уровень", ruleBuilderPanel.createNetCriteriaPanel());
-//        sections.addTab("транспортный уровень", ruleBuilderPanel.createTransportCriteriaPanel());
-//        sections.addTab("канальный уровень", ruleBuilderPanel.createChanneCriteriaPanel());
-//        sections.addTab("состояние", ruleBuilderPanel.createStatePanel());
-//        sections.addTab("вердикт", ruleBuilderPanel.createVerdictPanel());
         for (int i = 0; i < labels.length; i++) {
             sections.addTab(labels[i], ruleBuilderPanel.createPanel(PanelType.values()[i]));
         }
         getContentPane().add(sections);
         setDefaultLookAndFeelDecorated(true);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setSize(600, 600);
+        setSize(600, 400);
         setVisible(true);
     }
 }

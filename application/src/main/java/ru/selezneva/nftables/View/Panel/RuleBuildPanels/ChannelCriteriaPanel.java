@@ -17,14 +17,13 @@ public class ChannelCriteriaPanel extends BasePanel {
     public ChannelCriteriaPanel() throws ParseException {
         setLayout(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
-        gbc.fill = GridBagConstraints.HORIZONTAL;
-        gbc.insets = new Insets(3, 3, 3, 3);
-        gbc.weightx = 1.0;
-        int row = 0;
+        gbc.fill = GridBagConstraints.BOTH;
+        gbc.insets = new Insets(5, 3, 5, 3);
+        gbc.weightx = 0.1;
 
         // MAC адрес источника
         gbc.gridx = 0;
-        gbc.gridy = row;
+        gbc.gridy = 0;
         gbc.anchor = GridBagConstraints.EAST;
         add(new JCheckBox("MAC адрес источника:"), gbc);
 
@@ -33,12 +32,11 @@ public class ChannelCriteriaPanel extends BasePanel {
         gbc.anchor = GridBagConstraints.WEST;
         sMAc.setColumns(20);
         add(sMAc, gbc);
-        row++;
 
         // MAC адрес назначения
         gbc.gridwidth = 1;
         gbc.gridx = 0;
-        gbc.gridy = row;
+        gbc.gridy += 1;
         gbc.anchor = GridBagConstraints.EAST;
         add(new JCheckBox("MAC адрес назначения:"), gbc);
 
@@ -47,20 +45,20 @@ public class ChannelCriteriaPanel extends BasePanel {
         gbc.anchor = GridBagConstraints.WEST;
         dMac.setColumns(20);
         add(dMac, gbc);
-        row++;
+
 
         // Заголовок ARP
         gbc.gridx = 0;
-        gbc.gridy = row;
+        gbc.gridy += 1;
         gbc.gridwidth = 4;
         gbc.anchor = GridBagConstraints.CENTER;
         add(new JLabel("Для ARP:"), gbc);
-        row++;
+
 
         // Операция ARP
         gbc.gridwidth = 1;
         gbc.gridx = 0;
-        gbc.gridy = row;
+        gbc.gridy += 1;
         gbc.anchor = GridBagConstraints.EAST;
         add(new JCheckBox("Операция"), gbc);
 
@@ -69,12 +67,11 @@ public class ChannelCriteriaPanel extends BasePanel {
         gbc.anchor = GridBagConstraints.WEST;
         opCombo.setPreferredSize(new Dimension(150, 25));
         add(opCombo, gbc);
-        row++;
 
         // IP отправителя ARP
         gbc.gridwidth = 1;
         gbc.gridx = 0;
-        gbc.gridy = row;
+        gbc.gridy += 1;
         gbc.anchor = GridBagConstraints.EAST;
         add(new JCheckBox("IP отправителя"), gbc);
 

@@ -1,6 +1,6 @@
 package ru.selezneva.nftables;
 
-import ru.selezneva.nftables.View.MainFrame;
+import ru.selezneva.nftables.View.Frame.MainFrame;
 
 import java.text.ParseException;
 

@@ -1,6 +1,8 @@
-package ru.selezneva.nftables.View;
+package ru.selezneva.nftables.View.Frame;
 
+import ru.selezneva.nftables.View.LeftShowPanel;
 import ru.selezneva.nftables.View.Panel.PanelSwitcher;
+import ru.selezneva.nftables.View.RightShowPanel;
 
 import javax.swing.*;
 import java.awt.*;
