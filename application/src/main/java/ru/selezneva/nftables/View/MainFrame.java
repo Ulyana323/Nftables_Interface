@@ -1,6 +1,6 @@
 package ru.selezneva.nftables.View;
 
-import ru.selezneva.nftables.PanelSwitcher;
+import ru.selezneva.nftables.View.Panel.PanelSwitcher;
 
 import javax.swing.*;
 import java.awt.*;
@@ -15,7 +15,7 @@ public  class MainFrame extends JFrame {
         createShowPanel();
         setLayout(new BorderLayout());
         panelSwitcher.addWhatToSwitch(showPanel,"show");
-        panelSwitcher.addWhatToSwitch(new RuleBuilderPanel(),"builder");
+       // panelSwitcher.addWhatToSwitch(,"builder");
         add(panelSwitcher, BorderLayout.CENTER);
 
        panelSwitcher.switchIt("builder");
@@ -24,10 +24,9 @@ public  class MainFrame extends JFrame {
         setSize(new Dimension(1200, 1000));
         setDefaultLookAndFeelDecorated(true);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setVisible(true);
+        setVisible(false);
         setJMenuBar(createUpMenu());
-
-
+        RuleBuilderFrame ruleBuilderFrame=new RuleBuilderFrame();
     }
 
     private void initListeners()

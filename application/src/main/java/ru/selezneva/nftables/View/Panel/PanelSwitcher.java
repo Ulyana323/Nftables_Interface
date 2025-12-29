@@ -1,10 +1,9 @@
-package ru.selezneva.nftables;
+package ru.selezneva.nftables.View.Panel;
+
+import ru.selezneva.nftables.Switch;
 
 import javax.swing.*;
 import java.awt.*;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 
 public final class PanelSwitcher extends JPanel implements Switch {
     private final CardLayout cardLayout = new CardLayout();
