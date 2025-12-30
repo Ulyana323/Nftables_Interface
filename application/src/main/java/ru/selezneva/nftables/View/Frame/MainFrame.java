@@ -28,7 +28,8 @@ public  class MainFrame extends JFrame {
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setVisible(false);
         setJMenuBar(createUpMenu());
-        RuleBuilderFrame ruleBuilderFrame=new RuleBuilderFrame();
+       // RuleBuilderFrame ruleBuilderFrame=new RuleBuilderFrame();
+        AuthorizationFrame authorizationFrame= new AuthorizationFrame();
     }
 
     private void initListeners()

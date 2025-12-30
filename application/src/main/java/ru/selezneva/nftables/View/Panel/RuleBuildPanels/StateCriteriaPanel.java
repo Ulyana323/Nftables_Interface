@@ -18,12 +18,13 @@ public class StateCriteriaPanel extends BasePanel {
     private String[] states = {"established", "new"};
 
     JCheckBox state = new JCheckBox("Состояние:");
+    JCheckBox direction = new JCheckBox("Направление:");
 
     public StateCriteriaPanel() {
         setLayout(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.fill = GridBagConstraints.BOTH;
-        gbc.ipady=0;
+        gbc.ipady = 0;
         gbc.insets = new Insets(3, 3, 3, 3);
         gbc.weightx = 1.0;
 
@@ -33,17 +34,27 @@ public class StateCriteriaPanel extends BasePanel {
         gbc.anchor = GridBagConstraints.EAST;
         add(state, gbc);
 
-        // Чекбоксы состояний
-        gbc.gridx = 0;
-        gbc.gridy += 1;
-        gbc.gridwidth = 1;
-        gbc.gridx += 1;
+
+        // Чекбоксы состояний (размещаем справа от заголовка)
+        gbc.gridx = 1;
+        gbc.gridy = 0;
+        gbc.gridwidth = 2;
         gbc.anchor = GridBagConstraints.WEST;
-        for (int i = 0; i < states.length; i++) {
-            gbc.gridy += 1;
-            stateCheck.add(new JCheckBox(states[i]));
-            add(stateCheck.get(i), gbc);
+
+        // Создаем панель для состояний
+        JPanel statesPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
+        for (String stateName : states) {
+            JCheckBox cb = new JCheckBox(stateName);
+            stateCheck.add(cb);
+            Component add = statesPanel.add(cb);
+            state.addItemListener(e -> {
+                boolean enabled = state.isSelected();
+                cb.setEnabled(enabled);
+                if (!enabled) cb.setSelected(false);
+            });
+            cb.setEnabled(state.isSelected());
         }
+        add(statesPanel, gbc);
 
         gbc.gridy += 1;
         gbc.gridwidth = 4;
@@ -56,7 +67,7 @@ public class StateCriteriaPanel extends BasePanel {
         gbc.gridx = 0;
         gbc.gridy += 1;
         gbc.anchor = GridBagConstraints.EAST;
-        add(new JCheckBox("Направление:"), gbc);
+        add(direction, gbc);
 
         gbc.gridx = 1;
         gbc.gridwidth = 2;
@@ -64,6 +75,17 @@ public class StateCriteriaPanel extends BasePanel {
 
         bg.add(s);
         bg.add(d);
+        direction.addItemListener(e -> {
+            boolean enabled = direction.isSelected();
+            s.setEnabled(enabled);
+            d.setEnabled(enabled);
+            if (!enabled) {
+                s.setSelected(false);
+                d.setSelected(false);
+            }
+        });
+        s.setEnabled(direction.isSelected());
+        d.setEnabled(direction.isSelected());
         directionPanel.add(s);
         directionPanel.add(d);
         add(directionPanel, gbc);

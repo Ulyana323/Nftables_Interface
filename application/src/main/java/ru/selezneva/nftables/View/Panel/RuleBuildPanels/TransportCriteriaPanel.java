@@ -11,7 +11,7 @@ import java.util.List;
 
 public class TransportCriteriaPanel extends BasePanel {
     private String[] tcpFlags = {"syn", "ack", "rst", "psh", "ecn", "cwr"};
-    private String[] protocols = {"tcp", "udp", "icmp", "любой"};
+    private String[] protocols = {"tcp", "udp", "icmp"};
     List<JRadioButton> protocolCheck = new LinkedList<>();
     List<JCheckBox> flagsCheck = new LinkedList<>();
     JCheckBox ICMPType = new JCheckBox("Тип");
@@ -45,7 +45,8 @@ public class TransportCriteriaPanel extends BasePanel {
             protocolCheck.add(new JRadioButton(s));
         }
         for (int i = 0; i < protocols.length; i++) {
-            gbc.gridx = i;
+            gbc.gridwidth = 1;
+            gbc.gridx = i + 1;
             add(protocolCheck.get(i), gbc);
         }
         gbc.gridy += 1;
@@ -113,7 +114,7 @@ public class TransportCriteriaPanel extends BasePanel {
         gbc.fill = GridBagConstraints.HORIZONTAL;
 
         for (String flag : tcpFlags) {
-            JCheckBox j= new JCheckBox(flag);
+            JCheckBox j = new JCheckBox(flag);
             flagsCheck.add(j);
             flagsPanel.add(j);
         }
