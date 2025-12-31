@@ -19,7 +19,7 @@ public final class PanelSwitcher extends JPanel implements Switch {
     }
 
     @Override
-    public void addWhatToSwitch(JComponent jPanel, String name) {
+    public void addWhatToSwitch(Component jPanel, String name) {
         add(jPanel,name);
     }
     private static class Holder {

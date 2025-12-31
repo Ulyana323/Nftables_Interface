@@ -5,5 +5,5 @@ import java.awt.*;
 
 public interface Switch {
     void switchIt(String name);
-    void addWhatToSwitch(JComponent jPanel,String name);
+    void addWhatToSwitch(Component component,String name);
 }

@@ -1,35 +1,36 @@
 package ru.selezneva.nftables.View.Frame;
 
-import ru.selezneva.nftables.View.LeftShowPanel;
 import ru.selezneva.nftables.View.Panel.PanelSwitcher;
-import ru.selezneva.nftables.View.RightShowPanel;
+import ru.selezneva.nftables.View.Panel.ShowPanel.ShowPanel;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.text.ParseException;
 
-public  class MainFrame extends JFrame {
+public  class MainFrame extends BaseFrame {
     private final PanelSwitcher panelSwitcher= PanelSwitcher.get();
-    JPanel showPanel;
+    private final FrameSwitcher frameSwitcher=FrameSwitcher.get();
+    JPanel showPanel = new ShowPanel();
+    JFrame buildRules= new RuleBuilderFrame();
+    JFrame auth = new AuthorizationFrame();
     public MainFrame() throws ParseException {
         super("NFTables GUI Manager");
-        createShowPanel();
         setLayout(new BorderLayout());
         panelSwitcher.addWhatToSwitch(showPanel,"show");
-       // panelSwitcher.addWhatToSwitch(,"builder");
+        frameSwitcher.addWhatToSwitch(buildRules,"builder");
+        frameSwitcher.addWhatToSwitch(auth,"auth");
         add(panelSwitcher, BorderLayout.CENTER);
+       panelSwitcher.switchIt("show");
+       frameSwitcher.switchIt("auth");
+       frameSwitcher.switchIt("builder");
 
-       panelSwitcher.switchIt("builder");
 
-
-        setSize(new Dimension(1200, 1000));
+        setSize(new Dimension(500, 300));
         setDefaultLookAndFeelDecorated(true);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setVisible(false);
+        setVisible(true);
         setJMenuBar(createUpMenu());
-       // RuleBuilderFrame ruleBuilderFrame=new RuleBuilderFrame();
-        AuthorizationFrame authorizationFrame= new AuthorizationFrame();
     }
 
     private void initListeners()
@@ -82,28 +83,5 @@ public  class MainFrame extends JFrame {
 
         return jMenu;
     }
-
-
-    private void createShowPanel() {
-        showPanel = new JPanel();
-        RightShowPanel rightShowPanel = new RightShowPanel();
-        LeftShowPanel leftShowPanel = new LeftShowPanel();
-
-        showPanel.setLayout(new BorderLayout());
-
-        JSplitPane splitPane = new JSplitPane(
-                JSplitPane.HORIZONTAL_SPLIT,
-                leftShowPanel,
-                rightShowPanel
-        );
-        splitPane.setDividerLocation(100); // Начальная позиция разделителя
-        splitPane.setOneTouchExpandable(true); // Кнопки для быстрого расширения
-
-        showPanel.add(splitPane, BorderLayout.CENTER);
-    }
-
-
-
-
 
 }

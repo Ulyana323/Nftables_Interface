@@ -8,17 +8,20 @@ import java.util.LinkedList;
 import java.util.List;
 
 public class StateCriteriaPanel extends BasePanel {
-    JPanel statePanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
     JPanel directionPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
     ButtonGroup bg = new ButtonGroup();
     JRadioButton s = new JRadioButton("Исходное");
     JRadioButton d = new JRadioButton("Ответное");
     List<JCheckBox> stateCheck = new LinkedList<>();
     List<JCheckBox> directionCheck = new LinkedList<>();
-    private String[] states = {"established", "new"};
+
+    JTextField TTL = new JTextField(10);
+
+    private String[] states = {" Установленное (established)", "Новое (new)", "Cвязанное (related)","Неккоректное (invalid)"};
 
     JCheckBox state = new JCheckBox("Состояние:");
     JCheckBox direction = new JCheckBox("Направление:");
+    JCheckBox time = new JCheckBox( "Время жизни:");
 
     public StateCriteriaPanel() {
         setLayout(new GridBagLayout());
@@ -42,7 +45,8 @@ public class StateCriteriaPanel extends BasePanel {
         gbc.anchor = GridBagConstraints.WEST;
 
         // Создаем панель для состояний
-        JPanel statesPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
+        JPanel statesPanel = new JPanel();
+        statesPanel.setLayout(new BoxLayout(statesPanel,BoxLayout.Y_AXIS));
         for (String stateName : states) {
             JCheckBox cb = new JCheckBox(stateName);
             stateCheck.add(cb);
@@ -89,6 +93,19 @@ public class StateCriteriaPanel extends BasePanel {
         directionPanel.add(s);
         directionPanel.add(d);
         add(directionPanel, gbc);
+
+        gbc.gridy+=1;
+        gbc.gridx=0;
+        gbc.fill=GridBagConstraints.VERTICAL;
+        add(time,gbc);
+        gbc.gridx=1;
+        add(TTL,gbc);
+
+        time.addItemListener(e->{
+            TTL.setEnabled(time.isSelected());
+        });
+        TTL.setEnabled(time.isSelected());
+
 
         setBorder(BorderFactory.createTitledBorder("Состояние (contrack)"));
     }
