@@ -20,8 +20,6 @@ public class RuleBuilderFrame extends BaseFrame {
             sections.addTab(labels[i], ruleBuilderPanel.createPanel(PanelType.values()[i]));
         }
         getContentPane().add(sections);
-        setDefaultLookAndFeelDecorated(true);
-        setDefaultCloseOperation(EXIT_ON_CLOSE);
         setSize(600, 400);
     }
 }
