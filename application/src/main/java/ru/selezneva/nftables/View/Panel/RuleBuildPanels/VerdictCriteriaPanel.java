@@ -1,9 +1,11 @@
 package ru.selezneva.nftables.View.Panel.RuleBuildPanels;
 
 import ru.selezneva.nftables.View.Panel.BasePanel;
+import ru.selezneva.nftables.View.utill.PanelUtill;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.Collections;
 
 public class VerdictCriteriaPanel extends BasePanel {
     private String[] states = {"established", "new"};
@@ -14,7 +16,9 @@ public class VerdictCriteriaPanel extends BasePanel {
     ButtonGroup btg = new ButtonGroup();
     JComboBox<String> chainCheck = new JComboBox<>(chains);
     JTextField prefix = new JTextField();
-    JCheckBox logLevel = new JCheckBox("Уровень логирования:");
+    JCheckBox logLevelCheckBox = new JCheckBox("Уровень логирования:");
+    JCheckBox logPrefxCheckBox = new JCheckBox("Префикс лога:");
+    JCheckBox toChainCheckBox = new JCheckBox("Перейти к цепочке:");
 
     public VerdictCriteriaPanel(){
        setLayout(new GridBagLayout());
@@ -44,13 +48,14 @@ public class VerdictCriteriaPanel extends BasePanel {
         constraints.gridx = 0;
         constraints.gridy = row;
         constraints.anchor = GridBagConstraints.EAST;
-        add(new JLabel("Перейти к цепочке:"), constraints);
+        add(toChainCheckBox, constraints);
 
         constraints.gridx = 1;
         constraints.gridwidth = 3;
         constraints.anchor = GridBagConstraints.WEST;
         chainCheck.setPreferredSize(new Dimension(200, 25));
         add(chainCheck, constraints);
+        PanelUtill.initCheckBoxlistener(toChainCheckBox, Collections.singletonList(chainCheck));
         row++;
 
         // Префикс лога
@@ -58,14 +63,14 @@ public class VerdictCriteriaPanel extends BasePanel {
         constraints.gridx = 0;
         constraints.gridy = row;
         constraints.anchor = GridBagConstraints.EAST;
-        JCheckBox logPrefx = new JCheckBox("Префикс лога:");
-        add(logPrefx, constraints);
+        add(logPrefxCheckBox, constraints);
 
         constraints.gridx = 1;
         constraints.gridwidth = 3;
         constraints.anchor = GridBagConstraints.WEST;
         prefix.setColumns(20);
         add(prefix, constraints);
+        PanelUtill.initCheckBoxlistener(logPrefxCheckBox, Collections.singletonList(prefix));
         row++;
 
         // Уровень логирования
@@ -73,12 +78,13 @@ public class VerdictCriteriaPanel extends BasePanel {
         constraints.gridx = 0;
         constraints.gridy = row;
         constraints.anchor = GridBagConstraints.EAST;
-        add(logLevel, constraints);
+        add(logLevelCheckBox, constraints);
 
         constraints.gridx = 1;
         constraints.gridwidth = 3;
         constraints.anchor = GridBagConstraints.WEST;
         logLevelCheck.setPreferredSize(new Dimension(150, 25));
+        PanelUtill.initCheckBoxlistener(logLevelCheckBox, Collections.singletonList(logLevelCheck));
         add(logLevelCheck, constraints);
 
         setBorder(BorderFactory.createTitledBorder("Вердикт"));
