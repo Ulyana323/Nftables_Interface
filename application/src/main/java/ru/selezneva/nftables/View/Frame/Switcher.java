@@ -2,13 +2,12 @@ package ru.selezneva.nftables.View.Frame;
 
 import ru.selezneva.nftables.Switch;
 
-import javax.swing.*;
 import java.awt.*;
 import java.util.HashMap;
 import java.util.Map;
 
-public class FrameSwitcher implements Switch {
-    Map<String,JFrame> frames = new HashMap<>();
+public class Switcher implements Switch {
+    Map<String,Component> frames = new HashMap<>();
     @Override
     public void switchIt(String name) {
 //        for(JFrame frame:frames.values()){
@@ -20,13 +19,13 @@ public class FrameSwitcher implements Switch {
     @Override
     public void addWhatToSwitch(Component component, String name) {
         if(!frames.containsKey(name)){
-            frames.put(name,(JFrame) component);
+            frames.put(name, component);
         }
     }
 
     private static class Holder {
-        static final FrameSwitcher I = new FrameSwitcher();
+        static final Switcher I = new Switcher();
     }
 
-    public static FrameSwitcher get() { return FrameSwitcher.Holder.I; }
+    public static Switcher get() { return Switcher.Holder.I; }
 }

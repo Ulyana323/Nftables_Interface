@@ -1,18 +1,17 @@
-package ru.selezneva.nftables.View.Frame;
+package ru.selezneva.nftables.View.Dialog;
 
 import ru.selezneva.nftables.View.Panel.AuthPanel.AuthorizationPanel;
 
+import javax.swing.*;
 import java.awt.*;
 
-public class AuthorizationFrame extends BaseFrame {
-    public AuthorizationFrame() {
-        super("Авторизация как root");
-
+public class AuthorizationDialog extends BaseDialog {
+    public AuthorizationDialog(JFrame owner) {
+        super("Авторизация как root",owner);
         getContentPane().add(new AuthorizationPanel());
 
         setSize(new Dimension(1200, 1000));
         setDefaultLookAndFeelDecorated(true);
-        setDefaultCloseOperation(EXIT_ON_CLOSE);
         setSize(400, 400);
 
     }

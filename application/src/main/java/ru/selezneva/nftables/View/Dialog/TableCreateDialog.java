@@ -1,16 +1,14 @@
-package ru.selezneva.nftables.View.Frame;
+package ru.selezneva.nftables.View.Dialog;
 
 import javax.swing.*;
 import java.awt.*;
 
-public class ChainCreateFrame extends BaseFrame{
+public class TableCreateDialog extends BaseDialog {
     JFormattedTextField tableName =  new JFormattedTextField("название");
     JButton yes= new JButton("создать");
     JButton no= new JButton("отмена");
-    JRadioButton base= new JRadioButton("базовая");
-    JRadioButton custom= new JRadioButton("пользовательская");
-    public ChainCreateFrame() {
-        super("создание новой цепочки: ");
+    public TableCreateDialog(JFrame owner) {
+        super("создание новой таблицы: ",owner);
         JPanel createTablePanel = new JPanel();
         createTablePanel.setLayout(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
@@ -19,25 +17,10 @@ public class ChainCreateFrame extends BaseFrame{
         gbc.fill = GridBagConstraints.HORIZONTAL;
         gbc.weightx = 0.5;
         gbc.gridwidth=2;
-        createTablePanel.add(new JLabel("название новой цепочки"),gbc);
+        createTablePanel.add(new JLabel("название новой таблицы"),gbc);
         gbc.gridx=2;
         gbc.gridwidth=2;
         createTablePanel.add(tableName,gbc);
-        gbc.gridx=0;
-        gbc.gridy=1;
-        gbc.gridwidth=2;
-        createTablePanel.add(new JLabel("тип цепочки"),gbc);
-
-        ButtonGroup buttonGroup= new ButtonGroup();
-        buttonGroup.add(base);
-        buttonGroup.add(custom);
-
-        gbc.gridx=2;
-        gbc.gridy=1;
-        gbc.gridwidth=1;
-        createTablePanel.add(base,gbc);
-        gbc.gridx=3;
-        createTablePanel.add(custom,gbc);
         gbc.gridx=2;
         gbc.gridy=2;
         gbc.gridwidth=1;
@@ -54,4 +37,5 @@ public class ChainCreateFrame extends BaseFrame{
         setSize(450, 130);
         setResizable(false);
     }
+
 }
