@@ -7,8 +7,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class RightShowPanel extends JPanel {
-
-    JPanel buttonPanel;
     JPanel rulesPanel;
     Object[] columns = new Object[]{"номер","цепочка","критерии","действия"};
     Object[][] data = {
@@ -23,31 +21,19 @@ public class RightShowPanel extends JPanel {
     public RightShowPanel() {
         JLabel headerLabel = new JLabel("Список правил", SwingConstants.CENTER);
 
-        createButtonPanel();
         createRulesPanel();
         setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         add(headerLabel);
         add(rulesPanel);
-        add(buttonPanel);
     }
 
-    private void createButtonPanel() {
-        JPanel manage = new JPanel();
-        JButton up = new JButton("вверх");
-        JButton down = new JButton("вниз");
-        manage.add(up);
-        manage.add(down);
-        manage.setAlignmentY(Component.BOTTOM_ALIGNMENT);
-
-        buttonPanel = manage;
-
-    }
 
     private void createRulesPanel() {
         rulesPanel = new JPanel(new BorderLayout());
         rulesTable = new JTable(data, columns);
+        rulesTable.setRowHeight(20);
         JScrollPane scrollPane = new JScrollPane(rulesTable);
-        scrollPane.setPreferredSize(new Dimension(500, 300));
+        scrollPane.setPreferredSize(new Dimension(700, 300));
         rulesPanel.add(scrollPane, BorderLayout.CENTER);
 
     }

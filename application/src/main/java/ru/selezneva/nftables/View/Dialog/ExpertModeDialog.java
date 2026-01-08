@@ -37,7 +37,7 @@ public class ExpertModeDialog extends BaseDialog {
 
         setSize(500, 400);
         setLocationRelativeTo(owner);
-        setResizable(true);
+        setResizable(false);
     }
 
 

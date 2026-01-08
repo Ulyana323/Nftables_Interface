@@ -1,37 +1,36 @@
 package ru.selezneva.nftables.View.Dialog;
 
+import ru.selezneva.nftables.View.Frame.Switcher;
+
 import javax.swing.*;
-import javax.swing.event.ListSelectionEvent;
-import javax.swing.event.ListSelectionListener;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 
-public class TableListDialog extends BaseDialog {
+public class TableListDialog extends  BaseDialog {
+    private final Switcher frameSwitcher = Switcher.get();
 
-    private ListSelectionListener listSelectionListener;
-
-    private String[] headers = new String[]{"Имя", "Тип", "Хук", "Приоритет", "Политика", "Правил"};
+    private String[] headers = new String[]{"Имя", "Семейство", "Хук", "Цепочек"};
     JButton delete = new JButton("Удалить");
     JButton exit = new JButton("Назад");
     JTextField selectedTable = new JTextField(15);
     JButton create = new JButton("Новая таблица");
 
     private Object[][] rowData = {
-            {"input", "filter", "input", 0, "accept", 5},
-            {"output", "filter", "output", 0, "accept", 3},
-            {"forward", "filter", "forward", 0, "drop", 2},
-            {"prerouting", "nat", "prerouting", -100, "accept", 4},
-            {"postrouting", "nat", "postrouting", 100, "accept", 3},
-            {"local_in", "route", "input", 0, "accept", 1},
-            {"local_out", "route", "output", 0, "accept", 2},
-            {"wan_in", "filter", "input", 10, "drop", 15},
-            {"wan_out", "filter", "output", 10, "accept", 8},
-            {"dmz", "filter", "forward", 20, "accept", 6}
+            {"input", "filter", "input",  5},
+            {"output", "filter", "output", 3},
+            {"forward", "filter", "forward",  2},
+            {"prerouting", "nat", "prerouting",  4},
+            {"postrouting", "nat", "postrouting",  3},
+            {"local_in", "route", "input",   1},
+            {"local_out", "route", "output",  2},
+            {"wan_in", "filter", "input", 15},
+            {"wan_out", "filter", "output", 8},
+            {"dmz", "filter", "forward", 6}
     };
     JTable rulesList = new JTable();
 
     public TableListDialog(JFrame owner) {
-        super("управление таблицами", owner);
+        super("Управление таблицами", owner);
         setSize(600, 400);
 
         getContentPane().add(createNorthPanel(), BorderLayout.NORTH);
@@ -43,15 +42,13 @@ public class TableListDialog extends BaseDialog {
     private JPanel сreateCenterPanel() {
 
         rulesList.setSelectionBackground(Color.GREEN);
-        rulesList.setModel(new TableListModel(rowData, headers));
+        rulesList.setModel(new TableListDialog.TableListModel(rowData, headers));
         rulesList.getTableHeader().setReorderingAllowed(false);
 
-        rulesList.getColumnModel().getColumn(0).setPreferredWidth(100); // Имя
-        rulesList.getColumnModel().getColumn(1).setPreferredWidth(80);  // Тип
-        rulesList.getColumnModel().getColumn(2).setPreferredWidth(80);  // Хук
-        rulesList.getColumnModel().getColumn(3).setPreferredWidth(80);  // Приоритет
-        rulesList.getColumnModel().getColumn(4).setPreferredWidth(80);  // Политика
-        rulesList.getColumnModel().getColumn(5).setPreferredWidth(80);  // Правил
+        rulesList.getColumnModel().getColumn(0).setPreferredWidth(100);
+        rulesList.getColumnModel().getColumn(1).setPreferredWidth(80);
+        rulesList.getColumnModel().getColumn(2).setPreferredWidth(80);
+        rulesList.getColumnModel().getColumn(3).setPreferredWidth(80);
 
         JPanel center = new JPanel();
         center.setLayout(new BorderLayout());
@@ -106,7 +103,7 @@ public class TableListDialog extends BaseDialog {
         delete.addActionListener(e->{
             if(e.getSource().equals(delete))
             {
-               // int modelRow = rulesList.convertRowIndexToModel(rulesList.getSelectedRow());
+                // int modelRow = rulesList.convertRowIndexToModel(rulesList.getSelectedRow());
                 String tableName = (String) rulesList.getModel().getValueAt(rulesList.getSelectedRow(), 0);
 
                 int confirm = JOptionPane.showConfirmDialog(
@@ -130,7 +127,7 @@ public class TableListDialog extends BaseDialog {
             } else {
                 JOptionPane.showMessageDialog(
                         this,
-                        "Пожалуйста, выберите строку для удаления",
+                        "Пожалуйста, выберите таблицу для удаления",
                         "Ошибка",
                         JOptionPane.WARNING_MESSAGE
                 );
@@ -141,6 +138,13 @@ public class TableListDialog extends BaseDialog {
             if (!e.getValueIsAdjusting()) {
                 int row = rulesList.getSelectedRow();
                 selectedTable.setText(rulesList.getValueAt(row, 0).toString());
+            }
+        });
+
+        create.addActionListener(e->{
+            if(e.getSource().equals(create))
+            {
+                frameSwitcher.switchIt("newTable");
             }
         });
 

@@ -70,26 +70,26 @@ public class TableCriteriaPanel extends BasePanel {
         chain.setPreferredSize(new Dimension(150, 25));
         add(chain, gbc);
 
-        gbc.gridy += 1;
-        gbc.gridx = 0;
-        gbc.anchor = GridBagConstraints.EAST;
-        add(new JLabel("Хук:"), gbc);
-
-        gbc.gridx = 1;
-        gbc.anchor = GridBagConstraints.WEST;
-        hook.setPreferredSize(new Dimension(150, 25));
-        add(hook, gbc);
-
-        // Приоритет
-        gbc.gridy += 1;
-        gbc.gridx = 0;
-        gbc.anchor = GridBagConstraints.EAST;
-        add(new JLabel("Приоритет:"), gbc);
-
-        gbc.gridx = 1;
-        gbc.anchor = GridBagConstraints.WEST;
-        priority.setPreferredSize(new Dimension(80, 25));
-        add(priority, gbc);
+//        gbc.gridy += 1;
+//        gbc.gridx = 0;
+//        gbc.anchor = GridBagConstraints.EAST;
+//        add(new JLabel("Хук:"), gbc);
+//
+//        gbc.gridx = 1;
+//        gbc.anchor = GridBagConstraints.WEST;
+//        hook.setPreferredSize(new Dimension(150, 25));
+//        add(hook, gbc);
+//
+//        // Приоритет
+//        gbc.gridy += 1;
+//        gbc.gridx = 0;
+//        gbc.anchor = GridBagConstraints.EAST;
+//        add(new JLabel("Приоритет:"), gbc);
+//
+//        gbc.gridx = 1;
+//        gbc.anchor = GridBagConstraints.WEST;
+//        priority.setPreferredSize(new Dimension(80, 25));
+//        add(priority, gbc);
 
         System.out.println(gbc.gridx + " " + gbc.gridy);
     }

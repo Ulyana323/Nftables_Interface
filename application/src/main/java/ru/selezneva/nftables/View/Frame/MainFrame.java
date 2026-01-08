@@ -18,7 +18,10 @@ public class MainFrame extends BaseFrame {
     JDialog tableCreateDialog;
     JDialog chainCreateDialog;
     JDialog expertModeDialog;
+    JDialog chainListDialog;
     JDialog tableListDialog;
+
+    JFrame monitoringFrame;
 
     public MainFrame() throws ParseException {
         super("NFTables GUI Manager");
@@ -29,6 +32,8 @@ public class MainFrame extends BaseFrame {
         tableCreateDialog= new TableCreateDialog(this);
         chainCreateDialog=new ChainCreateDialog(this);
         tableListDialog = new TableListDialog(this);
+        chainListDialog = new СhainListDialog(this);
+        monitoringFrame = new MonitoringFrame();
 
 
         panelSwitcher.addWhatToSwitch(showPanel, "show");
@@ -38,10 +43,12 @@ public class MainFrame extends BaseFrame {
         frameSwitcher.addWhatToSwitch(chainCreateDialog, "newChain");
         frameSwitcher.addWhatToSwitch(expertModeDialog, "expert");
         frameSwitcher.addWhatToSwitch(tableListDialog, "tableList");
+        frameSwitcher.addWhatToSwitch(chainListDialog, "chainList");
+        frameSwitcher.addWhatToSwitch(monitoringFrame,"monitor");
         add(panelSwitcher, BorderLayout.CENTER);
-       // frameSwitcher.switchIt("auth");
-       // panelSwitcher.switchIt("tableList");
-        panelSwitcher.switchIt("show");
+     //   frameSwitcher.switchIt("monitor");
+        frameSwitcher.switchIt("auth");
+       panelSwitcher.switchIt("show");
 
         //  frameSwitcher.switchIt("builder");
      //   frameSwitcher.switchIt("expert");
@@ -49,13 +56,13 @@ public class MainFrame extends BaseFrame {
 //        frameSwitcher.switchIt("newChain");
 
 
-        setSize(new Dimension(500, 300));
+        setSize(new Dimension(700, 300));
         setVisible(true);
         setJMenuBar(createUpMenu());
+        setLocationRelativeTo(null);
     }
 
     private void initListeners() {
-
     }
 
     private JMenuBar createUpMenu() {
@@ -68,7 +75,7 @@ public class MainFrame extends BaseFrame {
             }
         });
         JMenuItem editRule = new JMenuItem("Редактировать");
-        JMenuItem deleteRule = new JMenuItem("Удалить");
+        JMenuItem deleteRule = new JMenuItem("Удалить выбранное");
         JMenuItem addTable = new JMenuItem("Создать");
         addTable.addActionListener((ActionEvent e) -> {
             if (e.getSource().equals(addTable)) {
@@ -81,7 +88,6 @@ public class MainFrame extends BaseFrame {
                 frameSwitcher.switchIt("tableList");
             }
         });
-        JMenuItem deleteTable = new JMenuItem("Удалить");
         JMenuItem addChain = new JMenuItem("Создать");
         addChain.addActionListener((ActionEvent e) -> {
             if (e.getSource().equals(addChain)) {
@@ -92,18 +98,27 @@ public class MainFrame extends BaseFrame {
         JMenuItem openExpert = new JMenuItem("Открыть");
         openExpert.addActionListener((ActionEvent e) -> {
             if (e.getSource().equals(openExpert)) {
-                new ExpertModeDialog(this);
                 frameSwitcher.switchIt("expert");
             }
         });
+        JMenuItem openMonitor = new JMenuItem("Открыть");
+        openMonitor.addActionListener((ActionEvent e) -> {
+            if (e.getSource().equals(openMonitor)) {
+                frameSwitcher.switchIt("monitor");
+            }
+        });
         JMenuItem editChain = new JMenuItem("Редактировать");
-        JMenuItem deleteChain = new JMenuItem("Удалить");
+        editChain.addActionListener((ActionEvent e) -> {
+            if (e.getSource().equals(editChain)) {
+                frameSwitcher.switchIt("chainList");
+            }
+        });
         JMenu rules = new JMenu("Правила");
         JMenu tables = new JMenu("Таблицы");
         JMenu chains = new JMenu("Цепочки");
         JMenu expert = new JMenu("Эксперт");
         JMenu config = new JMenu("Настройки");
-        JMenu help = new JMenu("Помощь");
+        JMenu help = new JMenu("Мониторинг");
 
         jMenu.add(filе);
         jMenu.add(rules);
@@ -119,13 +134,12 @@ public class MainFrame extends BaseFrame {
 
         tables.add(addTable);
         tables.add(editTable);
-        tables.add(deleteTable);
 
         chains.add(addChain);
-        chains.add(deleteChain);
         chains.add(editChain);
 
         expert.add(openExpert);
+        help.add(openMonitor);
 
 
         return jMenu;
