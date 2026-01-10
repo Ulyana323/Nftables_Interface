@@ -27,7 +27,7 @@ public class GUIConctructor implements Runnable {
             Object key = keys.nextElement();
             Object value = defaults.get(key);
             if (key.toString().contains("font")) {
-                System.out.println(key + " = " + value);
+          //      System.out.println(key + " = " + value);
                 UIManager.put(key,defaultFont);
             }
         }

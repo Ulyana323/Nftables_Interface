@@ -47,7 +47,7 @@ public class MainFrame extends BaseFrame {
         frameSwitcher.addWhatToSwitch(monitoringFrame,"monitor");
         add(panelSwitcher, BorderLayout.CENTER);
      //   frameSwitcher.switchIt("monitor");
-        frameSwitcher.switchIt("auth");
+        //frameSwitcher.switchIt("auth");
        panelSwitcher.switchIt("show");
 
         //  frameSwitcher.switchIt("builder");
