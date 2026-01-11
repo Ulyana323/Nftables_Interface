@@ -1,11 +1,39 @@
 package ru.selezneva.nftables.Model;
 
-public class Root {
-    private final String username;
-    private final String password;
+import ru.selezneva.nftables.View.Frame.Switcher;
 
-    public Root(String username, String password) {
-        this.username = username;
-        this.password = password;
+import java.beans.PropertyChangeListener;
+import java.beans.PropertyChangeSupport;
+
+public class Root {
+    private PropertyChangeSupport support= new PropertyChangeSupport(this);
+    private static AuthorizeStatus authorizeStatus=AuthorizeStatus.NON_AUTHORIZED;
+    private  String username;
+    private String password;
+
+    private Root(){}
+    public void addPropertyChangeListener(PropertyChangeListener pcl) {
+        support.addPropertyChangeListener(pcl);
     }
+
+    public void removePropertyChangeListener(PropertyChangeListener pcl) {
+        support.removePropertyChangeListener(pcl);
+    }
+
+    public void setAuthorized(AuthorizeStatus newAuthorizeStatus) {
+        support.firePropertyChange("auth", this.authorizeStatus, newAuthorizeStatus);
+        this.authorizeStatus=newAuthorizeStatus;
+    }
+    public String getPassword() {
+        return password;
+    }
+    public Root setPassword(String password) {
+        this.password = password;
+        return this;
+    }
+    private static class Holder {
+        static final Root I = new Root();
+    }
+
+    public static Root get() { return Root.Holder.I; }
 }

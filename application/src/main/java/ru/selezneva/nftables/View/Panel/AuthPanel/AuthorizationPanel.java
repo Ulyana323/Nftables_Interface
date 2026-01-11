@@ -1,18 +1,21 @@
 package ru.selezneva.nftables.View.Panel.AuthPanel;
 
+import ru.selezneva.nftables.Controller.Auth.AuthorizeService;
+import ru.selezneva.nftables.Model.Root;
+import ru.selezneva.nftables.View.utill.StringUtill;
 import ru.selezneva.nftables.View.Panel.BasePanel;
 
 import javax.swing.*;
 import java.awt.*;
+import java.io.IOException;
 
 public class AuthorizationPanel extends BasePanel {
 
-    JLabel jLabel = new JLabel("Для начала авторизуйтесь как root");
-    JTextField username = new JTextField(15);
+    JLabel jLabel = new JLabel("Введите пароль для sudo");
+  //  JTextField username = new JTextField(15);
     JPasswordField password = new JPasswordField(15);
     JButton exit = new JButton("выйти");
     JButton enter = new JButton("войти");
-
     public AuthorizationPanel() {
         setLayout(new BorderLayout());
         JPanel formPanel = new JPanel(new GridBagLayout());
@@ -32,17 +35,17 @@ public class AuthorizationPanel extends BasePanel {
         formPanel.add(jLabel, formGbc);
 
         // Username
-        formGbc.gridx = 0;
-        formGbc.gridy = 1;
-        formGbc.gridwidth = 1;
-        formGbc.anchor = GridBagConstraints.LINE_END;
-        formPanel.add(new JLabel("Имя пользователя:"), formGbc);
-
-        formGbc.gridx = 1;
-        formGbc.gridy = 1;
-        formGbc.anchor = GridBagConstraints.LINE_START;
-        username.setPreferredSize(new Dimension(150, 25));
-        formPanel.add(username, formGbc);
+//        formGbc.gridx = 0;
+//        formGbc.gridy = 1;
+//        formGbc.gridwidth = 1;
+//        formGbc.anchor = GridBagConstraints.LINE_END;
+//        formPanel.add(new JLabel("Имя пользователя:"), formGbc);
+//
+//        formGbc.gridx = 1;
+//        formGbc.gridy = 1;
+//        formGbc.anchor = GridBagConstraints.LINE_START;
+//        username.setPreferredSize(new Dimension(150, 25));
+//        formPanel.add(username, formGbc);
 
         // Password
         formGbc.gridx = 0;
@@ -75,13 +78,20 @@ public class AuthorizationPanel extends BasePanel {
 //чтобы было видно рамку
         centerContainer.add(formPanel);
         add(centerContainer, BorderLayout.CENTER);
+        initListeners();
 
+    }
+    public void initListeners(){
         exit.addActionListener(e -> System.exit(0));
         enter.addActionListener(e -> {
-            String user = username.getText();
-            char[] pass = password.getPassword();
-            // TODO: логика авторизации
-            System.out.println("Авторизация: " + user);
+            Root root = Root.get();
+            root.setPassword(StringUtill.parseFromPasswordTextField(password.getPassword()));
+            try {
+                AuthorizeService.Auth(root);
+            } catch (IOException | InterruptedException ex) {
+                throw new RuntimeException(ex);
+            }
+            System.out.println("Авторизация c паролем: " + StringUtill.parseFromPasswordTextField(password.getPassword()));
         });
     }
 }
