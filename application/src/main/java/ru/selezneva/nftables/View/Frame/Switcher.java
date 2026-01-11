@@ -2,6 +2,7 @@ package ru.selezneva.nftables.View.Frame;
 
 import ru.selezneva.nftables.Switch;
 
+import javax.swing.*;
 import java.awt.*;
 import java.util.HashMap;
 import java.util.Map;
@@ -10,9 +11,9 @@ public class Switcher implements Switch {
     Map<String,Component> frames = new HashMap<>();
     @Override
     public void switchIt(String name) {
-//        for(JFrame frame:frames.values()){
-//            frame.setVisible(false);
-//        }
+        for(Component frame:frames.values()){
+            frame.setVisible(false);
+        }
         frames.get(name).setVisible(true);
     }
 

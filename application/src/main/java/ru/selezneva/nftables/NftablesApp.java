@@ -1,31 +1,20 @@
 package ru.selezneva.nftables;
 
+import ru.selezneva.nftables.Controller.Auth.AuthorizeService;
+import ru.selezneva.nftables.Model.Root;
+
 import javax.swing.*;
-import java.awt.*;
-import java.util.Enumeration;
+import java.io.IOException;
+import java.net.Authenticator;
 
 public final class NftablesApp {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws IOException, InterruptedException {
         GUIConctructor guiConctructor = new GUIConctructor();
         SwingUtilities.invokeLater(guiConctructor);
-        // Получить все доступные шрифты
-        String[] fontNames = GraphicsEnvironment
-                .getLocalGraphicsEnvironment()
-                .getAvailableFontFamilyNames();
-
-       // Вывести список
-        for (String fontName : fontNames) {
-            System.out.println(fontName);
-        }
-        UIDefaults defaults = UIManager.getDefaults();
-        Enumeration<Object> keys = defaults.keys();
-
-        while (keys.hasMoreElements()) {
-            Object key = keys.nextElement();
-            Object value = defaults.get(key);
-            if (key.toString().contains("font")) {
-                System.out.println(key + " = " + value);
-            }
-        }
-    }
+        //CommandExecutor commandExecutor= new CommandExecutor();
+       // AuthorizeService authorizeService= new AuthorizeService();
+       // authorizeService.Auth(new Root("user","mermaid"));
+       // commandExecutor.executeSudoCommand("adduser","y2");
+        //commandExecutor.executeCommand("adduser","y1");
+   }
 }
