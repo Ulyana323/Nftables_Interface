@@ -1,4 +1,4 @@
-package ru.selezneva.nftables.View.Dialog;
+package ru.selezneva.nftables.View.Frame;
 
 import ru.selezneva.nftables.View.Frame.BaseFrame;
 import ru.selezneva.nftables.View.Panel.AuthPanel.AuthorizationPanel;
@@ -7,10 +7,11 @@ import java.awt.*;
 
 public class AuthorizationFrame extends BaseFrame {
     public AuthorizationFrame() {
-        super("Авторизация");
+        super("");
         getContentPane().add(new AuthorizationPanel());
-        setSize(new Dimension(1000, 500));
-        setDefaultLookAndFeelDecorated(true);
-        setSize(400, 400);
+        setMinimumSize(new Dimension(400, 300));
+        pack();
+        setLocationRelativeTo(null);
+        setResizable(false);
     }
 }

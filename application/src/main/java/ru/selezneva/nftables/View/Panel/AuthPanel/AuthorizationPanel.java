@@ -1,97 +1,178 @@
 package ru.selezneva.nftables.View.Panel.AuthPanel;
 
 import ru.selezneva.nftables.Controller.Auth.AuthorizeService;
+import ru.selezneva.nftables.Enums.Fonts;
 import ru.selezneva.nftables.Model.Root;
-import ru.selezneva.nftables.View.utill.StringUtill;
 import ru.selezneva.nftables.View.Panel.BasePanel;
+import ru.selezneva.nftables.View.utill.StringUtill;
 
 import javax.swing.*;
+import javax.swing.border.EmptyBorder;
 import java.awt.*;
 import java.io.IOException;
 
 public class AuthorizationPanel extends BasePanel {
 
-    JLabel jLabel = new JLabel("Введите пароль для sudo");
-  //  JTextField username = new JTextField(15);
-    JPasswordField password = new JPasswordField(15);
-    JButton exit = new JButton("выйти");
-    JButton enter = new JButton("войти");
-    public AuthorizationPanel() {
-        setLayout(new BorderLayout());
-        JPanel formPanel = new JPanel(new GridBagLayout());
-        JPanel centerContainer = new JPanel(new GridBagLayout());
+    private JLabel titleLabel = new JLabel("АВТОРИЗАЦИЯ");
+    private JLabel subtitleLabel = new JLabel("Введите пароль администратора");
+    private JLabel passwordLabel = new JLabel("Пароль:");
+    private JPasswordField passwordField = new JPasswordField(20);
+    private JButton exitButton = new JButton("ВЫЙТИ");
+    private JButton enterButton = new JButton("ВОЙТИ");
 
-        GridBagConstraints formGbc = new GridBagConstraints();
-        formGbc.insets = new Insets(10, 10, 10, 10);
-        formGbc.fill = GridBagConstraints.HORIZONTAL;
+    public AuthorizationPanel() {
+        initUI();
+        initListeners();
+    }
+
+    private void initUI() {
+        setLayout(new BorderLayout());
+        setBackground(new Color(245, 245, 245));
+
+        // Контейнер с отступами
+        JPanel mainContainer = new JPanel(new BorderLayout());
+        mainContainer.setBackground(new Color(245, 245, 245));
+        mainContainer.setBorder(new EmptyBorder(40, 40, 40, 40));
+
+        // Панель формы
+        JPanel formPanel = createFormPanel();
 
         // Заголовок
-        jLabel.setFont(new Font("Arial", Font.BOLD, 14));
-        jLabel.setHorizontalAlignment(SwingConstants.CENTER);
-        formGbc.gridx = 0;
-        formGbc.gridy = 0;
-        formGbc.gridwidth = 2;
-        formGbc.anchor = GridBagConstraints.CENTER;
-        formPanel.add(jLabel, formGbc);
+        JPanel headerPanel = createHeaderPanel();
 
-        // Username
-//        formGbc.gridx = 0;
-//        formGbc.gridy = 1;
-//        formGbc.gridwidth = 1;
-//        formGbc.anchor = GridBagConstraints.LINE_END;
-//        formPanel.add(new JLabel("Имя пользователя:"), formGbc);
-//
-//        formGbc.gridx = 1;
-//        formGbc.gridy = 1;
-//        formGbc.anchor = GridBagConstraints.LINE_START;
-//        username.setPreferredSize(new Dimension(150, 25));
-//        formPanel.add(username, formGbc);
+        mainContainer.add(headerPanel, BorderLayout.NORTH);
+        mainContainer.add(formPanel, BorderLayout.CENTER);
 
-        // Password
-        formGbc.gridx = 0;
-        formGbc.gridy = 2;
-        formGbc.anchor = GridBagConstraints.LINE_END;
-        formPanel.add(new JLabel("Пароль:"), formGbc);
-
-        formGbc.gridx = 1;
-        formGbc.gridy = 2;
-        formGbc.anchor = GridBagConstraints.LINE_START;
-        password.setPreferredSize(new Dimension(150, 25));
-        formPanel.add(password, formGbc);
-
-        // Кнопки
-        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 20, 0));
-        buttonPanel.add(exit);
-        buttonPanel.add(enter);
-
-        formGbc.gridx = 0;
-        formGbc.gridy = 3;
-        formGbc.gridwidth = 2;
-        formGbc.anchor = GridBagConstraints.CENTER;
-        formPanel.add(buttonPanel, formGbc);
-
-        // рамку для формы
-        formPanel.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(Color.LIGHT_GRAY, 1),
-                BorderFactory.createEtchedBorder()
-        ));
-//чтобы было видно рамку
-        centerContainer.add(formPanel);
-        add(centerContainer, BorderLayout.CENTER);
-        initListeners();
-
+        add(mainContainer, BorderLayout.CENTER);
     }
-    public void initListeners(){
-        exit.addActionListener(e -> System.exit(0));
-        enter.addActionListener(e -> {
+
+    private JPanel createHeaderPanel() {
+        JPanel headerPanel = new JPanel();
+        headerPanel.setLayout(new BoxLayout(headerPanel, BoxLayout.Y_AXIS));
+        headerPanel.setBackground(new Color(245, 245, 245));
+        headerPanel.setBorder(new EmptyBorder(0, 0, 30, 0));
+
+        titleLabel.setFont(Fonts.H1_LABEL.getFont());
+        titleLabel.setForeground(Color.BLACK);
+        titleLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        titleLabel.setBorder(new EmptyBorder(0, 0, 10, 0));
+
+        subtitleLabel.setForeground(Color.GRAY);
+        subtitleLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        headerPanel.add(titleLabel);
+        headerPanel.add(subtitleLabel);
+
+        return headerPanel;
+    }
+
+    private JPanel createFormPanel() {
+        JPanel formPanel = new JPanel();
+        formPanel.setLayout(new BoxLayout(formPanel, BoxLayout.Y_AXIS));
+        formPanel.setBackground(Color.WHITE);
+        formPanel.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(new Color(220, 220, 220), 1),
+                BorderFactory.createEmptyBorder(30, 30, 30, 30)
+        ));
+
+        JPanel passwordPanel = new JPanel(new GridBagLayout());
+        passwordPanel.setBackground(Color.WHITE);
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.insets = new Insets(5, 5, 5, 5);
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+
+        passwordLabel.setForeground(new Color(52, 73, 94));
+        passwordLabel.setHorizontalAlignment(SwingConstants.RIGHT);
+        gbc.gridx = 0;
+        gbc.gridy = 0;
+        gbc.weightx = 0.3;
+        passwordPanel.add(passwordLabel, gbc);
+
+        passwordField.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(new Color(200, 200, 200), 1),
+                BorderFactory.createEmptyBorder(10, 10, 10, 10)
+        ));
+        passwordField.setBackground(new Color(250, 250, 250));
+        passwordField.setEchoChar('•');
+
+        gbc.gridx = 1;
+        gbc.gridy = 0;
+        gbc.weightx = 0.7;
+        gbc.ipadx = 150;
+        passwordPanel.add(passwordField, gbc);
+
+        JPanel buttonPanel = createButtonPanel();
+
+        formPanel.add(passwordPanel);
+        formPanel.add(Box.createRigidArea(new Dimension(0, 20)));
+        formPanel.add(buttonPanel);
+
+        return formPanel;
+    }
+
+    private JPanel createButtonPanel() {
+        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 20, 0));
+        buttonPanel.setBackground(Color.WHITE);
+        buttonPanel.setBorder(new EmptyBorder(10, 0, 0, 0));
+
+        exitButton.setForeground(new Color(178, 34, 34));
+        exitButton.setBackground(Color.WHITE);
+        exitButton.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(new Color(178, 34, 34), 1),
+                BorderFactory.createEmptyBorder(10, 25, 10, 25)
+        ));
+        exitButton.setFocusPainted(false);
+        exitButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
+
+        enterButton.setForeground(Color.WHITE);
+        enterButton.setBackground(new Color(0, 128, 0));
+        enterButton.setBorder(BorderFactory.createEmptyBorder(10, 25, 10, 25));
+        enterButton.setFocusPainted(false);
+        enterButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
+
+
+        buttonPanel.add(exitButton);
+        buttonPanel.add(enterButton);
+
+        return buttonPanel;
+    }
+
+    public void initListeners() {
+        exitButton.addActionListener(e -> System.exit(0));
+        enterButton.addActionListener(e -> {
             Root root = Root.get();
-            root.setPassword(StringUtill.parseFromPasswordTextField(password.getPassword()));
+            root.setPassword(StringUtill.parseFromPasswordTextField(passwordField.getPassword()));
             try {
                 AuthorizeService.Auth(root);
             } catch (IOException | InterruptedException ex) {
                 throw new RuntimeException(ex);
             }
-            System.out.println("Авторизация c паролем: " + StringUtill.parseFromPasswordTextField(password.getPassword()));
+            System.out.println("Авторизация c паролем: " + StringUtill.parseFromPasswordTextField(passwordField.getPassword()));
+        });
+        exitButton.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                exitButton.setBackground(new Color(139, 0, 0));
+                exitButton.setForeground(Color.WHITE);
+            }
+
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                exitButton.setBackground(Color.WHITE);
+                exitButton.setForeground(new Color(178, 34, 34));
+            }
+        });
+        enterButton.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                enterButton.setBackground(new Color(0, 100, 0));
+            }
+
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                enterButton.setBackground(new Color(0, 128, 0));
+            }
+        });
+        enterButton.getModel().addChangeListener(e -> {
+            if (enterButton.getModel().isPressed()) {
+                enterButton.setBackground(new Color(39, 174, 96));
+            }
         });
     }
 }

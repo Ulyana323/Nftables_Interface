@@ -73,6 +73,9 @@ public class LinuxCommandExecutor {
     }
 
     public boolean authAsRoot(String password) throws IOException {
+        boolean isWindows = System.getProperty("os.name")
+                .toLowerCase().startsWith("windows");
+        if(isWindows){return true;}
         this.sudoPassword=password;
         return executeSudoCommand("whoami")==0;
     }
