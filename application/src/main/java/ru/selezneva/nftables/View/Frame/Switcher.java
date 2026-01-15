@@ -2,16 +2,20 @@ package ru.selezneva.nftables.View.Frame;
 
 import ru.selezneva.nftables.Switch;
 
-import javax.swing.*;
 import java.awt.*;
 import java.util.HashMap;
 import java.util.Map;
 
 public class Switcher implements Switch {
-    Map<String,Component> frames = new HashMap<>();
+    Map<String, Component> frames = new HashMap<>();
+
+    public static Switcher get() {
+        return Switcher.Holder.I;
+    }
+
     @Override
     public void switchIt(String name) {
-        for(Component frame:frames.values()){
+        for (Component frame : frames.values()) {
             frame.setVisible(false);
         }
         frames.get(name).setVisible(true);
@@ -19,7 +23,7 @@ public class Switcher implements Switch {
 
     @Override
     public void addWhatToSwitch(Component component, String name) {
-        if(!frames.containsKey(name)){
+        if (!frames.containsKey(name)) {
             frames.put(name, component);
         }
     }
@@ -27,6 +31,4 @@ public class Switcher implements Switch {
     private static class Holder {
         static final Switcher I = new Switcher();
     }
-
-    public static Switcher get() { return Switcher.Holder.I; }
 }

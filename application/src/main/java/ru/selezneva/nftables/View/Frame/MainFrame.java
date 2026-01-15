@@ -1,6 +1,6 @@
 package ru.selezneva.nftables.View.Frame;
 
-import ru.selezneva.nftables.Model.AuthorizeStatus;
+import ru.selezneva.nftables.Enums.AuthorizeStatus;
 import ru.selezneva.nftables.Model.Root;
 import ru.selezneva.nftables.View.Dialog.*;
 import ru.selezneva.nftables.View.Panel.PanelSwitcher;
@@ -160,7 +160,7 @@ public class MainFrame extends BaseFrame implements PropertyChangeListener {
                 authFrame.setVisible(false);
                 this.setVisible(true);
             } else if (evt.getNewValue().equals(AuthorizeStatus.ERROR_WHILE_AUTHORIZING)) {
-             JOptionPane.showMessageDialog(authFrame, "Упс) Неверный пароль!", "Ошибка авторизации", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(authFrame, "Упс) Неверный пароль!", "Ошибка авторизации", JOptionPane.ERROR_MESSAGE);
             }
         }
     }

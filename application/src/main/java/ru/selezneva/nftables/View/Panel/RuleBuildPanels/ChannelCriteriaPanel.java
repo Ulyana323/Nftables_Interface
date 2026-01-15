@@ -20,7 +20,6 @@ public class ChannelCriteriaPanel extends BasePanel {
     JCheckBox sourseIPCheckBox = new JCheckBox("IP отправителя");
 
 
-
     public ChannelCriteriaPanel() throws ParseException {
         setLayout(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();

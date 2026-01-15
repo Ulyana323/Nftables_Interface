@@ -1,13 +1,12 @@
 package ru.selezneva.nftables.View.Frame;
 
 import javax.swing.*;
-import java.awt.*;
 
 public abstract class BaseFrame extends JFrame {
 
-    public BaseFrame(String title){
+    public BaseFrame(String title) {
         super(title);
-        ImageIcon imageIcon=new ImageIcon("D:\\JAVA\\nftables_interface\\application\\src\\main\\resources\\icon.png");
+        ImageIcon imageIcon = new ImageIcon("D:\\JAVA\\nftables_interface\\application\\src\\main\\resources\\icon.png");
         setDefaultLookAndFeelDecorated(true);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setIconImage(imageIcon.getImage());

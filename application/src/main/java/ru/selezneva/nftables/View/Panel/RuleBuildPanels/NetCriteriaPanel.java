@@ -13,10 +13,6 @@ import java.util.List;
 import static ru.selezneva.nftables.View.utill.PanelUtill.initCheckBoxlistener;
 
 public class NetCriteriaPanel extends BasePanel {
-    private String[] dop = {"TTL/HopLimit", "DSCP/TOS", "Длина пакета", "Фрагменты"};
-    private String[] logic = {"И", "ИЛИ", "НЕТ"};
-    private String[] protocols = {"tcp", "udp", "icmp", "любой"};
-    JComboBox<String> protocolCheck = new JComboBox<>(protocols);
     JTextField sIP = new JFormattedTextField(new MaskFormatter("###.###.#.#"));
     JTextField dIP = new JFormattedTextField(new MaskFormatter("###.###.#.#"));
     JTextField sP = new JFormattedTextField(new MaskFormatter("####"));
@@ -26,7 +22,6 @@ public class NetCriteriaPanel extends BasePanel {
     JComboBox<String> fragments = new JComboBox<>();
     JTextField packageLength = new JFormattedTextField(new MaskFormatter("#####-####"));
     JCheckBox sourceIP = new JCheckBox("IP отправителя:");
-
     JCheckBox destIPCheckbox = new JCheckBox("IP получателя:");
     JCheckBox protocolCheckbox = new JCheckBox("Протокол:");
     JCheckBox sourcePortCheckbox = new JCheckBox("Порт отправителя:");
@@ -35,19 +30,20 @@ public class NetCriteriaPanel extends BasePanel {
     JCheckBox DSCPCheckbox = new JCheckBox("DSCP/TOS");
     JCheckBox packageLengthCheckbox = new JCheckBox("Длина пакета");
     JCheckBox fragmentsCheckbox = new JCheckBox("Фрагменты");
-
-
     JPanel logicPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 0));
     List<JRadioButton> logicOfRules = new LinkedList<>();
+    ButtonGroup bg = new ButtonGroup();
+    ButtonGroup bgOfLogicRules = new ButtonGroup();
+    private String[] dop = {"TTL/HopLimit", "DSCP/TOS", "Длина пакета", "Фрагменты"};
+    private String[] logic = {"И", "ИЛИ", "НЕТ"};
+    private String[] protocols = {"tcp", "udp", "icmp", "любой"};
+    JComboBox<String> protocolCheck = new JComboBox<>(protocols);
 
     {
         for (String l : logic) {
             logicOfRules.add(new JRadioButton(l));
         }
     }
-
-    ButtonGroup bg = new ButtonGroup();
-    ButtonGroup bgOfLogicRules = new ButtonGroup();
 
 
     public NetCriteriaPanel() throws ParseException {

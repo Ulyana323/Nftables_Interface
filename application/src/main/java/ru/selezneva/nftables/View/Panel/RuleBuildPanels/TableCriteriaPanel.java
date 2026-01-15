@@ -7,16 +7,16 @@ import java.awt.*;
 import java.util.LinkedList;
 
 public class TableCriteriaPanel extends BasePanel {
-    private String[] families = {"ipv4", "ipv6", "arp", "inet", "bridge", "netdev"};
-    private String[] tables = {"table1", "table2", "table3"};
-    private String[] chains = {"chain1:base", "chain2:base", "chain3:regular"};
     private final JSpinner priority = new JSpinner(new SpinnerNumberModel(0, 0, 10, 1));
     private final JComboBox<String> hook = new JComboBox<>();
     java.util.List<JRadioButton> choseFamily = new LinkedList<>();
     ButtonGroup familiesButtonsGroup = new ButtonGroup();
-    JComboBox<String> chain = new JComboBox<>(chains);
-    JComboBox<String> table = new JComboBox<>(tables);
+    private String[] families = {"ipv4", "ipv6", "arp", "inet", "bridge", "netdev"};
     JComboBox<String> family = new JComboBox<>(families);
+    private String[] tables = {"table1", "table2", "table3"};
+    JComboBox<String> table = new JComboBox<>(tables);
+    private String[] chains = {"chain1:base", "chain2:base", "chain3:regular"};
+    JComboBox<String> chain = new JComboBox<>(chains);
 
     {
         for (String f : families) {

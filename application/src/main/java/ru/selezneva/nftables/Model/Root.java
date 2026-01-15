@@ -1,6 +1,6 @@
 package ru.selezneva.nftables.Model;
 
-import ru.selezneva.nftables.View.Frame.Switcher;
+import ru.selezneva.nftables.Enums.AuthorizeStatus;
 
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;

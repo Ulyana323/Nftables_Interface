@@ -1,4 +1,4 @@
-package ru.selezneva.nftables.Model;
+package ru.selezneva.nftables.Enums;
 
 public enum AuthorizeStatus {
     AUTHORIZED,
