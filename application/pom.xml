@@ -17,6 +17,14 @@
     <maven.compiler.target>1.8</maven.compiler.target>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
   </properties>
+  <dependencies>
+      <dependency>
+        <groupId>com.google.guava</groupId>
+        <artifactId>guava</artifactId>
+        <version>33.5.0-jre</version>
+        <scope>compile</scope>
+      </dependency>
+  </dependencies>
 
   <build>
     <plugins>
@@ -39,7 +47,7 @@
         <configuration>
           <archive>
             <manifest>
-              <mainClass>ru.selezneva.nftables.NftablesApp</mainClass>
+              <mainClass>ru.selezneva.nftables.NetFilterApp</mainClass>
               <addClasspath>true</addClasspath>
             </manifest>
           </archive>

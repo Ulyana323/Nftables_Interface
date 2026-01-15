@@ -8,7 +8,7 @@ import java.io.IOException;
 
 public class AuthorizeService {
     public static void Auth(Root root) throws IOException, InterruptedException {
-        LinuxCommandExecutor commandExecutor = new LinuxCommandExecutor();
+        LinuxCommandExecutor commandExecutor = LinuxCommandExecutor.getInstance();
         if ((commandExecutor.authAsRoot(root.getPassword()))) {
             root.setAuthorized(AuthorizeStatus.AUTHORIZED);
         } else {

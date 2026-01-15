@@ -151,6 +151,7 @@ public class MainFrame extends BaseFrame implements PropertyChangeListener {
 
         return jMenu;
     }
+
     @Override
     public void propertyChange(PropertyChangeEvent evt) {
         if (evt.getPropertyName().equals("auth")) {
@@ -159,7 +160,7 @@ public class MainFrame extends BaseFrame implements PropertyChangeListener {
                 authFrame.setVisible(false);
                 this.setVisible(true);
             } else if (evt.getNewValue().equals(AuthorizeStatus.ERROR_WHILE_AUTHORIZING)) {
-                JOptionPane.showMessageDialog(authFrame, "Упс) Неверный пароль!", "Ошибка авторизации", JOptionPane.ERROR_MESSAGE);
+             JOptionPane.showMessageDialog(authFrame, "Упс) Неверный пароль!", "Ошибка авторизации", JOptionPane.ERROR_MESSAGE);
             }
         }
     }
