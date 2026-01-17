@@ -1,6 +1,8 @@
 package ru.selezneva.nftables.View.Panel.AuthPanel;
 
 import ru.selezneva.nftables.Controller.Auth.AuthorizeService;
+import ru.selezneva.nftables.Design.DesignComponentsFactory;
+import ru.selezneva.nftables.Enums.Colors;
 import ru.selezneva.nftables.Enums.Fonts;
 import ru.selezneva.nftables.Model.Root;
 import ru.selezneva.nftables.View.Panel.BasePanel;
@@ -18,7 +20,8 @@ public class AuthorizationPanel extends BasePanel {
     private JLabel passwordLabel = new JLabel("Пароль:");
     private JPasswordField passwordField = new JPasswordField(20);
     private JButton exitButton = new JButton("ВЫЙТИ");
-    private JButton enterButton = new JButton("ВОЙТИ");
+  //  private JButton enterButton = new JButton("ВОЙТИ");
+  private JButton enterButton = DesignComponentsFactory.createDesignedButton("войти");
 
     public AuthorizationPanel() {
         initUI();
@@ -124,11 +127,11 @@ public class AuthorizationPanel extends BasePanel {
         exitButton.setFocusPainted(false);
         exitButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
-        enterButton.setForeground(Color.WHITE);
-        enterButton.setBackground(new Color(0, 128, 0));
-        enterButton.setBorder(BorderFactory.createEmptyBorder(10, 25, 10, 25));
-        enterButton.setFocusPainted(false);
-        enterButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
+//        enterButton.setForeground(Color.WHITE);
+//        enterButton.setBackground(Colors.ACCEPT_BUTTON_NOT_PRESSED.getColor());
+//        enterButton.setBorder(BorderFactory.createEmptyBorder(10, 25, 10, 25));
+//        enterButton.setFocusPainted(false);
+//        enterButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
 
         buttonPanel.add(exitButton);
@@ -151,28 +154,28 @@ public class AuthorizationPanel extends BasePanel {
         });
         exitButton.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseEntered(java.awt.event.MouseEvent evt) {
-                exitButton.setBackground(new Color(139, 0, 0));
+                exitButton.setBackground(Colors.EXTI_BUTTON_PRESSED.getColor());
                 exitButton.setForeground(Color.WHITE);
             }
 
             public void mouseExited(java.awt.event.MouseEvent evt) {
                 exitButton.setBackground(Color.WHITE);
-                exitButton.setForeground(new Color(178, 34, 34));
+                exitButton.setForeground(Colors.EXTI_BUTTON_NOT_PRESSED.getColor());
             }
         });
-        enterButton.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseEntered(java.awt.event.MouseEvent evt) {
-                enterButton.setBackground(new Color(0, 100, 0));
-            }
-
-            public void mouseExited(java.awt.event.MouseEvent evt) {
-                enterButton.setBackground(new Color(0, 128, 0));
-            }
-        });
-        enterButton.getModel().addChangeListener(e -> {
-            if (enterButton.getModel().isPressed()) {
-                enterButton.setBackground(new Color(39, 174, 96));
-            }
-        });
+//        enterButton.addMouseListener(new java.awt.event.MouseAdapter() {
+//            public void mouseEntered(java.awt.event.MouseEvent evt) {
+//                enterButton.setBackground(Colors.ACCEPT_BUTTON_PRESSED.getColor());
+//            }
+//
+//            public void mouseExited(java.awt.event.MouseEvent evt) {
+//                enterButton.setBackground(Colors.ACCEPT_BUTTON_NOT_PRESSED.getColor());
+//            }
+//        });
+//        enterButton.getModel().addChangeListener(e -> {
+//            if (enterButton.getModel().isPressed()) {
+//                enterButton.setBackground(new Color(39, 174, 96));
+//            }
+//        });
     }
 }

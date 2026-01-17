@@ -8,6 +8,7 @@ import java.beans.PropertyChangeSupport;
 public class Root {
     private PropertyChangeSupport support= new PropertyChangeSupport(this);
     private static AuthorizeStatus authorizeStatus=AuthorizeStatus.NON_AUTHORIZED;
+
     private  String username;
     private String password;
 
@@ -29,6 +30,14 @@ public class Root {
     }
     public Root setPassword(String password) {
         this.password = password;
+        return this;
+    }
+    public String getUsername() {
+        return username;
+    }
+
+    public Root setUsername(String username) {
+        this.username = username;
         return this;
     }
     private static class Holder {

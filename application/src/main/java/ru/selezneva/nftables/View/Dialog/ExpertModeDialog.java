@@ -1,45 +1,78 @@
 package ru.selezneva.nftables.View.Dialog;
 
 import ru.selezneva.nftables.Controller.ExpertService;
+import ru.selezneva.nftables.Enums.Colors;
+import ru.selezneva.nftables.View.KeyListen;
+import ru.selezneva.nftables.View.utill.PanelUtill;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.KeyEvent;
 import java.io.IOException;
 import java.util.concurrent.ExecutionException;
 
 public class ExpertModeDialog extends BaseDialog {
 
     JTextArea console = new JTextArea("Поле для ввода сырых команд", 10, 30);
-    JButton yes = new JButton("сохранить");
+    JButton yes = new JButton("ввести");
     JButton no = new JButton("отмена");
-    JButton check = new JButton("проверка синтаксиса");
+    JButton check = new JButton("очистить");
+    Font consoleFont = new Font("Monospaced", Font.PLAIN, 14);
 
     public ExpertModeDialog(JFrame owner) {
         super("Режим эксперта - RAW команды", owner);
         setLayout(new BorderLayout(10, 10));
 
-        console.setFont(new Font("Monospaced", Font.PLAIN, 12));
-        console.setLineWrap(true);
-        console.setWrapStyleWord(true);
 
+        ((JComponent) getContentPane()).setBorder(
+                BorderFactory.createEmptyBorder(10, 10, 10, 10)
+        );
+        initView();
+        initListeners();
+        setSize(600, 500);
+        setLocationRelativeTo(owner);
+        setResizable(false);
+    }
+
+    private void initView(){
+        getContentPane().setBackground(Colors.DIALOG_BACKGROUND.getColor());
         JScrollPane scrollPane = new JScrollPane(console);
         scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
+
+        PanelUtill.setEnterButtonLoginInColor(yes);
+        PanelUtill.setExitButtonLoginInColor(no);
+        PanelUtill.setButtonLoginInColor(check);
 
         JPanel buttonPanel = new JPanel();
         buttonPanel.add(yes);
         buttonPanel.add(check);
         buttonPanel.add(no);
+        buttonPanel.setBackground(Colors.DIALOG_BACKGROUND.getColor());
 
         add(scrollPane, BorderLayout.CENTER);
         add(buttonPanel, BorderLayout.SOUTH);
 
-        ((JComponent) getContentPane()).setBorder(
-                BorderFactory.createEmptyBorder(10, 10, 10, 10)
-        );
-        initListeners();
-        setSize(500, 400);
-        setLocationRelativeTo(owner);
-        setResizable(false);
+        console.setLineWrap(true);
+        console.setWrapStyleWord(true);
+        console.setBackground(Colors.FIELD_FOR_INPUT.getColor());
+
+        console.setFont(consoleFont);
+
+    }
+
+    private void enterCommand() {
+        try {
+            String answ = ExpertService.enterRawNFTCommand(console.getText().split(" "));
+            if (!answ.contains("iptables")) {
+                JOptionPane.showMessageDialog(this, "Это не команда iptables!", "Ошибка!", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            console.setText(answ);
+            JOptionPane.showMessageDialog(this, "ОК!", "Успешно введена команда!", JOptionPane.INFORMATION_MESSAGE);
+        } catch (IOException | ExecutionException | InterruptedException ex) {
+            JOptionPane.showMessageDialog(this, "Ошибка при вводе команды iptables!", "Ошибка!", JOptionPane.ERROR_MESSAGE);
+            System.out.println(ex.getMessage());
+        }
     }
 
     private void initListeners() {
@@ -50,13 +83,19 @@ public class ExpertModeDialog extends BaseDialog {
         });
         yes.addActionListener(e -> {
             if (e.getSource().equals(yes)) {
-                try {
-                   String answ =  ExpertService.enterRawNFTCommand(console.getText().split(" "));
-                    console.setText(answ);
-                    System.out.println("OK");
-                } catch (IOException | ExecutionException | InterruptedException ex) {
-                    JOptionPane.showMessageDialog(this, "Ошибка при вводе команды nft!", "Ошибка!", JOptionPane.ERROR_MESSAGE);
-                    System.out.println(ex.getMessage());
+                enterCommand();
+            }
+        });
+        check.addActionListener(e -> {
+            if (e.getSource().equals(check)) {
+                console.setText("");
+            }
+        });
+        console.addKeyListener(new KeyListen() {
+            @Override
+            protected void key(KeyEvent e) {
+                if (e.getKeyCode() == KeyEvent.VK_ENTER) {
+                    enterCommand();
                 }
             }
         });
