@@ -1,6 +1,8 @@
 package ru.selezneva.nftables.View.Panel.AuthPanel;
 
 import ru.selezneva.nftables.Controller.Auth.AuthorizeService;
+import ru.selezneva.nftables.Design.DesignComponentsFactory;
+import ru.selezneva.nftables.Enums.ButtonTypes;
 import ru.selezneva.nftables.Enums.Fonts;
 import ru.selezneva.nftables.Model.Root;
 import ru.selezneva.nftables.View.Panel.BasePanel;
@@ -17,8 +19,8 @@ public class AuthorizationPanel extends BasePanel {
     private JLabel subtitleLabel = new JLabel("Введите пароль администратора");
     private JLabel passwordLabel = new JLabel("Пароль:");
     private JPasswordField passwordField = new JPasswordField(20);
-    private JButton exitButton = new JButton("ВЫЙТИ");
-    private JButton enterButton = new JButton("ВОЙТИ");
+    private JButton exitButton = DesignComponentsFactory.createDesignedButton("выйти", ButtonTypes.EXIT);
+    private JButton enterButton = DesignComponentsFactory.createDesignedButton("войти", ButtonTypes.ENTER);
 
     public AuthorizationPanel() {
         initUI();
@@ -115,22 +117,6 @@ public class AuthorizationPanel extends BasePanel {
         buttonPanel.setBackground(Color.WHITE);
         buttonPanel.setBorder(new EmptyBorder(10, 0, 0, 0));
 
-        exitButton.setForeground(new Color(178, 34, 34));
-        exitButton.setBackground(Color.WHITE);
-        exitButton.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(new Color(178, 34, 34), 1),
-                BorderFactory.createEmptyBorder(10, 25, 10, 25)
-        ));
-        exitButton.setFocusPainted(false);
-        exitButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
-
-        enterButton.setForeground(Color.WHITE);
-        enterButton.setBackground(new Color(0, 128, 0));
-        enterButton.setBorder(BorderFactory.createEmptyBorder(10, 25, 10, 25));
-        enterButton.setFocusPainted(false);
-        enterButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
-
-
         buttonPanel.add(exitButton);
         buttonPanel.add(enterButton);
 
@@ -148,31 +134,6 @@ public class AuthorizationPanel extends BasePanel {
                 throw new RuntimeException(ex);
             }
             System.out.println("Авторизация c паролем: " + StringUtill.parseFromPasswordTextField(passwordField.getPassword()));
-        });
-        exitButton.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseEntered(java.awt.event.MouseEvent evt) {
-                exitButton.setBackground(new Color(139, 0, 0));
-                exitButton.setForeground(Color.WHITE);
-            }
-
-            public void mouseExited(java.awt.event.MouseEvent evt) {
-                exitButton.setBackground(Color.WHITE);
-                exitButton.setForeground(new Color(178, 34, 34));
-            }
-        });
-        enterButton.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseEntered(java.awt.event.MouseEvent evt) {
-                enterButton.setBackground(new Color(0, 100, 0));
-            }
-
-            public void mouseExited(java.awt.event.MouseEvent evt) {
-                enterButton.setBackground(new Color(0, 128, 0));
-            }
-        });
-        enterButton.getModel().addChangeListener(e -> {
-            if (enterButton.getModel().isPressed()) {
-                enterButton.setBackground(new Color(39, 174, 96));
-            }
         });
     }
 }

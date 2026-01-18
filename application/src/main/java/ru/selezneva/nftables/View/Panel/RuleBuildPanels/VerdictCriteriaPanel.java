@@ -8,20 +8,20 @@ import java.awt.*;
 import java.util.Collections;
 
 public class VerdictCriteriaPanel extends BasePanel {
-    private String[] states = {"established", "new"};
-    private String[] chains = {"chain1:base", "chain2:base", "chain3:regular"};
     String[] verdicts = {"accept", "drop", "reject", "jump", "return"};
-    JComboBox<String> logLevelCheck = new JComboBox<>(states);
     JPanel radioPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 5));
     ButtonGroup btg = new ButtonGroup();
-    JComboBox<String> chainCheck = new JComboBox<>(chains);
     JTextField prefix = new JTextField();
     JCheckBox logLevelCheckBox = new JCheckBox("Уровень логирования:");
     JCheckBox logPrefxCheckBox = new JCheckBox("Префикс лога:");
     JCheckBox toChainCheckBox = new JCheckBox("Перейти к цепочке:");
+    private String[] states = {"established", "new"};
+    JComboBox<String> logLevelCheck = new JComboBox<>(states);
+    private String[] chains = {"chain1:base", "chain2:base", "chain3:regular"};
+    JComboBox<String> chainCheck = new JComboBox<>(chains);
 
-    public VerdictCriteriaPanel(){
-       setLayout(new GridBagLayout());
+    public VerdictCriteriaPanel() {
+        setLayout(new GridBagLayout());
         GridBagConstraints constraints = new GridBagConstraints();
         constraints.fill = GridBagConstraints.HORIZONTAL;
         constraints.insets = new Insets(5, 5, 5, 5);

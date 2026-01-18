@@ -12,7 +12,7 @@ public class LeftShowPanel extends JPanel {
     private String[] chains = {"chain1:base", "chain2:base", "chain3:regular"};
     private String[] hooks = {"prerouting", "input", "forward", "output", "postrouting"};
 
-    public  LeftShowPanel() {
+    public LeftShowPanel() {
         createChoicePanel();
         createStatusPanel();
         setLayout(new BorderLayout());

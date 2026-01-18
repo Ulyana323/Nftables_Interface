@@ -1,6 +1,5 @@
 package ru.selezneva.nftables.View.Frame;
 
-import ru.selezneva.nftables.View.Frame.BaseFrame;
 import ru.selezneva.nftables.View.Panel.AuthPanel.AuthorizationPanel;
 
 import java.awt.*;

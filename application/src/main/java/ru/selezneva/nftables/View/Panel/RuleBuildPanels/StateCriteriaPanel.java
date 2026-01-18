@@ -16,12 +16,10 @@ public class StateCriteriaPanel extends BasePanel {
     List<JCheckBox> directionCheck = new LinkedList<>();
 
     JTextField TTL = new JTextField(10);
-
-    private String[] states = {" Установленное (established)", "Новое (new)", "Cвязанное (related)","Неккоректное (invalid)"};
-
     JCheckBox state = new JCheckBox("Состояние:");
     JCheckBox direction = new JCheckBox("Направление:");
-    JCheckBox time = new JCheckBox( "Время жизни:");
+    JCheckBox time = new JCheckBox("Время жизни:");
+    private String[] states = {" Установленное (established)", "Новое (new)", "Cвязанное (related)", "Неккоректное (invalid)"};
 
     public StateCriteriaPanel() {
         setLayout(new GridBagLayout());
@@ -46,7 +44,7 @@ public class StateCriteriaPanel extends BasePanel {
 
         // Создаем панель для состояний
         JPanel statesPanel = new JPanel();
-        statesPanel.setLayout(new BoxLayout(statesPanel,BoxLayout.Y_AXIS));
+        statesPanel.setLayout(new BoxLayout(statesPanel, BoxLayout.Y_AXIS));
         for (String stateName : states) {
             JCheckBox cb = new JCheckBox(stateName);
             stateCheck.add(cb);
@@ -94,14 +92,14 @@ public class StateCriteriaPanel extends BasePanel {
         directionPanel.add(d);
         add(directionPanel, gbc);
 
-        gbc.gridy+=1;
-        gbc.gridx=0;
-        gbc.fill=GridBagConstraints.VERTICAL;
-        add(time,gbc);
-        gbc.gridx=1;
-        add(TTL,gbc);
+        gbc.gridy += 1;
+        gbc.gridx = 0;
+        gbc.fill = GridBagConstraints.VERTICAL;
+        add(time, gbc);
+        gbc.gridx = 1;
+        add(TTL, gbc);
 
-        time.addItemListener(e->{
+        time.addItemListener(e -> {
             TTL.setEnabled(time.isSelected());
         });
         TTL.setEnabled(time.isSelected());

@@ -1,6 +1,9 @@
 package ru.selezneva.nftables.View.utill;
 
+import ru.selezneva.nftables.Enums.Colors;
+
 import javax.swing.*;
+import java.awt.*;
 import java.util.List;
 
 public class PanelUtill {
@@ -13,6 +16,6 @@ public class PanelUtill {
                 j.setEnabled(parent.isSelected());
             }
         });
-
     }
+
 }

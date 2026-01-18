@@ -1,0 +1,16 @@
+package ru.selezneva.nftables.Controller;
+
+import ru.selezneva.nftables.View.utill.StringUtill;
+
+import java.io.IOException;
+import java.util.concurrent.ExecutionException;
+
+public class ExpertService {
+    public static String enterRawNFTCommand(String... command) throws IOException, ExecutionException, InterruptedException {
+        LinuxCommandExecutor linuxCommandExecutor = LinuxCommandExecutor.getInstance();
+        linuxCommandExecutor.executeSudoCommand(command);
+        System.out.println("1 "+linuxCommandExecutor.getLastInputText().toString());
+        System.out.println("2 "+StringUtill.fromListToStr(linuxCommandExecutor.getLastInputText()));
+        return StringUtill.fromListToStr(linuxCommandExecutor.getLastInputText());
+    }
+}

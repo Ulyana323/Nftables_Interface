@@ -117,6 +117,5 @@ public class MonitoringFrame extends BaseFrame {
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
 
 
-
     }
 }

@@ -1,14 +1,14 @@
 package ru.selezneva.nftables.Controller.Auth;
 
 import ru.selezneva.nftables.Controller.LinuxCommandExecutor;
-import ru.selezneva.nftables.Model.AuthorizeStatus;
+import ru.selezneva.nftables.Enums.AuthorizeStatus;
 import ru.selezneva.nftables.Model.Root;
 
 import java.io.IOException;
 
 public class AuthorizeService {
     public static void Auth(Root root) throws IOException, InterruptedException {
-        LinuxCommandExecutor commandExecutor = new LinuxCommandExecutor();
+        LinuxCommandExecutor commandExecutor = LinuxCommandExecutor.getInstance();
         if ((commandExecutor.authAsRoot(root.getPassword()))) {
             root.setAuthorized(AuthorizeStatus.AUTHORIZED);
         } else {

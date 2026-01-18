@@ -1,14 +1,11 @@
 package ru.selezneva.nftables.View.Panel.ShowPanel;
 
 import javax.swing.*;
-import javax.swing.table.JTableHeader;
 import java.awt.*;
-import java.util.ArrayList;
-import java.util.List;
 
 public class RightShowPanel extends JPanel {
     JPanel rulesPanel;
-    Object[] columns = new Object[]{"номер","цепочка","критерии","действия"};
+    Object[] columns = new Object[]{"номер", "цепочка", "критерии", "действия"};
     Object[][] data = {
             {1, "INPUT", "tcp dport 80", "ACCEPT"},
             {2, "INPUT", "tcp dport 22", "ACCEPT"},

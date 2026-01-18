@@ -8,7 +8,8 @@ import java.awt.*;
 public class ShowPanel extends BasePanel {
     RightShowPanel rightShowPanel = new RightShowPanel();
     LeftShowPanel leftShowPanel = new LeftShowPanel();
-    public ShowPanel(){
+
+    public ShowPanel() {
         setLayout(new BorderLayout());
 
         JSplitPane splitPane = new JSplitPane(

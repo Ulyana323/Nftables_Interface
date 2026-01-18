@@ -1,6 +1,6 @@
 package ru.selezneva.nftables.View.Frame;
 
-import ru.selezneva.nftables.Model.AuthorizeStatus;
+import ru.selezneva.nftables.Enums.AuthorizeStatus;
 import ru.selezneva.nftables.Model.Root;
 import ru.selezneva.nftables.View.Dialog.*;
 import ru.selezneva.nftables.View.Panel.PanelSwitcher;
@@ -151,6 +151,7 @@ public class MainFrame extends BaseFrame implements PropertyChangeListener {
 
         return jMenu;
     }
+
     @Override
     public void propertyChange(PropertyChangeEvent evt) {
         if (evt.getPropertyName().equals("auth")) {
