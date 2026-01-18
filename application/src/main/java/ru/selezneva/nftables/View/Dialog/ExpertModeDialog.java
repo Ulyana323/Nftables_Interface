@@ -1,9 +1,10 @@
 package ru.selezneva.nftables.View.Dialog;
 
 import ru.selezneva.nftables.Controller.ExpertService;
+import ru.selezneva.nftables.Design.DesignComponentsFactory;
+import ru.selezneva.nftables.Enums.ButtonTypes;
 import ru.selezneva.nftables.Enums.Colors;
 import ru.selezneva.nftables.View.KeyListen;
-import ru.selezneva.nftables.View.utill.PanelUtill;
 
 import javax.swing.*;
 import java.awt.*;
@@ -14,16 +15,14 @@ import java.util.concurrent.ExecutionException;
 public class ExpertModeDialog extends BaseDialog {
 
     JTextArea console = new JTextArea("Поле для ввода сырых команд", 10, 30);
-    JButton yes = new JButton("ввести");
-    JButton no = new JButton("отмена");
-    JButton check = new JButton("очистить");
+    JButton yes = DesignComponentsFactory.createDesignedButton("применить", ButtonTypes.ENTER);
+    JButton no = DesignComponentsFactory.createDesignedButton("отмена", ButtonTypes.EXIT);
+    JButton check = DesignComponentsFactory.createDesignedButton("очистить", ButtonTypes.DEFAULT);
     Font consoleFont = new Font("Monospaced", Font.PLAIN, 14);
 
     public ExpertModeDialog(JFrame owner) {
         super("Режим эксперта - RAW команды", owner);
         setLayout(new BorderLayout(10, 10));
-
-
         ((JComponent) getContentPane()).setBorder(
                 BorderFactory.createEmptyBorder(10, 10, 10, 10)
         );
@@ -34,14 +33,10 @@ public class ExpertModeDialog extends BaseDialog {
         setResizable(false);
     }
 
-    private void initView(){
+    private void initView() {
         getContentPane().setBackground(Colors.DIALOG_BACKGROUND.getColor());
         JScrollPane scrollPane = new JScrollPane(console);
         scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
-
-        PanelUtill.setEnterButtonLoginInColor(yes);
-        PanelUtill.setExitButtonLoginInColor(no);
-        PanelUtill.setButtonLoginInColor(check);
 
         JPanel buttonPanel = new JPanel();
         buttonPanel.add(yes);

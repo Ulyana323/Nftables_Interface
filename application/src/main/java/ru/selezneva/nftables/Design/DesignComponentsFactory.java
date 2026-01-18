@@ -1,15 +1,23 @@
 package ru.selezneva.nftables.Design;
 
+import ru.selezneva.nftables.Design.button.ButtonFactory;
+import ru.selezneva.nftables.Enums.ButtonTypes;
+
 import javax.swing.*;
 
 public class DesignComponentsFactory {
-    public static JButton createDesignedButton(String name) {
-        switch (name) {
-            case "войти": {
-                return ButtonFactory.createEnterButton();
+    public static JButton createDesignedButton(String name, ButtonTypes buttonType) {
+        switch (buttonType) {
+            case ENTER: {
+                return ButtonFactory.createEnterButton(name);
+            }
+            case EXIT: {
+                return ButtonFactory.createExitButton(name);
+            }
+            default: {
+                return ButtonFactory.createDefaultButton(name);
             }
         }
-        return null;
     }
 
     // public abstract JComponent createDesignedComponent(DesignedComponent);
