@@ -11,7 +11,7 @@ public class RuleBuilderDialog extends BaseDialog {
     JTabbedPane sections = new JTabbedPane(JTabbedPane.TOP, JTabbedPane.SCROLL_TAB_LAYOUT);
     PanelCreator ruleBuilderPanel = RuleBuilderPanelCreator.get();
 
-    String[] labels = new String[]{"таблица", "сетевой уровень", "транспортный уровень", "канальный уровень", "состояние", "вердикт"};
+    String[] labels = new String[]{"общие критерии", "транспортные протоколы", "специальные", "вердикт"};
 
     public RuleBuilderDialog(JFrame owner) throws ParseException {
         super("Конструктор правил",owner);

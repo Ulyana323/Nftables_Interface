@@ -18,4 +18,15 @@ public class PanelUtill {
         });
     }
 
+    public static void initRadioButtonlistener(JRadioButton parent, List<? extends JComponent> childs) {
+        for (JComponent j : childs) {
+            j.setEnabled(parent.isSelected());
+        }
+        parent.addItemListener(e -> {
+            for (JComponent j : childs) {
+                j.setEnabled(parent.isSelected());
+            }
+        });
+    }
+
 }

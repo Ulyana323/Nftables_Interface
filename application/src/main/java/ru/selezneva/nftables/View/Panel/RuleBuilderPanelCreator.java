@@ -2,7 +2,6 @@ package ru.selezneva.nftables.View.Panel;
 
 import ru.selezneva.nftables.View.Panel.RuleBuildPanels.*;
 
-import javax.swing.*;
 import java.text.ParseException;
 
 public class RuleBuilderPanelCreator extends PanelCreator {
@@ -10,12 +9,10 @@ public class RuleBuilderPanelCreator extends PanelCreator {
     public BasePanel createPanel(PanelType panelType) throws ParseException {
         BasePanel panel = null;
         switch (panelType){
-            case NET_BUILDER: panel = new NetCriteriaPanel(); break;
+            case COMMON_BUILDER: panel = new CommonCriteriaPanel(); break;
             case TRANSPORT_BUILDER: panel = new TransportCriteriaPanel(); break;
-            case STATE_BUILDER: panel = new StateCriteriaPanel(); break;
             case VERDICT_BUILDER: panel = new VerdictCriteriaPanel(); break;
-            case TABLE_BUILDER: panel = new TableCriteriaPanel(); break;
-            case CHANNEL_BUILDER: panel = new ChannelCriteriaPanel(); break;
+            case SPECIAL_BUILDER: panel = new SpecialCriteriaPanel(); break;
         }
         return panel;
     }

@@ -1,5 +1,6 @@
 package ru.selezneva.nftables.View.Panel.RuleBuildPanels;
 
+import com.google.common.collect.ImmutableList;
 import ru.selezneva.nftables.View.Panel.BasePanel;
 import ru.selezneva.nftables.View.utill.PanelUtill;
 
@@ -8,10 +9,15 @@ import java.awt.*;
 import java.util.Collections;
 
 public class VerdictCriteriaPanel extends BasePanel {
-    String[] verdicts = {"accept", "drop", "reject", "jump", "return"};
+
+    JRadioButton acceptRudioButton = new JRadioButton("accept");
+    JRadioButton dropRudioButton = new JRadioButton("drop");
+    JRadioButton rejectRudioButton = new JRadioButton("reject");
+    JRadioButton jumpRudioButton = new JRadioButton("jump");
+    JRadioButton logRudioButton = new JRadioButton("log");
     JPanel radioPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 5));
     ButtonGroup btg = new ButtonGroup();
-    JTextField prefix = new JTextField();
+    JTextField prefixField = new JTextField();
     JCheckBox logLevelCheckBox = new JCheckBox("Уровень логирования:");
     JCheckBox logPrefxCheckBox = new JCheckBox("Префикс лога:");
     JCheckBox toChainCheckBox = new JCheckBox("Перейти к цепочке:");
@@ -21,6 +27,12 @@ public class VerdictCriteriaPanel extends BasePanel {
     JComboBox<String> chainCheck = new JComboBox<>(chains);
 
     public VerdictCriteriaPanel() {
+        initView();
+        initListeners();
+
+    }
+
+    private void initView() {
         setLayout(new GridBagLayout());
         GridBagConstraints constraints = new GridBagConstraints();
         constraints.fill = GridBagConstraints.HORIZONTAL;
@@ -35,11 +47,18 @@ public class VerdictCriteriaPanel extends BasePanel {
         constraints.gridwidth = 4;
         constraints.anchor = GridBagConstraints.CENTER;
 
-        for (String verdict : verdicts) {
-            JRadioButton rb = new JRadioButton(verdict);
-            radioPanel.add(rb);
-            btg.add(rb);
-        }
+        radioPanel.add(acceptRudioButton);
+        radioPanel.add(dropRudioButton);
+        radioPanel.add(rejectRudioButton);
+        radioPanel.add(logRudioButton);
+        radioPanel.add(jumpRudioButton);
+
+        btg.add(acceptRudioButton);
+        btg.add(dropRudioButton);
+        btg.add(rejectRudioButton);
+        btg.add(logRudioButton);
+        btg.add(jumpRudioButton);
+
         add(radioPanel, constraints);
         row++;
 
@@ -55,7 +74,7 @@ public class VerdictCriteriaPanel extends BasePanel {
         constraints.anchor = GridBagConstraints.WEST;
         chainCheck.setPreferredSize(new Dimension(200, 25));
         add(chainCheck, constraints);
-        PanelUtill.initCheckBoxlistener(toChainCheckBox, Collections.singletonList(chainCheck));
+
         row++;
 
         // Префикс лога
@@ -68,9 +87,9 @@ public class VerdictCriteriaPanel extends BasePanel {
         constraints.gridx = 1;
         constraints.gridwidth = 3;
         constraints.anchor = GridBagConstraints.WEST;
-        prefix.setColumns(20);
-        add(prefix, constraints);
-        PanelUtill.initCheckBoxlistener(logPrefxCheckBox, Collections.singletonList(prefix));
+        prefixField.setColumns(20);
+        add(prefixField, constraints);
+
         row++;
 
         // Уровень логирования
@@ -84,10 +103,19 @@ public class VerdictCriteriaPanel extends BasePanel {
         constraints.gridwidth = 3;
         constraints.anchor = GridBagConstraints.WEST;
         logLevelCheck.setPreferredSize(new Dimension(150, 25));
-        PanelUtill.initCheckBoxlistener(logLevelCheckBox, Collections.singletonList(logLevelCheck));
         add(logLevelCheck, constraints);
 
         setBorder(BorderFactory.createTitledBorder("Вердикт"));
+    }
+
+    private void initListeners() {
+        PanelUtill.initCheckBoxlistener(logLevelCheckBox, Collections.singletonList(logLevelCheck));
+        PanelUtill.initCheckBoxlistener(logPrefxCheckBox, Collections.singletonList(prefixField));
+        PanelUtill.initCheckBoxlistener(toChainCheckBox, Collections.singletonList(chainCheck));
+        PanelUtill.initRadioButtonlistener(logRudioButton, ImmutableList.of(logLevelCheckBox,logPrefxCheckBox));
+        PanelUtill.initRadioButtonlistener(jumpRudioButton, ImmutableList.of(toChainCheckBox,chainCheck));
+
+
     }
 
 }
