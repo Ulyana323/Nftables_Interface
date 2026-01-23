@@ -1,6 +1,6 @@
 package ru.selezneva.nftables.Parsing.enums;
 
-public enum TableNames {
+public enum TableName {
     FILTER,
     NAT,
     MANGLE,

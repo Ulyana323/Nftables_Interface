@@ -1,6 +1,6 @@
 package ru.selezneva.nftables.Parsing.enums;
 
-public enum Chain {
+public enum ChainName {
     INPUT,
     OUTPUT,
     FORWARD,
