@@ -1,4 +1,4 @@
-package ru.selezneva.nftables.Parsing.enums;
+package ru.selezneva.nftables.Controller.Parsing.enums;
 
 public enum TableName {
     FILTER,
@@ -6,4 +6,5 @@ public enum TableName {
     MANGLE,
     RAW,
     SECURITY
+
 }

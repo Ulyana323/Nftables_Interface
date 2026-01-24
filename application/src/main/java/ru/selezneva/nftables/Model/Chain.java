@@ -1,23 +1,38 @@
 package ru.selezneva.nftables.Model;
 
-import ru.selezneva.nftables.Parsing.enums.ChainName;
-import ru.selezneva.nftables.Parsing.enums.Politics;
-import ru.selezneva.nftables.Parsing.enums.TableName;
+import ru.selezneva.nftables.Controller.Parsing.enums.ChainName;
+import ru.selezneva.nftables.Controller.Parsing.enums.Politics;
+import ru.selezneva.nftables.Controller.Parsing.enums.TableName;
+import ru.selezneva.nftables.Controller.Parsing.enums.Target;
 
-import java.util.List;
 import java.util.Map;
 
-public class Chain {
-    private final ChainName chainName;
-    private final Map<Integer,Rule> ruleList;
-    private final TableName tableName;
-    private final Politics politics;
+public class Chain implements IptableNode {
+    private final String chainName;
+    private Map<Integer, Rule> ruleList;
+    private TableName tableName;
+    private final Target politics;
 
 
-    public Chain(ChainName chainName, Map<Integer, Rule> ruleList, TableName tableName, Politics politics) {
+    public Chain(String chainName, Target politics) {
         this.chainName = chainName;
-        this.ruleList = ruleList;
-        this.tableName = tableName;
+        // this.ruleList = ruleList;
+        //  this.tableName = tableName;
         this.politics = politics;
+    }
+
+    @Override
+    public String render() {
+        return chainName + " " + politics.name();
+    }
+
+    @Override
+    public int countNodes() {
+        return 0;
+    }
+
+    @Override
+    public void addChild() {
+
     }
 }

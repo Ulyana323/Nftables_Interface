@@ -1,4 +1,4 @@
-package ru.selezneva.nftables.Parsing.enums;
+package ru.selezneva.nftables.Controller.Parsing.enums;
 
 public enum ParametersOptional {
     //todo перед этими критериями всегда -m!!!!!!

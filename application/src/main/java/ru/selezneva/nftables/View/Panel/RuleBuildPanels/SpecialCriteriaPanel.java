@@ -13,7 +13,6 @@ import java.util.List;
 
 public class SpecialCriteriaPanel extends BasePanel {
     JTextField sMAc = new JFormattedTextField(new MaskFormatter("##:##:##:##:##:##"));
-    JTextField dMac = new JFormattedTextField(new MaskFormatter("##:##:##:##:##:##"));
     JComboBox<String> opCombo = new JComboBox<>();
     JComboBox<String> ipCombo = new JComboBox<>();
     JCheckBox sourceMACCheckBox = new JCheckBox("MAC адрес источника:");
@@ -37,15 +36,13 @@ public class SpecialCriteriaPanel extends BasePanel {
     private void initView() {
         setLayout(new GridBagLayout());
 
-        add(sourceMACCheckBox, new GridBagConstraints(0, 0, 1, 1, 0.0, 0.0,
-                GridBagConstraints.BASELINE, GridBagConstraints.BOTH, new Insets(3, 1, 3, 1), 0, 0));
+        add(sourceMACCheckBox, new GridBagConstraints(0, 0, 1, 1, 1.0, 0.0,
+                GridBagConstraints.WEST, GridBagConstraints.NONE, new Insets(3, 1, 3, 1), 0, 0));
         sMAc.setColumns(20);
-        add(sMAc, new GridBagConstraints(1, 0, 1, 1, 0.0, 0.0,
-                GridBagConstraints.BASELINE, GridBagConstraints.BOTH, new Insets(3, 1, 3, 1), 0, 0));
-        add(sMAc, new GridBagConstraints(1, 0, 1, 1, 0.0, 0.0,
-                GridBagConstraints.BASELINE, GridBagConstraints.BOTH, new Insets(3, 1, 3, 1), 0, 0));
-        add(state, new GridBagConstraints(0, 1, 1, 1, 0.0, 0.0,
-                GridBagConstraints.BASELINE, GridBagConstraints.BOTH, new Insets(3, 1, 3, 1), 0, 0));
+        add(sMAc, new GridBagConstraints(2, 0, 1, 1, 1.0, 0.0,
+                GridBagConstraints.WEST, GridBagConstraints.NONE, new Insets(3, 1, 3, 1), 0, 0));
+        add(state, new GridBagConstraints(0, 1, 1, 1, 1.0, 0.0,
+                GridBagConstraints.WEST, GridBagConstraints.NONE, new Insets(3, 1, 3, 1), 0, 0));
         JPanel statesPanel = new JPanel();
         statesPanel.setLayout(new BoxLayout(statesPanel, BoxLayout.Y_AXIS));
         for (String stateName : states) {
@@ -59,12 +56,12 @@ public class SpecialCriteriaPanel extends BasePanel {
             });
             cb.setEnabled(state.isSelected());
         }
-        add(statesPanel, new GridBagConstraints(1, 1, 1, 1, 0.0, 0.0,
-                GridBagConstraints.BASELINE, GridBagConstraints.BOTH, new Insets(3, 1, 3, 1), 0, 0));
-        add(time, new GridBagConstraints(0, 2, 1, 1, 0.0, 0.0,
-                GridBagConstraints.BASELINE, GridBagConstraints.BOTH, new Insets(3, 1, 3, 1), 0, 0));
-        add(TTL, new GridBagConstraints(1, 2, 1, 1, 0.0, 0.0,
-                GridBagConstraints.BASELINE, GridBagConstraints.BOTH, new Insets(3, 1, 3, 1), 0, 0));
+        add(statesPanel, new GridBagConstraints(2, 1, 1, 1, 1.0, 0.0,
+                GridBagConstraints.WEST, GridBagConstraints.NONE, new Insets(3, 1, 3, 1), 0, 0));
+        add(time, new GridBagConstraints(0, 2, 1, 1, 1.0, 0.0,
+                GridBagConstraints.WEST, GridBagConstraints.NONE, new Insets(3, 1, 3, 1), 0, 0));
+        add(TTL, new GridBagConstraints(2, 2, 1, 1, 1.0, 0.0,
+                GridBagConstraints.WEST, GridBagConstraints.NONE, new Insets(3, 1, 3, 1), 0, 0));
 
 
         setBorder(BorderFactory.createTitledBorder("Явные критерии"));
@@ -77,7 +74,6 @@ public class SpecialCriteriaPanel extends BasePanel {
         TTL.setEnabled(time.isSelected());
         PanelUtill.initCheckBoxlistener(sourseIPCheckBox, Collections.singletonList(ipCombo));
         PanelUtill.initCheckBoxlistener(operationCheckBox, Collections.singletonList(opCombo));
-        PanelUtill.initCheckBoxlistener(destMACCheckBox, Collections.singletonList(dMac));
         PanelUtill.initCheckBoxlistener(sourceMACCheckBox, Collections.singletonList(sMAc));
 
 

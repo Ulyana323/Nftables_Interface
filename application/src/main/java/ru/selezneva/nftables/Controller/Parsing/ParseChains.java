@@ -1,0 +1,51 @@
+package ru.selezneva.nftables.Controller.Parsing;
+
+import ru.selezneva.nftables.Controller.CommandExecutor;
+import ru.selezneva.nftables.Controller.LinuxCommandExecutor;
+import ru.selezneva.nftables.Controller.Parsing.enums.*;
+import ru.selezneva.nftables.Model.Chain;
+import ru.selezneva.nftables.Model.IptableNode;
+
+import java.io.IOException;
+import java.util.LinkedList;
+import java.util.List;
+
+public class ParseChains implements Parser {
+
+    private final int extraSpacesAfterPolicy = 8;
+    private List<IptableNode> chains = new LinkedList<>();
+    private List<String> rawChains = new LinkedList<>();
+    private CommandExecutor commandExecutor;
+
+    @Override
+    public List<IptableNode> parse(String... table) {
+
+        commandExecutor = LinuxCommandExecutor.getInstance();
+        try {
+            //   commandExecutor.execute("update-alternatives", "--set", "iptables",  "/usr/sbin/iptables-nft" );
+            commandExecutor.execute(Family.IPTABLES.getName(), CommandName.LIST.getCommand(), "-n");
+            rawChains = commandExecutor.getLastInputText();
+            StringBuilder sb = new StringBuilder();
+            for (int i = 0; i < rawChains.size(); i++) {
+                if (rawChains.get(i).contains("Chain")) {
+                    try {
+                        sb.append(rawChains.get(i + 1)).append("\n");
+                        chains.add(new Chain(rawChains.get(i + 1),
+                                Target.valueOf(rawChains.get(i + 3).substring(0, rawChains.get(i + 3).length() - extraSpacesAfterPolicy))));
+                    } catch (IllegalArgumentException e) {
+                        System.out.println(e.getMessage());
+                        chains.add(new Chain(rawChains.get(i + 1), Target.NO));
+                    }
+                }
+            }
+            System.out.println(String.valueOf(sb));
+            for (IptableNode chain : chains) {
+                System.out.println(chain.render());
+            }
+
+        } catch (IOException e) {
+            throw new RuntimeException(e.getMessage());
+        }
+        return null;
+    }
+}

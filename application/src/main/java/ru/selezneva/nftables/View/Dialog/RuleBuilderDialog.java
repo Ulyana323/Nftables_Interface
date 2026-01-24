@@ -22,5 +22,6 @@ public class RuleBuilderDialog extends BaseDialog {
         getContentPane().add(sections);
         setSize(600, 400);
         setResizable(false);
+        pack();
     }
 }

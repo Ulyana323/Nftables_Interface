@@ -1,4 +1,4 @@
-package ru.selezneva.nftables.Parsing.enums;
+package ru.selezneva.nftables.Controller.Parsing.enums;
 
 public enum Target {
     ACCEPT("ACCEPT"),
@@ -6,7 +6,8 @@ public enum Target {
     LOG("LOG"),
     LOG_LEVEL("LOG --log-level"),
     LOG_PREFIX("LOG --log-prefix"),
-    REJECT("REGECT");
+    REJECT("REGECT"),
+    NO("NO");
 
     public String getCommand() {
         return command;

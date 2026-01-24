@@ -1,6 +1,6 @@
-package ru.selezneva.nftables.Parsing.enums;
+package ru.selezneva.nftables.Controller.Parsing.enums;
 
-public enum Commands {
+public enum CommandName {
     APPEND("-A"),
     DELETE("-D"),
     REPLACE("-R"),
@@ -19,7 +19,7 @@ public enum Commands {
 
     private final String command;
 
-    Commands(String command) {
+    CommandName(String command) {
         this.command = command;
     }
 }

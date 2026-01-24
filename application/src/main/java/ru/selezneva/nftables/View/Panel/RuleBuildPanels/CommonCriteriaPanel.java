@@ -1,5 +1,6 @@
 package ru.selezneva.nftables.View.Panel.RuleBuildPanels;
 
+import ru.selezneva.nftables.Controller.Parsing.ParseChains;
 import ru.selezneva.nftables.View.Panel.BasePanel;
 
 import javax.swing.*;
@@ -13,10 +14,10 @@ import java.util.List;
 import static ru.selezneva.nftables.View.utill.PanelUtill.initCheckBoxlistener;
 
 public class CommonCriteriaPanel extends BasePanel {
-    private String[] tables = {"table1", "table2", "table3"};
-    JComboBox<String> table = new JComboBox<>(tables);
-    private String[] chains = {"chain1:base", "chain2:base", "chain3:regular"};
-    JComboBox<String> chain = new JComboBox<>(chains);
+    private List<String> tables =new LinkedList<String>();
+    JComboBox<String> table; /*= new JComboBox<>(tables)*/;
+    private List<String> chains = new LinkedList<String>();
+    JComboBox<String> chain; /*= new JComboBox<>(chains)*/;
     JTextField sIP = new JFormattedTextField(new MaskFormatter("###.###.#.#"));
     JTextField dIP = new JFormattedTextField(new MaskFormatter("###.###.#.#"));
     JTextField sP = new JFormattedTextField(new MaskFormatter("####"));
@@ -49,16 +50,16 @@ public class CommonCriteriaPanel extends BasePanel {
         setLayout(new GridBagLayout());
         setBorder(BorderFactory.createTitledBorder("IPV4/IPV6"));
 
-        add(new JLabel("Таблица:"), new GridBagConstraints(0, 0, 1, 1, 0.0, 0.0,
+        add(new JLabel("Таблица:"), new GridBagConstraints(0, 0, 1, 1, 1.0, 0.0,
                 GridBagConstraints.CENTER, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 10));
 
-        add(table, new GridBagConstraints(1, 0, 1, 1, 0.0, 0.0,
+        add(table, new GridBagConstraints(1, 0, 1, 1, 1.0, 0.0,
                 GridBagConstraints.BASELINE, GridBagConstraints.BOTH, new Insets(3, 1, 3, 1), 0, 10));
 
-        add(new JLabel("Цепочка:"), new GridBagConstraints(2, 0, 1, 1, 0.0, 0.0,
+        add(new JLabel("Цепочка:"), new GridBagConstraints(2, 0, 1, 1, 1.0, 0.0,
                 GridBagConstraints.CENTER, GridBagConstraints.NONE, new Insets(3, 1, 3, 1), 0, 10));
 
-        add(chain, new GridBagConstraints(3, 0, 1, 1, 0.0, 0.0,
+        add(chain, new GridBagConstraints(3, 0, 1, 1, 1.0, 0.0,
                 GridBagConstraints.BASELINE, GridBagConstraints.BOTH, new Insets(3, 1, 3, 1), 0, 10));
 
         add(protocolCheckbox, new GridBagConstraints(0, 1, 1, 1, 0.0, 0.0,
@@ -120,6 +121,12 @@ public class CommonCriteriaPanel extends BasePanel {
     }
 
     private void initListeners(){
+        protocolCheckbox.addActionListener(e->{
+            if(e.getSource().equals(protocolCheckbox)){
+                ParseChains parceChains= new ParseChains();
+                parceChains.parse();
+            }
+        });
         initCheckBoxlistener(sourceIP, Collections.singletonList(sIP));
         initCheckBoxlistener(destIPCheckbox, Collections.singletonList(dIP));
         initCheckBoxlistener(sourcePortCheckbox, Collections.singletonList(sP));

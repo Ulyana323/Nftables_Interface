@@ -15,7 +15,7 @@ public class AuthorizeService {
             root.setAuthorized(AuthorizeStatus.ERROR_WHILE_AUTHORIZING);
         }
         root.setAuthorized(AuthorizeStatus.NON_AUTHORIZED);
-        System.out.println("авторизация : " + commandExecutor.authAsRoot(root.getPassword()));
+        System.out.println("авторизация : " + commandExecutor.execute(root.getPassword()));
     }
 
 }

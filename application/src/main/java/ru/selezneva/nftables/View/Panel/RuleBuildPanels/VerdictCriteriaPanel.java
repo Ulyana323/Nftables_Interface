@@ -47,6 +47,7 @@ public class VerdictCriteriaPanel extends BasePanel {
         constraints.gridwidth = 4;
         constraints.anchor = GridBagConstraints.CENTER;
 
+
         radioPanel.add(acceptRudioButton);
         radioPanel.add(dropRudioButton);
         radioPanel.add(rejectRudioButton);

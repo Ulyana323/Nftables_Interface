@@ -65,6 +65,7 @@ public class MainFrame extends BaseFrame implements PropertyChangeListener {
 
         setSize(new Dimension(700, 300));
         setVisible(false);
+        pack();
         setJMenuBar(createUpMenu());
         setLocationRelativeTo(null);
     }

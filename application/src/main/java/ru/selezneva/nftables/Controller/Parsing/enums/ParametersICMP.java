@@ -1,6 +1,6 @@
-package ru.selezneva.nftables.Parsing.enums;
+package ru.selezneva.nftables.Controller.Parsing.enums;
 
-public enum ParametersICMP {
+public enum ParametersICMP{
     ICMP_TYPE("--icmp-type");
     public String getCriterion() {
         return criterion;

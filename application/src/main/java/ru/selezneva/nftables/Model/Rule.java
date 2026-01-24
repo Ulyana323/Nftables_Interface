@@ -1,7 +1,7 @@
 package ru.selezneva.nftables.Model;
 
-import ru.selezneva.nftables.Parsing.enums.ChainName;
-import ru.selezneva.nftables.Parsing.enums.Target;
+import ru.selezneva.nftables.Controller.Parsing.enums.ChainName;
+import ru.selezneva.nftables.Controller.Parsing.enums.Target;
 
 import java.util.List;
 

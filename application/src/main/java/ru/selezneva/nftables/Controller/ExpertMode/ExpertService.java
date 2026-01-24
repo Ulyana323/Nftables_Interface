@@ -1,5 +1,6 @@
-package ru.selezneva.nftables.Controller;
+package ru.selezneva.nftables.Controller.ExpertMode;
 
+import ru.selezneva.nftables.Controller.LinuxCommandExecutor;
 import ru.selezneva.nftables.View.utill.StringUtill;
 
 import java.io.IOException;
