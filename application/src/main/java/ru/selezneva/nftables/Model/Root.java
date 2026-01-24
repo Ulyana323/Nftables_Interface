@@ -36,6 +36,11 @@ public class Root {
         return username;
     }
 
+    public boolean isAuthorized()
+    {
+        return authorizeStatus.equals(AuthorizeStatus.AUTHORIZED);
+    }
+
     public Root setUsername(String username) {
         this.username = username;
         return this;

@@ -16,7 +16,7 @@ import java.util.function.Consumer;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
 
-public class LinuxCommandExecutor implements CommandExecutor {
+public class LinuxCommandExecutor implements CommandExecutor{
     Logger logger= Logger.getLogger(this.getClass().getName());
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private static String sudoPassword = null;

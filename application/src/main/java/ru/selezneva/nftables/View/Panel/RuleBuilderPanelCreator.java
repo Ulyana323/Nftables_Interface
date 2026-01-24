@@ -1,18 +1,36 @@
 package ru.selezneva.nftables.View.Panel;
 
-import ru.selezneva.nftables.View.Panel.RuleBuildPanels.*;
+import ru.selezneva.nftables.View.Panel.RuleBuildPanels.CommonCriteriaPanel;
+import ru.selezneva.nftables.View.Panel.RuleBuildPanels.SpecialCriteriaPanel;
+import ru.selezneva.nftables.View.Panel.RuleBuildPanels.TransportCriteriaPanel;
+import ru.selezneva.nftables.View.Panel.RuleBuildPanels.VerdictCriteriaPanel;
 
+import java.io.IOException;
 import java.text.ParseException;
 
 public class RuleBuilderPanelCreator extends PanelCreator {
     @Override
     public BasePanel createPanel(PanelType panelType) throws ParseException {
         BasePanel panel = null;
-        switch (panelType){
-            case COMMON_BUILDER: panel = new CommonCriteriaPanel(); break;
-            case TRANSPORT_BUILDER: panel = new TransportCriteriaPanel(); break;
-            case VERDICT_BUILDER: panel = new VerdictCriteriaPanel(); break;
-            case SPECIAL_BUILDER: panel = new SpecialCriteriaPanel(); break;
+        switch (panelType) {
+            case COMMON_BUILDER: {
+                try {
+                    panel = new CommonCriteriaPanel();
+                }catch (IOException e){
+                    System.out.println(e.getMessage());
+                }
+
+                break;
+            }
+            case TRANSPORT_BUILDER:
+                panel = new TransportCriteriaPanel();
+                break;
+            case VERDICT_BUILDER:
+                panel = new VerdictCriteriaPanel();
+                break;
+            case SPECIAL_BUILDER:
+                panel = new SpecialCriteriaPanel();
+                break;
         }
         return panel;
     }

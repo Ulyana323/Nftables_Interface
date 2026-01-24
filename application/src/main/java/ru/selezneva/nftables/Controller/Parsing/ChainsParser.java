@@ -10,7 +10,7 @@ import java.io.IOException;
 import java.util.LinkedList;
 import java.util.List;
 
-public class ParseChains implements Parser {
+public class ChainsParser implements Parser {
 
     private final int extraSpacesAfterPolicy = 8;
     private List<IptableNode> chains = new LinkedList<>();
@@ -46,6 +46,6 @@ public class ParseChains implements Parser {
         } catch (IOException e) {
             throw new RuntimeException(e.getMessage());
         }
-        return null;
+        return chains;
     }
 }

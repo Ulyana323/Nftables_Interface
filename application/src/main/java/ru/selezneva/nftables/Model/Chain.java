@@ -1,12 +1,13 @@
 package ru.selezneva.nftables.Model;
 
+import lombok.Getter;
 import ru.selezneva.nftables.Controller.Parsing.enums.ChainName;
 import ru.selezneva.nftables.Controller.Parsing.enums.Politics;
 import ru.selezneva.nftables.Controller.Parsing.enums.TableName;
 import ru.selezneva.nftables.Controller.Parsing.enums.Target;
 
 import java.util.Map;
-
+@Getter
 public class Chain implements IptableNode {
     private final String chainName;
     private Map<Integer, Rule> ruleList;

@@ -35,7 +35,7 @@ public class MainFrame extends BaseFrame implements PropertyChangeListener {
 
         setLayout(new BorderLayout());
         expertModeDialog = new ExpertModeDialog(this);
-        buildRulesDialog = new RuleBuilderDialog(this);
+      //  buildRulesDialog = new RuleBuilderDialog(this);
         authFrame = new AuthorizationFrame();
         tableCreateDialog = new TableCreateDialog(this);
         chainCreateDialog = new ChainCreateDialog(this);
@@ -45,7 +45,7 @@ public class MainFrame extends BaseFrame implements PropertyChangeListener {
 
 
         panelSwitcher.addWhatToSwitch(showPanel, "show");
-        frameSwitcher.addWhatToSwitch(buildRulesDialog, "builder");
+
         frameSwitcher.addWhatToSwitch(authFrame, "auth");
         frameSwitcher.addWhatToSwitch(tableCreateDialog, "newTable");
         frameSwitcher.addWhatToSwitch(chainCreateDialog, "newChain");
@@ -70,7 +70,14 @@ public class MainFrame extends BaseFrame implements PropertyChangeListener {
         setLocationRelativeTo(null);
     }
 
-    private void initListeners() {
+    private void initRuleBuilder()  {
+        try {
+            buildRulesDialog = new RuleBuilderDialog(this);
+            frameSwitcher.addWhatToSwitch(buildRulesDialog, "builder");
+        } catch (ParseException e) {
+            throw new RuntimeException(e);
+        }
+
     }
 
     private JMenuBar createUpMenu() {
@@ -158,8 +165,10 @@ public class MainFrame extends BaseFrame implements PropertyChangeListener {
         if (evt.getPropertyName().equals("auth")) {
             System.out.println("PROPERTY CHANGED!");
             if (evt.getNewValue().equals(AuthorizeStatus.AUTHORIZED)) {
+                initRuleBuilder();
                 authFrame.setVisible(false);
                 this.setVisible(true);
+
             } else if (evt.getNewValue().equals(AuthorizeStatus.ERROR_WHILE_AUTHORIZING)) {
                 JOptionPane.showMessageDialog(authFrame, "Упс) Неверный пароль!", "Ошибка авторизации", JOptionPane.ERROR_MESSAGE);
             }

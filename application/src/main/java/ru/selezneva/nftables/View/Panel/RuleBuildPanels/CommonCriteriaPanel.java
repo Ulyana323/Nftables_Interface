@@ -1,23 +1,27 @@
 package ru.selezneva.nftables.View.Panel.RuleBuildPanels;
 
-import ru.selezneva.nftables.Controller.Parsing.ParseChains;
+import ru.selezneva.nftables.Controller.Parsing.ChainsParser;
+import ru.selezneva.nftables.Model.Chain;
+import ru.selezneva.nftables.Model.Root;
 import ru.selezneva.nftables.View.Panel.BasePanel;
 
 import javax.swing.*;
 import javax.swing.text.MaskFormatter;
 import java.awt.*;
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
+import java.io.IOException;
 import java.text.ParseException;
 import java.util.Collections;
-import java.util.LinkedList;
-import java.util.List;
 
 import static ru.selezneva.nftables.View.utill.PanelUtill.initCheckBoxlistener;
 
-public class CommonCriteriaPanel extends BasePanel {
-    private List<String> tables =new LinkedList<String>();
-    JComboBox<String> table; /*= new JComboBox<>(tables)*/;
-    private List<String> chains = new LinkedList<String>();
-    JComboBox<String> chain; /*= new JComboBox<>(chains)*/;
+public class CommonCriteriaPanel extends BasePanel implements PropertyChangeListener {
+    private final CriteriaModel criteriaModel=  CriteriaModel.Builder().build();
+    Root root = Root.get();
+    private String[] tables = {"filter","nat","mangle"};
+    JComboBox<String> table = new JComboBox<>(tables);
+    JComboBox<String> chain;
     JTextField sIP = new JFormattedTextField(new MaskFormatter("###.###.#.#"));
     JTextField dIP = new JFormattedTextField(new MaskFormatter("###.###.#.#"));
     JTextField sP = new JFormattedTextField(new MaskFormatter("####"));
@@ -40,9 +44,19 @@ public class CommonCriteriaPanel extends BasePanel {
 
 
 
-    public CommonCriteriaPanel() throws ParseException {
+    public CommonCriteriaPanel() throws IOException, ParseException {
+        String[] chains=new String[criteriaModel.getChains().size()];
+        for(int i=0;i<criteriaModel.getChains().size();i++){
+            Chain curChain=(Chain)criteriaModel.getChains().get(i);
+            chains[i]=curChain.getChainName();
+        }
+        this.chain=new JComboBox<>(chains);
+
+        root.addPropertyChangeListener(this);
         initView();
         initListeners();
+    }
+    private void initChains() throws IOException {
 
     }
 
@@ -54,13 +68,13 @@ public class CommonCriteriaPanel extends BasePanel {
                 GridBagConstraints.CENTER, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 10));
 
         add(table, new GridBagConstraints(1, 0, 1, 1, 1.0, 0.0,
-                GridBagConstraints.BASELINE, GridBagConstraints.BOTH, new Insets(3, 1, 3, 1), 0, 10));
+                GridBagConstraints.BASELINE, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 10));
 
         add(new JLabel("Цепочка:"), new GridBagConstraints(2, 0, 1, 1, 1.0, 0.0,
                 GridBagConstraints.CENTER, GridBagConstraints.NONE, new Insets(3, 1, 3, 1), 0, 10));
 
         add(chain, new GridBagConstraints(3, 0, 1, 1, 1.0, 0.0,
-                GridBagConstraints.BASELINE, GridBagConstraints.BOTH, new Insets(3, 1, 3, 1), 0, 10));
+                GridBagConstraints.BASELINE, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 10));
 
         add(protocolCheckbox, new GridBagConstraints(0, 1, 1, 1, 0.0, 0.0,
                 GridBagConstraints.BASELINE, GridBagConstraints.BOTH, new Insets(3, 1, 3, 1), 0, 0));
@@ -123,7 +137,7 @@ public class CommonCriteriaPanel extends BasePanel {
     private void initListeners(){
         protocolCheckbox.addActionListener(e->{
             if(e.getSource().equals(protocolCheckbox)){
-                ParseChains parceChains= new ParseChains();
+                ChainsParser parceChains= new ChainsParser();
                 parceChains.parse();
             }
         });
@@ -138,4 +152,14 @@ public class CommonCriteriaPanel extends BasePanel {
 
     }
 
+    @Override
+    public void propertyChange(PropertyChangeEvent evt) {
+        if(evt.getPropertyName().equals("auth") && root.isAuthorized()){
+            try {
+                initChains();
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }
+    }
 }
