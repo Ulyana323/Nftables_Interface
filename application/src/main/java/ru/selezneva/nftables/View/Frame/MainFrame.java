@@ -2,6 +2,7 @@ package ru.selezneva.nftables.View.Frame;
 
 import ru.selezneva.nftables.Enums.AuthorizeStatus;
 import ru.selezneva.nftables.Model.Root;
+import ru.selezneva.nftables.RuleCreateController;
 import ru.selezneva.nftables.View.Dialog.*;
 import ru.selezneva.nftables.View.Panel.PanelSwitcher;
 import ru.selezneva.nftables.View.Panel.ShowPanel.ShowPanel;
@@ -11,14 +12,16 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
+import java.beans.PropertyChangeSupport;
 import java.text.ParseException;
 
 public class MainFrame extends BaseFrame implements PropertyChangeListener {
+    PropertyChangeSupport pcs=new PropertyChangeSupport(this);
     private final PanelSwitcher panelSwitcher = PanelSwitcher.get();
     private final Switcher frameSwitcher = Switcher.get();
 
     JPanel showPanel = new ShowPanel();
-    JDialog buildRulesDialog;
+    RuleBuilderDialog buildRulesDialog;
     JFrame authFrame;
     JDialog tableCreateDialog;
     JDialog chainCreateDialog;
@@ -74,9 +77,14 @@ public class MainFrame extends BaseFrame implements PropertyChangeListener {
         try {
             buildRulesDialog = new RuleBuilderDialog(this);
             frameSwitcher.addWhatToSwitch(buildRulesDialog, "builder");
+            pcs.firePropertyChange("commonCriteria",buildRulesDialog.getCommonCriteriaPanel(),buildRulesDialog.getCommonCriteriaPanel());
+            pcs.firePropertyChange("specialCriteria",buildRulesDialog.getSpecialCriteriaPanel(),buildRulesDialog.getSpecialCriteriaPanel());
+            pcs.firePropertyChange("transportCriteria",buildRulesDialog.getTransportCriteriaPanel(),buildRulesDialog.getVerdictCriteriaPanel());
+            pcs.firePropertyChange("verdictCriteria",buildRulesDialog.getVerdictCriteriaPanel(),buildRulesDialog.getVerdictCriteriaPanel());
         } catch (ParseException e) {
             throw new RuntimeException(e);
         }
+
 
     }
 
@@ -87,6 +95,7 @@ public class MainFrame extends BaseFrame implements PropertyChangeListener {
         addRule.addActionListener((ActionEvent e) -> {
             if (e.getSource().equals(addRule)) {
                 frameSwitcher.switchIt("builder");
+                pcs.firePropertyChange("newRuleAction",0,0);
             }
         });
         JMenuItem editRule = new JMenuItem("Редактировать");
@@ -160,6 +169,14 @@ public class MainFrame extends BaseFrame implements PropertyChangeListener {
         return jMenu;
     }
 
+    public void addPropertyChangeListener(PropertyChangeListener pcl) {
+        pcs.addPropertyChangeListener(pcl);
+    }
+
+    public void removePropertyChangeListener(PropertyChangeListener pcl) {
+        pcs.removePropertyChangeListener(pcl);
+    }
+
     @Override
     public void propertyChange(PropertyChangeEvent evt) {
         if (evt.getPropertyName().equals("auth")) {
@@ -173,5 +190,9 @@ public class MainFrame extends BaseFrame implements PropertyChangeListener {
                 JOptionPane.showMessageDialog(authFrame, "Упс) Неверный пароль!", "Ошибка авторизации", JOptionPane.ERROR_MESSAGE);
             }
         }
+    }
+
+    private void initListeners(){
+        addPropertyChangeListener(RuleCreateController.get());
     }
 }

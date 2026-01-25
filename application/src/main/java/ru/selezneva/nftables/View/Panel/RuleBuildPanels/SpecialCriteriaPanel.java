@@ -1,5 +1,6 @@
 package ru.selezneva.nftables.View.Panel.RuleBuildPanels;
 
+import ru.selezneva.nftables.Model.criteria.SpecialCriteriaModel;
 import ru.selezneva.nftables.View.Panel.BasePanel;
 import ru.selezneva.nftables.View.utill.PanelUtill;
 
@@ -12,6 +13,7 @@ import java.util.LinkedList;
 import java.util.List;
 
 public class SpecialCriteriaPanel extends BasePanel {
+    private SpecialCriteriaModel model;
     JTextField sMAc = new JFormattedTextField(new MaskFormatter("##:##:##:##:##:##"));
     JComboBox<String> opCombo = new JComboBox<>();
     JComboBox<String> ipCombo = new JComboBox<>();
@@ -26,7 +28,6 @@ public class SpecialCriteriaPanel extends BasePanel {
     JCheckBox state = new JCheckBox("Состояние:");
     JCheckBox time = new JCheckBox("Время жизни:");
     private String[] states = {" Установленное (established)", "Новое (new)", "Cвязанное (related)", "Неккоректное (invalid)"};
-
 
     public SpecialCriteriaPanel() throws ParseException {
         initView();
@@ -48,7 +49,6 @@ public class SpecialCriteriaPanel extends BasePanel {
         for (String stateName : states) {
             JCheckBox cb = new JCheckBox(stateName);
             stateCheck.add(cb);
-            Component add = statesPanel.add(cb);
             state.addItemListener(e -> {
                 boolean enabled = state.isSelected();
                 cb.setEnabled(enabled);
@@ -62,8 +62,6 @@ public class SpecialCriteriaPanel extends BasePanel {
                 GridBagConstraints.WEST, GridBagConstraints.NONE, new Insets(3, 1, 3, 1), 0, 0));
         add(TTL, new GridBagConstraints(2, 2, 1, 1, 1.0, 0.0,
                 GridBagConstraints.WEST, GridBagConstraints.NONE, new Insets(3, 1, 3, 1), 0, 0));
-
-
         setBorder(BorderFactory.createTitledBorder("Явные критерии"));
     }
 
@@ -75,7 +73,14 @@ public class SpecialCriteriaPanel extends BasePanel {
         PanelUtill.initCheckBoxlistener(sourseIPCheckBox, Collections.singletonList(ipCombo));
         PanelUtill.initCheckBoxlistener(operationCheckBox, Collections.singletonList(opCombo));
         PanelUtill.initCheckBoxlistener(sourceMACCheckBox, Collections.singletonList(sMAc));
+    }
 
+    private void gatherValues(){
+        this.model=SpecialCriteriaModel.builder()
+                .sMAc(PanelUtill.getSelectedCriteriaFieldValue(sourceMACCheckBox,sMAc))
+                .TTL(PanelUtill.getSelectedCriteriaFieldValue(time,TTL))
+                .state(model.parseState(stateCheck.stream().filter(AbstractButton::isSelected).findFirst().orElse(null).getText()))
+                .build();
 
     }
 

@@ -2,8 +2,10 @@ package ru.selezneva.nftables.View.Panel.RuleBuildPanels;
 
 import ru.selezneva.nftables.Controller.Parsing.ChainsParser;
 import ru.selezneva.nftables.Model.Chain;
+import ru.selezneva.nftables.Model.criteria.CommonCriteriaModel;
 import ru.selezneva.nftables.Model.Root;
 import ru.selezneva.nftables.View.Panel.BasePanel;
+import ru.selezneva.nftables.View.utill.PanelUtill;
 
 import javax.swing.*;
 import javax.swing.text.MaskFormatter;
@@ -17,7 +19,7 @@ import java.util.Collections;
 import static ru.selezneva.nftables.View.utill.PanelUtill.initCheckBoxlistener;
 
 public class CommonCriteriaPanel extends BasePanel implements PropertyChangeListener {
-    private final CriteriaModel criteriaModel=  CriteriaModel.Builder().build();
+    private  CommonCriteriaModel criteriaModel;
     Root root = Root.get();
     private String[] tables = {"filter","nat","mangle"};
     JComboBox<String> table = new JComboBox<>(tables);
@@ -42,6 +44,8 @@ public class CommonCriteriaPanel extends BasePanel implements PropertyChangeList
     private String[] protocols = {"tcp", "udp", "icmp", "любой"};
     JComboBox<String> protocolCheck = new JComboBox<>(protocols);
 
+    JButton next = new JButton("далее");
+    JButton back = new JButton("назад");
 
 
     public CommonCriteriaPanel() throws IOException, ParseException {
@@ -61,6 +65,7 @@ public class CommonCriteriaPanel extends BasePanel implements PropertyChangeList
     }
 
     private void initView(){
+
         setLayout(new GridBagLayout());
         setBorder(BorderFactory.createTitledBorder("IPV4/IPV6"));
 
@@ -130,8 +135,13 @@ public class CommonCriteriaPanel extends BasePanel implements PropertyChangeList
 
         add(fragments, new GridBagConstraints(3, 7, 1, 1, 0.0, 0.0,
                 GridBagConstraints.BASELINE, GridBagConstraints.BOTH, new Insets(3, 1, 3, 1), 0, 0));
+    }
 
-
+    private JPanel createButtonPanel(){
+        JPanel jpanel= new JPanel();
+        jpanel.add(back);
+        jpanel.add(next);
+        return jpanel;
     }
 
     private void initListeners(){
@@ -161,5 +171,19 @@ public class CommonCriteriaPanel extends BasePanel implements PropertyChangeList
                 throw new RuntimeException(e);
             }
         }
+    }
+
+    private void gatherValues(){
+      this.criteriaModel = CommonCriteriaModel.Builder().sourceIP(PanelUtill.getSelectedCriteriaFieldValue(sourceIP,sIP))
+              .destIP(PanelUtill.getSelectedCriteriaFieldValue(destIPCheckbox,dIP))
+              .sourcePort(PanelUtill.getSelectedCriteriaFieldValue(sourcePortCheckbox,sP))
+              .destPort(PanelUtill.getSelectedCriteriaFieldValue(destPortCheckbox,dP))
+              .fromInterface((String) PanelUtill.getSelectedCriteriaComboBoxValue(interfaceInCheckbox,interfceIn))
+              .toInterface((String) PanelUtill.getSelectedCriteriaComboBoxValue(interfaceOutCheckbox,interfaceOut))
+              .protocol((String) PanelUtill.getSelectedCriteriaComboBoxValue(protocolCheckbox,protocolCheck))
+              .fragments(fragmentsCheckbox.isSelected())
+              .table(table.getSelectedItem().toString())
+              .chain(chain.getSelectedItem().toString())
+              .build();
     }
 }

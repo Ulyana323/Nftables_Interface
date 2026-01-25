@@ -1,14 +1,20 @@
 package ru.selezneva.nftables.View.Panel.RuleBuildPanels;
 
 import com.google.common.collect.ImmutableList;
+import ru.selezneva.nftables.Model.criteria.VerdictCriteriaModel;
 import ru.selezneva.nftables.View.Panel.BasePanel;
 import ru.selezneva.nftables.View.utill.PanelUtill;
 
 import javax.swing.*;
 import java.awt.*;
 import java.util.Collections;
+import java.util.LinkedList;
+import java.util.List;
 
 public class VerdictCriteriaPanel extends BasePanel {
+    private  VerdictCriteriaModel model;
+
+    private List<JRadioButton> targetsList= new LinkedList<>();
 
     JRadioButton acceptRudioButton = new JRadioButton("accept");
     JRadioButton dropRudioButton = new JRadioButton("drop");
@@ -25,11 +31,19 @@ public class VerdictCriteriaPanel extends BasePanel {
     JComboBox<String> logLevelCheck = new JComboBox<>(states);
     private String[] chains = {"chain1:base", "chain2:base", "chain3:regular"};
     JComboBox<String> chainCheck = new JComboBox<>(chains);
+    JButton next = new JButton("Создать правило");
+    JButton back = new JButton("назад");
 
     public VerdictCriteriaPanel() {
         initView();
         initListeners();
 
+    }
+    private JPanel createButtonPanel(){
+        JPanel jpanel= new JPanel();
+        jpanel.add(back);
+        jpanel.add(next);
+        return jpanel;
     }
 
     private void initView() {
@@ -49,10 +63,19 @@ public class VerdictCriteriaPanel extends BasePanel {
 
 
         radioPanel.add(acceptRudioButton);
+        targetsList.add(acceptRudioButton);
+
         radioPanel.add(dropRudioButton);
+        targetsList.add(dropRudioButton);
+
         radioPanel.add(rejectRudioButton);
+        targetsList.add(rejectRudioButton);
+
         radioPanel.add(logRudioButton);
+        targetsList.add(logRudioButton);
+
         radioPanel.add(jumpRudioButton);
+        targetsList.add(jumpRudioButton);
 
         btg.add(acceptRudioButton);
         btg.add(dropRudioButton);
@@ -105,6 +128,13 @@ public class VerdictCriteriaPanel extends BasePanel {
         constraints.anchor = GridBagConstraints.WEST;
         logLevelCheck.setPreferredSize(new Dimension(150, 25));
         add(logLevelCheck, constraints);
+        row++;
+
+        add(new JSeparator(), new GridBagConstraints(0, row, 4, 1, 1.0, 0.0,
+                GridBagConstraints.LINE_END, GridBagConstraints.BOTH, new Insets(15, 1, 3, 1), 0, 0));
+        row++;
+        add(next, new GridBagConstraints(2, row+1, 1, 1, 1.0, 0.0,
+                GridBagConstraints.EAST, GridBagConstraints.NONE, new Insets(20, 1, 0, 1), 0, 0));
 
         setBorder(BorderFactory.createTitledBorder("Вердикт"));
     }
@@ -115,8 +145,15 @@ public class VerdictCriteriaPanel extends BasePanel {
         PanelUtill.initCheckBoxlistener(toChainCheckBox, Collections.singletonList(chainCheck));
         PanelUtill.initRadioButtonlistener(logRudioButton, ImmutableList.of(logLevelCheckBox,logPrefxCheckBox));
         PanelUtill.initRadioButtonlistener(jumpRudioButton, ImmutableList.of(toChainCheckBox,chainCheck));
-
-
+    }
+    private void gatherValues()
+    {
+        this.model = VerdictCriteriaModel.builder()
+                .toChain((String) PanelUtill.getSelectedCriteriaComboBoxValue(toChainCheckBox,chainCheck))
+                .log_prefix(PanelUtill.getSelectedCriteriaFieldValue(logPrefxCheckBox,prefixField))
+                .log_level((String) PanelUtill.getSelectedCriteriaComboBoxValue(logLevelCheckBox,logLevelCheck))
+                .target(model.parseTarget(targetsList))
+                .build();
     }
 
 }

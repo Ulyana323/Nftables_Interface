@@ -1,4 +1,4 @@
-package ru.selezneva.nftables.View.Panel.RuleBuildPanels;
+package ru.selezneva.nftables.Model.criteria;
 
 import lombok.Getter;
 import ru.selezneva.nftables.Controller.Parsing.ChainsParser;
@@ -9,7 +9,7 @@ import java.io.IOException;
 import java.util.List;
 
 @Getter
-public class CriteriaModel {
+public class CommonCriteriaModel {
     private final String table;
     private List<IptableNode> chains;
     private final String sourceIP;
@@ -20,12 +20,13 @@ public class CriteriaModel {
     private final String fromInterface;
     private final String toInterface;
     private final boolean fragments;
+    private final String chain;
 
     public static Builder Builder() {
         return new Builder();
     }
 
-    private CriteriaModel(Builder b) {
+    private CommonCriteriaModel(Builder b) {
         this.sourceIP = b.sourceIP;
         this.destIP = b.destIP;
         this.sourcePort = b.sourcePort;
@@ -35,6 +36,7 @@ public class CriteriaModel {
         this.fragments = b.fragments;
         this.protocol = b.protocol;
         this.table = b.table;
+        this.chain=b.chain;
         try {
             parseChain();
         } catch (IOException e) {
@@ -64,52 +66,57 @@ public class CriteriaModel {
         private String toInterface = "не установлен";
         private String table = "filter";
         private boolean fragments;
+        private  String chain;
 
-        CriteriaModel build() {
-            return new CriteriaModel(this);
+        public CommonCriteriaModel build() {
+            return new CommonCriteriaModel(this);
+        }
+        public Builder chain(String chain) {
+            this.chain = chain;
+            return this;
         }
 
-        Builder sourceIP(String ip) {
+        public Builder sourceIP(String ip) {
             this.sourceIP = ip;
             return this;
         }
 
-        Builder destIP(String ip) {
-            this.destIP = ip;
+        public  Builder destIP(String ip) {
+             this.destIP = ip;
             return this;
         }
 
-        Builder protocol(String protocol) {
+        public Builder protocol(String protocol) {
             this.protocol = protocol;
             return this;
         }
 
-        Builder sourcePort(String port) {
+        public Builder sourcePort(String port) {
             this.sourcePort = port;
             return this;
         }
 
-        Builder destPort(String port) {
+        public Builder destPort(String port) {
             this.destPort = port;
             return this;
         }
 
-        Builder fromInterface(String fromInterface) {
+        public Builder fromInterface(String fromInterface) {
             this.fromInterface = fromInterface;
             return this;
         }
 
-        Builder toInterface(String toInterface) {
+        public Builder toInterface(String toInterface) {
             this.toInterface = toInterface;
             return this;
         }
 
-        Builder fragments(boolean fragments) {
+        public  Builder fragments(boolean fragments) {
             this.fragments = fragments;
             return this;
         }
 
-        Builder table(String table) {
+        public Builder table(String table) {
             this.table = table;
             return this;
         }

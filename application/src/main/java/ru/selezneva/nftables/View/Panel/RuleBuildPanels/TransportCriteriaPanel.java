@@ -1,6 +1,7 @@
 package ru.selezneva.nftables.View.Panel.RuleBuildPanels;
 
 import com.google.common.collect.ImmutableList;
+import ru.selezneva.nftables.Model.criteria.TransportCriteriaModel;
 import ru.selezneva.nftables.View.Panel.BasePanel;
 import ru.selezneva.nftables.View.utill.PanelUtill;
 
@@ -13,6 +14,7 @@ import java.util.LinkedList;
 import java.util.List;
 
 public class TransportCriteriaPanel extends BasePanel {
+    private TransportCriteriaModel model;
     private String[] tcpFlags = {"syn", "ack", "rst", "psh", "ecn", "cwr"};
 
     JRadioButton tcpRdioButton = new JRadioButton("tcp");
@@ -27,7 +29,6 @@ public class TransportCriteriaPanel extends BasePanel {
     JCheckBox destPortRangeCheckbox = new JCheckBox("Диапазон:");
     JCheckBox flagsCheckbox = new JCheckBox("Для TCP пропускать флаги:");
     JComboBox<String> ICMPTypes = new JComboBox<>();
-    JComboBox<String> ICMPCodes = new JComboBox<>();
 
 
     JTextField sP = new JFormattedTextField(new MaskFormatter("####"));
@@ -35,8 +36,6 @@ public class TransportCriteriaPanel extends BasePanel {
     JTextField dP = new JFormattedTextField(new MaskFormatter("#####"));
     JTextField ddP = new JFormattedTextField(new MaskFormatter("#####-#####"));
     JPanel flagsPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 5));
-    JCheckBox msss = new JCheckBox("MSS");
-    JComboBox<String> typeCombo = new JComboBox<>();
 
     public TransportCriteriaPanel() throws ParseException {
         initView();
@@ -66,21 +65,21 @@ public class TransportCriteriaPanel extends BasePanel {
             gbc.gridx = i + 1;
             add(protocolCheck.get(i), gbc);
         }
-        gbc.gridy += 1;
+        gbc.gridy = 1;
         gbc.gridx = 0;
         gbc.gridwidth = 4;
         add(new JSeparator(), gbc);
 
         // Заголовок TCP/UDP
         gbc.gridx = 0;
-        gbc.gridy += 1;
+        gbc.gridy =2;
         gbc.gridwidth = 4;
         gbc.anchor = GridBagConstraints.CENTER;
         add(new JLabel("Для TCP/UDP:"), gbc);
 
         // Порт источника
         gbc.gridx = 0;
-        gbc.gridy += 1;
+        gbc.gridy =3;
         gbc.gridwidth = 1;
         gbc.anchor = GridBagConstraints.EAST;
         add(sourcePortCheckbox, gbc);
@@ -103,7 +102,7 @@ public class TransportCriteriaPanel extends BasePanel {
 
         // Порт назначения
         gbc.gridx = 0;
-        gbc.gridy += 1;
+        gbc.gridy =4;
         gbc.anchor = GridBagConstraints.EAST;
         add(destPortCheckbox, gbc);
 
@@ -125,7 +124,7 @@ public class TransportCriteriaPanel extends BasePanel {
 
         // Флаги TCP
         gbc.gridx = 0;
-        gbc.gridy += 1;
+        gbc.gridy =5;
         gbc.fill = GridBagConstraints.NONE;
         add(flagsCheckbox, gbc);
 
@@ -142,28 +141,16 @@ public class TransportCriteriaPanel extends BasePanel {
         add(flagsPanel, gbc);
         PanelUtill.initCheckBoxlistener(flagsCheckbox, flagsCheck);
 
-//        // Опции
-//        gbc.gridwidth = 1;
-//        gbc.gridx = 0;
-//        gbc.gridy += 1;
-//        gbc.fill = GridBagConstraints.NONE;
-//        add(new JLabel("Опции:"), gbc);
-//
-//        gbc.gridx = 1;
-//        gbc.gridwidth = 1;
-//        gbc.anchor = GridBagConstraints.WEST;
-//        add(msss, gbc);
-
         // Заголовок ICMP
         gbc.gridx = 0;
-        gbc.gridy += 1;
+        gbc.gridy =6;
         gbc.gridwidth = 1;
         add(new JLabel("Для ICMP:"), gbc);
 
         // Тип ICMP
         gbc.gridwidth = 1;
         gbc.gridx = 0;
-        gbc.gridy += 1;
+        gbc.gridy =7;
         gbc.anchor = GridBagConstraints.EAST;
         add(ICMPTypeCheckbox, gbc);
 
@@ -174,20 +161,6 @@ public class TransportCriteriaPanel extends BasePanel {
         add(ICMPTypes, gbc);
         PanelUtill.initCheckBoxlistener(ICMPTypeCheckbox, Collections.singletonList(ICMPTypes));
 
-//        // Код ICMP
-//        gbc.gridwidth = 1;
-//        gbc.gridx = 0;
-//        gbc.gridy += 1;
-//        gbc.anchor = GridBagConstraints.EAST;
-//        add(ICMPСodeCheckbox, gbc);
-//
-//        gbc.gridx = 1;
-//        gbc.gridwidth = 3;
-//        gbc.anchor = GridBagConstraints.WEST;
-//        ICMPCodes.setPreferredSize(new Dimension(150, 25));
-//        add(ICMPCodes, gbc);
-//        PanelUtill.initCheckBoxlistener(ICMPСodeCheckbox,Collections.singletonList(ICMPCodes));
-
         setBorder(BorderFactory.createTitledBorder("Транспортные протоколы"));
     }
 
@@ -195,6 +168,19 @@ public class TransportCriteriaPanel extends BasePanel {
         PanelUtill.initRadioButtonlistener(tcpRdioButton, ImmutableList.of(sourcePortCheckbox, destPortCheckbox, flagsCheckbox,sourcePortRangeCheckbox,destPortRangeCheckbox));
         PanelUtill.initRadioButtonlistener(udpRdioButton, ImmutableList.of(sourcePortCheckbox, destPortCheckbox,sourcePortRangeCheckbox,destPortRangeCheckbox));
         PanelUtill.initRadioButtonlistener(icmpRdioButton, ImmutableList.of(ICMPTypeCheckbox));
+    }
+
+    private void gatherValues()
+    {
+     this.model= TransportCriteriaModel.builder()
+             .protocols(model.parseProtocol(protocolCheck))
+             .sourcePort(PanelUtill.getSelectedCriteriaFieldValue(sourcePortCheckbox,sP))
+             .destPort(PanelUtill.getSelectedCriteriaFieldValue(destPortCheckbox,dP))
+             .sourceRangeFromPort(PanelUtill.parseRangeFrom(sdP.getText()))
+             .sourceRangeToPort(PanelUtill.parseRangeTo(sdP.getText()))
+             .destRangeFromPort(PanelUtill.parseRangeTo(ddP.getText()))
+             .destRangeToPort(PanelUtill.parseRangeTo(ddP.getText()))
+             .build();
     }
 
 

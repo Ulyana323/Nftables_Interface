@@ -22,7 +22,7 @@ public class ChainsParser implements Parser {
 
         commandExecutor = LinuxCommandExecutor.getInstance();
         try {
-            //   commandExecutor.execute("update-alternatives", "--set", "iptables",  "/usr/sbin/iptables-nft" );
+            commandExecutor.execute("update-alternatives", "--set", "iptables",  "/usr/sbin/iptables-nft" );
             commandExecutor.execute(Family.IPTABLES.getName(), CommandName.LIST.getCommand(), "-n");
             rawChains = commandExecutor.getLastInputText();
             StringBuilder sb = new StringBuilder();
