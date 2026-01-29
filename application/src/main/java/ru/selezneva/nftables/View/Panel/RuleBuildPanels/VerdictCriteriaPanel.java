@@ -2,16 +2,31 @@ package ru.selezneva.nftables.View.Panel.RuleBuildPanels;
 
 import com.google.common.collect.ImmutableList;
 import ru.selezneva.nftables.Model.criteria.VerdictCriteriaModel;
+import ru.selezneva.nftables.Model.criteria.newRuleDataConsumer;
+import ru.selezneva.nftables.Model.criteria.newRuleDataSupplier;
+import ru.selezneva.nftables.RuleCreateController;
 import ru.selezneva.nftables.View.Panel.BasePanel;
 import ru.selezneva.nftables.View.utill.PanelUtill;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.beans.PropertyChangeListener;
+import java.beans.PropertyChangeSupport;
 import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 
-public class VerdictCriteriaPanel extends BasePanel {
+public class VerdictCriteriaPanel extends BasePanel implements newRuleDataSupplier {
+    public PropertyChangeSupport pcs = new PropertyChangeSupport(this);
+
+    public void addPropertyChangeListener(PropertyChangeListener pcl) {
+        pcs.addPropertyChangeListener(pcl);
+    }
+
+    public void removePropertyChangeListener(PropertyChangeListener pcl) {
+        pcs.removePropertyChangeListener(pcl);
+    }
     private  VerdictCriteriaModel model;
 
     private List<JRadioButton> targetsList= new LinkedList<>();
@@ -145,15 +160,22 @@ public class VerdictCriteriaPanel extends BasePanel {
         PanelUtill.initCheckBoxlistener(toChainCheckBox, Collections.singletonList(chainCheck));
         PanelUtill.initRadioButtonlistener(logRudioButton, ImmutableList.of(logLevelCheckBox,logPrefxCheckBox));
         PanelUtill.initRadioButtonlistener(jumpRudioButton, ImmutableList.of(toChainCheckBox,chainCheck));
+        addPropertyChangeListener(RuleCreateController.get());
+        next.addActionListener((ActionEvent e) ->{
+            if(e.getSource().equals(next)){
+                pcs.firePropertyChange("AddRule",0,1);
+            }
+        });
     }
-    private void gatherValues()
-    {
+
+    @Override
+    public newRuleDataConsumer gatherDataOfNewRule() {
         this.model = VerdictCriteriaModel.builder()
                 .toChain((String) PanelUtill.getSelectedCriteriaComboBoxValue(toChainCheckBox,chainCheck))
                 .log_prefix(PanelUtill.getSelectedCriteriaFieldValue(logPrefxCheckBox,prefixField))
                 .log_level((String) PanelUtill.getSelectedCriteriaComboBoxValue(logLevelCheckBox,logLevelCheck))
                 .target(model.parseTarget(targetsList))
                 .build();
+        return this.model;
     }
-
 }

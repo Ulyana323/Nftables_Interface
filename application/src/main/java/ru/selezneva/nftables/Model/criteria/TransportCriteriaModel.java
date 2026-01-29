@@ -4,13 +4,14 @@ import lombok.Builder;
 import ru.selezneva.nftables.Controller.Parsing.enums.FlagsTCP;
 import ru.selezneva.nftables.Controller.Parsing.enums.ICMPType;
 import ru.selezneva.nftables.Controller.Parsing.enums.TransportProtocol;
+import ru.selezneva.nftables.Model.Criteria;
 
 
 import javax.swing.*;
 import java.util.LinkedList;
 import java.util.List;
 @Builder
-public class TransportCriteriaModel {
+public class TransportCriteriaModel implements newRuleDataConsumer {
     private List<TransportProtocol> protocols;
     private String sourcePort;
     private String destPort;
@@ -33,5 +34,8 @@ public class TransportCriteriaModel {
     }
 
 
-
+    @Override
+    public Criteria createCriteria() {
+        return null;
+    }
 }

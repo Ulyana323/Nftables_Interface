@@ -1,15 +1,31 @@
 package ru.selezneva.nftables.Model;
 
+
 import ru.selezneva.nftables.Controller.Parsing.enums.ParametersCommon;
 
+import java.util.EnumMap;
+
 public class CommonCriteria extends Criteria implements IptableNode{
-    protected CommonCriteria(Rule owner) {
-        super(owner);
+    public CommonCriteria() {
+        super(null);
+        this.paramerers= new EnumMap<>(ParametersCommon.class);
 
     }
     @Override
-    void addParameter(Enum criteria, String value) {
-        this.paramerers.put(criteria,value);
+   public void addParameter(Enum criteria, String value) {
+        try {
+            this.paramerers.put(criteria, value);
+        }catch (NullPointerException e){
+            System.out.println("CommonCriteriAddParam");
+        }
+    }
+
+    public void printParams()
+    {
+        for (Object key : paramerers.keySet()) {
+            System.out.println(key.toString());
+            System.out.println(paramerers.get(key));
+        }
     }
 
     @Override

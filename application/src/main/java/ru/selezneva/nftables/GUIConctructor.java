@@ -16,8 +16,8 @@ public class GUIConctructor implements Runnable {
             ImageIcon imageIcon=new ImageIcon("D:\\JAVA\\nftables_interface\\application\\src\\main\\resources\\icon.png");
             CommonGUIDesign.setCommonFont(defaultFont);
            // CommonGUIDesign.setOptionPaneIcon(imageIcon);
-            new MainFrame();
-        } catch (ParseException e) {
+            MainFrame.start();
+        } catch (Exception e) {
             throw new RuntimeException(e);
         }
     }

@@ -2,9 +2,10 @@ package ru.selezneva.nftables.Model.criteria;
 
 import lombok.Builder;
 import ru.selezneva.nftables.Controller.Parsing.enums.ConnectionState;
+import ru.selezneva.nftables.Model.Criteria;
 
 @Builder
-public class SpecialCriteriaModel {
+public class SpecialCriteriaModel implements newRuleDataConsumer {
     private String sMAc = "не установлен";
     private ConnectionState state;
     private String TTL = "не установлен";
@@ -19,6 +20,11 @@ public class SpecialCriteriaModel {
                 }
             }
         }
+        return null;
+    }
+
+    @Override
+    public Criteria createCriteria() {
         return null;
     }
 }

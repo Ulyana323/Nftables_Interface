@@ -2,6 +2,8 @@ package ru.selezneva.nftables.View.Panel.RuleBuildPanels;
 
 import com.google.common.collect.ImmutableList;
 import ru.selezneva.nftables.Model.criteria.TransportCriteriaModel;
+import ru.selezneva.nftables.Model.criteria.newRuleDataConsumer;
+import ru.selezneva.nftables.Model.criteria.newRuleDataSupplier;
 import ru.selezneva.nftables.View.Panel.BasePanel;
 import ru.selezneva.nftables.View.utill.PanelUtill;
 
@@ -13,7 +15,7 @@ import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 
-public class TransportCriteriaPanel extends BasePanel {
+public class TransportCriteriaPanel extends BasePanel implements newRuleDataSupplier {
     private TransportCriteriaModel model;
     private String[] tcpFlags = {"syn", "ack", "rst", "psh", "ecn", "cwr"};
 
@@ -184,4 +186,17 @@ public class TransportCriteriaPanel extends BasePanel {
     }
 
 
+    @Override
+    public newRuleDataConsumer gatherDataOfNewRule() {
+        this.model= TransportCriteriaModel.builder()
+                .protocols(model.parseProtocol(protocolCheck))
+                .sourcePort(PanelUtill.getSelectedCriteriaFieldValue(sourcePortCheckbox,sP))
+                .destPort(PanelUtill.getSelectedCriteriaFieldValue(destPortCheckbox,dP))
+                .sourceRangeFromPort(PanelUtill.parseRangeFrom(sdP.getText()))
+                .sourceRangeToPort(PanelUtill.parseRangeTo(sdP.getText()))
+                .destRangeFromPort(PanelUtill.parseRangeTo(ddP.getText()))
+                .destRangeToPort(PanelUtill.parseRangeTo(ddP.getText()))
+                .build();
+        return this.model;
+    }
 }

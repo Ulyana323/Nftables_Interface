@@ -4,7 +4,9 @@ public enum ParametersCommon {
     PROTOCOL("-P"),
     SOURCE_IP("-S"),
     DEST_IP("-D"),
+    //Интерфейс, с которого был получен пакет
     IN_INTERFACE("--in-interface"),
+    //Задает имя выходного интерфейса
     OUT_INTERFACE("--out-interface"),
     FRAGMENT("--fragment"),
     GOTO_CHAIN("-g");

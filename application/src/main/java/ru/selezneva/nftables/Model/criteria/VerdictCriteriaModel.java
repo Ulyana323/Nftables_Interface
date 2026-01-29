@@ -2,12 +2,13 @@ package ru.selezneva.nftables.Model.criteria;
 
 import lombok.Builder;
 import ru.selezneva.nftables.Controller.Parsing.enums.Target;
+import ru.selezneva.nftables.Model.Criteria;
 
 import javax.swing.*;
 import java.util.List;
 
 @Builder
-public class VerdictCriteriaModel {
+public class VerdictCriteriaModel implements newRuleDataConsumer{
 
     private Target target;
     private String toChain;
@@ -26,4 +27,8 @@ public class VerdictCriteriaModel {
     }
 
 
+    @Override
+    public Criteria createCriteria() {
+        return null;
+    }
 }

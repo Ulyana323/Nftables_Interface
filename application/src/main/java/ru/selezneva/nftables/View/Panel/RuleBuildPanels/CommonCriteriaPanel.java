@@ -1,9 +1,10 @@
 package ru.selezneva.nftables.View.Panel.RuleBuildPanels;
 
-import ru.selezneva.nftables.Controller.Parsing.ChainsParser;
 import ru.selezneva.nftables.Model.Chain;
-import ru.selezneva.nftables.Model.criteria.CommonCriteriaModel;
 import ru.selezneva.nftables.Model.Root;
+import ru.selezneva.nftables.Model.criteria.CommonCriteriaModel;
+import ru.selezneva.nftables.Model.criteria.newRuleDataConsumer;
+import ru.selezneva.nftables.Model.criteria.newRuleDataSupplier;
 import ru.selezneva.nftables.View.Panel.BasePanel;
 import ru.selezneva.nftables.View.utill.PanelUtill;
 
@@ -18,12 +19,13 @@ import java.util.Collections;
 
 import static ru.selezneva.nftables.View.utill.PanelUtill.initCheckBoxlistener;
 
-public class CommonCriteriaPanel extends BasePanel implements PropertyChangeListener {
-    private  CommonCriteriaModel criteriaModel;
+public class CommonCriteriaPanel extends BasePanel implements PropertyChangeListener, newRuleDataSupplier {
+    private CommonCriteriaModel criteriaModel = CommonCriteriaModel.Builder().build();
     Root root = Root.get();
-    private String[] tables = {"filter","nat","mangle"};
+    private String[] tables = {"filter", "nat", "mangle"};
     JComboBox<String> table = new JComboBox<>(tables);
-    JComboBox<String> chain;
+    JComboBox<String> chain = new JComboBox<>();
+    ;
     JTextField sIP = new JFormattedTextField(new MaskFormatter("###.###.#.#"));
     JTextField dIP = new JFormattedTextField(new MaskFormatter("###.###.#.#"));
     JTextField sP = new JFormattedTextField(new MaskFormatter("####"));
@@ -49,22 +51,22 @@ public class CommonCriteriaPanel extends BasePanel implements PropertyChangeList
 
 
     public CommonCriteriaPanel() throws IOException, ParseException {
-        String[] chains=new String[criteriaModel.getChains().size()];
-        for(int i=0;i<criteriaModel.getChains().size();i++){
-            Chain curChain=(Chain)criteriaModel.getChains().get(i);
-            chains[i]=curChain.getChainName();
-        }
-        this.chain=new JComboBox<>(chains);
-
         root.addPropertyChangeListener(this);
+        //   initChains();
         initView();
         initListeners();
     }
-    private void initChains() throws IOException {
 
+    private void initChains() throws IOException {
+        String[] chains = new String[criteriaModel.getChains().size()];
+        for (int i = 0; i < criteriaModel.getChains().size(); i++) {
+            Chain curChain = (Chain) criteriaModel.getChains().get(i);
+            chains[i] = curChain.getChainName();
+        }
+        this.chain = new JComboBox<>(chains);
     }
 
-    private void initView(){
+    private void initView() {
 
         setLayout(new GridBagLayout());
         setBorder(BorderFactory.createTitledBorder("IPV4/IPV6"));
@@ -137,20 +139,8 @@ public class CommonCriteriaPanel extends BasePanel implements PropertyChangeList
                 GridBagConstraints.BASELINE, GridBagConstraints.BOTH, new Insets(3, 1, 3, 1), 0, 0));
     }
 
-    private JPanel createButtonPanel(){
-        JPanel jpanel= new JPanel();
-        jpanel.add(back);
-        jpanel.add(next);
-        return jpanel;
-    }
 
-    private void initListeners(){
-        protocolCheckbox.addActionListener(e->{
-            if(e.getSource().equals(protocolCheckbox)){
-                ChainsParser parceChains= new ChainsParser();
-                parceChains.parse();
-            }
-        });
+    private void initListeners() {
         initCheckBoxlistener(sourceIP, Collections.singletonList(sIP));
         initCheckBoxlistener(destIPCheckbox, Collections.singletonList(dIP));
         initCheckBoxlistener(sourcePortCheckbox, Collections.singletonList(sP));
@@ -164,7 +154,7 @@ public class CommonCriteriaPanel extends BasePanel implements PropertyChangeList
 
     @Override
     public void propertyChange(PropertyChangeEvent evt) {
-        if(evt.getPropertyName().equals("auth") && root.isAuthorized()){
+        if (evt.getPropertyName().equals("auth") && root.isAuthorized()) {
             try {
                 initChains();
             } catch (IOException e) {
@@ -173,17 +163,20 @@ public class CommonCriteriaPanel extends BasePanel implements PropertyChangeList
         }
     }
 
-    private void gatherValues(){
-      this.criteriaModel = CommonCriteriaModel.Builder().sourceIP(PanelUtill.getSelectedCriteriaFieldValue(sourceIP,sIP))
-              .destIP(PanelUtill.getSelectedCriteriaFieldValue(destIPCheckbox,dIP))
-              .sourcePort(PanelUtill.getSelectedCriteriaFieldValue(sourcePortCheckbox,sP))
-              .destPort(PanelUtill.getSelectedCriteriaFieldValue(destPortCheckbox,dP))
-              .fromInterface((String) PanelUtill.getSelectedCriteriaComboBoxValue(interfaceInCheckbox,interfceIn))
-              .toInterface((String) PanelUtill.getSelectedCriteriaComboBoxValue(interfaceOutCheckbox,interfaceOut))
-              .protocol((String) PanelUtill.getSelectedCriteriaComboBoxValue(protocolCheckbox,protocolCheck))
-              .fragments(fragmentsCheckbox.isSelected())
-              .table(table.getSelectedItem().toString())
-              .chain(chain.getSelectedItem().toString())
-              .build();
+
+    @Override
+    public newRuleDataConsumer gatherDataOfNewRule() {
+        this.criteriaModel = CommonCriteriaModel.Builder().sourceIP(PanelUtill.getSelectedCriteriaFieldValue(sourceIP, sIP))
+//                .destIP(PanelUtill.getSelectedCriteriaFieldValue(destIPCheckbox, dIP))
+//                //.sourcePort(PanelUtill.getSelectedCriteriaFieldValue(sourcePortCheckbox, sP))
+//                // .destPort(PanelUtill.getSelectedCriteriaFieldValue(destPortCheckbox, dP))
+//                .fromInterface((String) PanelUtill.getSelectedCriteriaComboBoxValue(interfaceInCheckbox, interfceIn))
+//                .toInterface((String) PanelUtill.getSelectedCriteriaComboBoxValue(interfaceOutCheckbox, interfaceOut))
+//                .protocol((String) PanelUtill.getSelectedCriteriaComboBoxValue(protocolCheckbox, protocolCheck))
+//                .fragments(fragmentsCheckbox.isSelected())
+//                .table(table.getSelectedItem().toString())
+//                .chain(chain.getSelectedItem().toString())
+                .build();
+        return this.criteriaModel;
     }
 }

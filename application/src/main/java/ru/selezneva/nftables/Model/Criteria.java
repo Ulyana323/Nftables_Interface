@@ -11,4 +11,5 @@ public abstract class Criteria<T extends Enum<T>> {
     }
 
     abstract void addParameter(Enum<T> criteria, String value);
+    abstract void printParams();
 }

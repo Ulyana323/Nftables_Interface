@@ -5,7 +5,11 @@ public enum ChainName {
     OUTPUT("OUTPUT"),
     FORWARD("FORWARD"),
     PREROUTING("PREROUTING"),
-    POSTROUTING("POSTROUTING");
+    POSTROUTING("POSTROUTING"),
+
+    CUSTOM(" ");
+
+
     public String getName() {
         return name;
     }
