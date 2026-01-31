@@ -4,9 +4,9 @@ import lombok.Getter;
 
 @Getter
 public enum TransportProtocol {
-    TCP("tcp"),
-    UDP("udp"),
-    ICMP("icmp");
+    tcp("tcp"),
+    udp("udp"),
+    icmp("icmp");
 
     private final String name;
 

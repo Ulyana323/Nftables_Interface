@@ -1,20 +1,18 @@
 package ru.selezneva.nftables.Model.criteria;
 
 import lombok.Getter;
-import ru.selezneva.nftables.Controller.Parsing.ChainsParser;
-import ru.selezneva.nftables.Controller.Parsing.Parser;
-import ru.selezneva.nftables.Controller.Parsing.enums.ChainName;
 import ru.selezneva.nftables.Controller.Parsing.enums.ParametersCommon;
-import ru.selezneva.nftables.Controller.Parsing.enums.TableName;
-import ru.selezneva.nftables.Model.CommonCriteria;
-import ru.selezneva.nftables.Model.Criteria;
+import ru.selezneva.nftables.Model.criteria.interfaces.NewRuleDataConsumer;
+import ru.selezneva.nftables.Model.criteriaWithParameter.CommonCriteriaParameter;
+import ru.selezneva.nftables.Model.criteriaWithParameter.Criteria;
 import ru.selezneva.nftables.Model.IptableNode;
+import ru.selezneva.nftables.RuleCreateController;
 
 import java.io.IOException;
 import java.util.List;
 
 @Getter
-public class CommonCriteriaModel implements newRuleDataConsumer{
+public class CommonCriteriaModel implements NewRuleDataConsumer {
     private final String table;
     private List<IptableNode> chains;
     private final String sourceIP;
@@ -25,8 +23,8 @@ public class CommonCriteriaModel implements newRuleDataConsumer{
     private final String fromInterface;
     private final String toInterface;
     private final boolean fragments;
-   // private final String chain;
-    private final CommonCriteria criteria;
+    private final String chain;
+    private final CommonCriteriaParameter criteria;
 
     public static Builder Builder() {
         return new Builder();
@@ -42,24 +40,12 @@ public class CommonCriteriaModel implements newRuleDataConsumer{
         this.fragments = b.fragments;
         this.protocol = b.protocol;
         this.table = b.table;
-      //  this.chain=b.chain;
+        this.chain=b.chain;
         this.criteria=b.criteria;
-        try {
-            parseChain();
-        } catch (IOException e) {
-            throw new RuntimeException(e.getMessage());
-        }
-    }
-
-    private void parseChain() throws IOException {
-        Parser parseChains = new ChainsParser();
-        this.chains = parseChains.parse();
     }
 
     public List<IptableNode> getChains() throws IOException {
-        Parser parseChains = new ChainsParser();
-        this.chains = parseChains.parse();
-        return this.chains;
+        return RuleCreateController.get().getChains();
     }
 
     @Override
@@ -80,15 +66,10 @@ public class CommonCriteriaModel implements newRuleDataConsumer{
         private String table = "filter";
         private boolean fragments;
         private  String chain;
-        private CommonCriteria criteria=new CommonCriteria();
+        private CommonCriteriaParameter criteria=new CommonCriteriaParameter();
 
         public CommonCriteriaModel build() {
             return new CommonCriteriaModel(this);
-        }
-        public Builder chain(String chain) {
-            this.chain = chain;
-            criteria.addParameter(ChainName.CUSTOM,chain);
-            return this;
         }
 
         public Builder sourceIP(String ip) {
@@ -142,7 +123,13 @@ public class CommonCriteriaModel implements newRuleDataConsumer{
 
         public Builder table(String table) {
             this.table = table;
-            this.criteria.addParameter(TableName.CUSTOM,table);
+            this.criteria.addParameter(ParametersCommon.TABLE,table);
+            return this;
+        }
+
+        public Builder chain(String table) {
+            this.table = table;
+            this.criteria.addParameter(ParametersCommon.CHAIN,table);
             return this;
         }
 

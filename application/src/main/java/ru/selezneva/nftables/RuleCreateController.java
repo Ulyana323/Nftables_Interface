@@ -1,11 +1,11 @@
 package ru.selezneva.nftables;
 
+import lombok.Getter;
+import ru.selezneva.nftables.Controller.Operations.addRule.AddRuleOperation;
 import ru.selezneva.nftables.Controller.Parsing.ChainsParser;
 import ru.selezneva.nftables.Controller.Parsing.Parser;
-import ru.selezneva.nftables.Controller.addRule.AddRuleOperation;
 import ru.selezneva.nftables.Model.IptableNode;
-import ru.selezneva.nftables.Model.criteria.newRuleDataSupplier;
-import ru.selezneva.nftables.View.Frame.MainFrame;
+import ru.selezneva.nftables.Model.criteria.interfaces.NewRuleDataSupplier;
 import ru.selezneva.nftables.View.Panel.RuleBuildPanels.CommonCriteriaPanel;
 import ru.selezneva.nftables.View.Panel.RuleBuildPanels.SpecialCriteriaPanel;
 import ru.selezneva.nftables.View.Panel.RuleBuildPanels.TransportCriteriaPanel;
@@ -23,11 +23,14 @@ public class RuleCreateController implements PropertyChangeListener {
     private SpecialCriteriaPanel specialCriteriaPanel;
     private TransportCriteriaPanel transportCriteriaPanel;
     private VerdictCriteriaPanel verdictCriteriaPanel;
+
+    @Getter
     private List<IptableNode> chains;
     private AddRuleOperation addRuleOperation;
 
     private RuleCreateController() {
     }
+
     public void addPropertyChangeListener(PropertyChangeListener pcl) {
         pcs.addPropertyChangeListener(pcl);
     }
@@ -43,13 +46,6 @@ public class RuleCreateController implements PropertyChangeListener {
 
     @Override
     public void propertyChange(PropertyChangeEvent evt) {
-        if (evt.getPropertyName().equals("newRuleAction")) {
-            try {
-                parseChain();
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
-        }
         if (evt.getPropertyName().equals("commonCriteria")) {
             this.commonCriteriaPanel = (CommonCriteriaPanel) evt.getNewValue();
         }
@@ -66,12 +62,25 @@ public class RuleCreateController implements PropertyChangeListener {
             addRuleOperation.doOperation();
         }
         if (evt.getPropertyName().equals("newRuleAction")) {
-            initRuleOperation((newRuleDataSupplier) evt.getNewValue());
+            try {
+                parseChain();
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }
+        if (evt.getPropertyName().equals("CommonCriteriaInit")) {
+            this.commonCriteriaPanel= (CommonCriteriaPanel) evt.getNewValue();
+        }
+        if (evt.getPropertyName().equals("TransportCriteriaInit")) {
+            this.transportCriteriaPanel= (TransportCriteriaPanel) evt.getNewValue();
+        }
+        if (evt.getPropertyName().equals("allRulesCriteriaInit")) {
+            initRuleOperation(commonCriteriaPanel,transportCriteriaPanel);
         }
     }
 
 
-    private void initRuleOperation(newRuleDataSupplier newRuleDataSupplier) {
+    private void initRuleOperation(NewRuleDataSupplier ...newRuleDataSupplier) {
         addRuleOperation = new AddRuleOperation(newRuleDataSupplier);
     }
 

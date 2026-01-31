@@ -1,12 +1,13 @@
-package ru.selezneva.nftables.Model;
+package ru.selezneva.nftables.Model.criteriaWithParameter;
 
 
 import ru.selezneva.nftables.Controller.Parsing.enums.ParametersCommon;
+import ru.selezneva.nftables.Model.IptableNode;
 
 import java.util.EnumMap;
 
-public class CommonCriteria extends Criteria implements IptableNode{
-    public CommonCriteria() {
+public class CommonCriteriaParameter extends Criteria implements IptableNode {
+    public CommonCriteriaParameter() {
         super(null);
         this.paramerers= new EnumMap<>(ParametersCommon.class);
 
@@ -16,15 +17,7 @@ public class CommonCriteria extends Criteria implements IptableNode{
         try {
             this.paramerers.put(criteria, value);
         }catch (NullPointerException e){
-            System.out.println("CommonCriteriAddParam");
-        }
-    }
-
-    public void printParams()
-    {
-        for (Object key : paramerers.keySet()) {
-            System.out.println(key.toString());
-            System.out.println(paramerers.get(key));
+            System.out.println("CommonCriteriAddParamFail");
         }
     }
 

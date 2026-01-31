@@ -3,36 +3,34 @@ package ru.selezneva.nftables.View.Panel.RuleBuildPanels;
 import ru.selezneva.nftables.Model.Chain;
 import ru.selezneva.nftables.Model.Root;
 import ru.selezneva.nftables.Model.criteria.CommonCriteriaModel;
-import ru.selezneva.nftables.Model.criteria.newRuleDataConsumer;
-import ru.selezneva.nftables.Model.criteria.newRuleDataSupplier;
+import ru.selezneva.nftables.Model.criteria.interfaces.NewRuleDataConsumer;
+import ru.selezneva.nftables.Model.criteria.interfaces.NewRuleDataSupplier;
 import ru.selezneva.nftables.View.Panel.BasePanel;
 import ru.selezneva.nftables.View.utill.PanelUtill;
 
 import javax.swing.*;
 import javax.swing.text.MaskFormatter;
 import java.awt.*;
-import java.beans.PropertyChangeEvent;
-import java.beans.PropertyChangeListener;
 import java.io.IOException;
 import java.text.ParseException;
 import java.util.Collections;
 
 import static ru.selezneva.nftables.View.utill.PanelUtill.initCheckBoxlistener;
 
-public class CommonCriteriaPanel extends BasePanel implements PropertyChangeListener, newRuleDataSupplier {
+public class CommonCriteriaPanel extends BasePanel implements NewRuleDataSupplier {
     private CommonCriteriaModel criteriaModel = CommonCriteriaModel.Builder().build();
     Root root = Root.get();
     private String[] tables = {"filter", "nat", "mangle"};
+    private String[] IfFragment = {"да", "нет"};
     JComboBox<String> table = new JComboBox<>(tables);
-    JComboBox<String> chain = new JComboBox<>();
-    ;
+    JComboBox<String> chain;
     JTextField sIP = new JFormattedTextField(new MaskFormatter("###.###.#.#"));
     JTextField dIP = new JFormattedTextField(new MaskFormatter("###.###.#.#"));
     JTextField sP = new JFormattedTextField(new MaskFormatter("####"));
     JTextField dP = new JFormattedTextField(new MaskFormatter("#####"));
     JComboBox<String> interfceIn = new JComboBox<>();
     JComboBox<String> interfaceOut = new JComboBox<>();
-    JComboBox<String> fragments = new JComboBox<>();
+    JComboBox<String> fragments = new JComboBox<>(IfFragment);
     JTextField packageLength = new JFormattedTextField(new MaskFormatter("#####-####"));
     JCheckBox sourceIP = new JCheckBox("IP отправителя:");
     JCheckBox destIPCheckbox = new JCheckBox("IP получателя:");
@@ -46,13 +44,9 @@ public class CommonCriteriaPanel extends BasePanel implements PropertyChangeList
     private String[] protocols = {"tcp", "udp", "icmp", "любой"};
     JComboBox<String> protocolCheck = new JComboBox<>(protocols);
 
-    JButton next = new JButton("далее");
-    JButton back = new JButton("назад");
-
 
     public CommonCriteriaPanel() throws IOException, ParseException {
-        root.addPropertyChangeListener(this);
-        //   initChains();
+        initChains();
         initView();
         initListeners();
     }
@@ -153,29 +147,17 @@ public class CommonCriteriaPanel extends BasePanel implements PropertyChangeList
     }
 
     @Override
-    public void propertyChange(PropertyChangeEvent evt) {
-        if (evt.getPropertyName().equals("auth") && root.isAuthorized()) {
-            try {
-                initChains();
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
-        }
-    }
-
-
-    @Override
-    public newRuleDataConsumer gatherDataOfNewRule() {
+    public NewRuleDataConsumer gatherDataOfNewRule() {
         this.criteriaModel = CommonCriteriaModel.Builder().sourceIP(PanelUtill.getSelectedCriteriaFieldValue(sourceIP, sIP))
-//                .destIP(PanelUtill.getSelectedCriteriaFieldValue(destIPCheckbox, dIP))
-//                //.sourcePort(PanelUtill.getSelectedCriteriaFieldValue(sourcePortCheckbox, sP))
-//                // .destPort(PanelUtill.getSelectedCriteriaFieldValue(destPortCheckbox, dP))
-//                .fromInterface((String) PanelUtill.getSelectedCriteriaComboBoxValue(interfaceInCheckbox, interfceIn))
-//                .toInterface((String) PanelUtill.getSelectedCriteriaComboBoxValue(interfaceOutCheckbox, interfaceOut))
-//                .protocol((String) PanelUtill.getSelectedCriteriaComboBoxValue(protocolCheckbox, protocolCheck))
-//                .fragments(fragmentsCheckbox.isSelected())
-//                .table(table.getSelectedItem().toString())
-//                .chain(chain.getSelectedItem().toString())
+                .destIP(PanelUtill.getSelectedCriteriaFieldValue(destIPCheckbox, dIP))
+                //.sourcePort(PanelUtill.getSelectedCriteriaFieldValue(sourcePortCheckbox, sP))
+                // .destPort(PanelUtill.getSelectedCriteriaFieldValue(destPortCheckbox, dP))
+                .fromInterface((String) PanelUtill.getSelectedCriteriaComboBoxValue(interfaceInCheckbox, interfceIn))
+                .toInterface((String) PanelUtill.getSelectedCriteriaComboBoxValue(interfaceOutCheckbox, interfaceOut))
+                .protocol((String) PanelUtill.getSelectedCriteriaComboBoxValue(protocolCheckbox, protocolCheck))
+                .fragments(fragmentsCheckbox.isSelected())
+                .table(table.getSelectedItem().toString())
+                .chain(chain.getSelectedItem().toString())
                 .build();
         return this.criteriaModel;
     }

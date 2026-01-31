@@ -2,8 +2,8 @@ package ru.selezneva.nftables.View.Panel.RuleBuildPanels;
 
 import com.google.common.collect.ImmutableList;
 import ru.selezneva.nftables.Model.criteria.VerdictCriteriaModel;
-import ru.selezneva.nftables.Model.criteria.newRuleDataConsumer;
-import ru.selezneva.nftables.Model.criteria.newRuleDataSupplier;
+import ru.selezneva.nftables.Model.criteria.interfaces.NewRuleDataConsumer;
+import ru.selezneva.nftables.Model.criteria.interfaces.NewRuleDataSupplier;
 import ru.selezneva.nftables.RuleCreateController;
 import ru.selezneva.nftables.View.Panel.BasePanel;
 import ru.selezneva.nftables.View.utill.PanelUtill;
@@ -17,7 +17,7 @@ import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 
-public class VerdictCriteriaPanel extends BasePanel implements newRuleDataSupplier {
+public class VerdictCriteriaPanel extends BasePanel implements NewRuleDataSupplier {
     public PropertyChangeSupport pcs = new PropertyChangeSupport(this);
 
     public void addPropertyChangeListener(PropertyChangeListener pcl) {
@@ -169,7 +169,7 @@ public class VerdictCriteriaPanel extends BasePanel implements newRuleDataSuppli
     }
 
     @Override
-    public newRuleDataConsumer gatherDataOfNewRule() {
+    public NewRuleDataConsumer gatherDataOfNewRule() {
         this.model = VerdictCriteriaModel.builder()
                 .toChain((String) PanelUtill.getSelectedCriteriaComboBoxValue(toChainCheckBox,chainCheck))
                 .log_prefix(PanelUtill.getSelectedCriteriaFieldValue(logPrefxCheckBox,prefixField))

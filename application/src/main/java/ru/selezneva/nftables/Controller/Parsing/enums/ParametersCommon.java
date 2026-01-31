@@ -2,6 +2,8 @@ package ru.selezneva.nftables.Controller.Parsing.enums;
 
 public enum ParametersCommon {
     PROTOCOL("-P"),
+    CHAIN("-A"),
+    TABLE("-t"),
     SOURCE_IP("-S"),
     DEST_IP("-D"),
     //Интерфейс, с которого был получен пакет

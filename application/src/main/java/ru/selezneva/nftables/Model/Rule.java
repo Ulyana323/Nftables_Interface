@@ -2,6 +2,7 @@ package ru.selezneva.nftables.Model;
 
 import ru.selezneva.nftables.Controller.Parsing.enums.ChainName;
 import ru.selezneva.nftables.Controller.Parsing.enums.Target;
+import ru.selezneva.nftables.Model.criteriaWithParameter.Criteria;
 
 import java.util.List;
 

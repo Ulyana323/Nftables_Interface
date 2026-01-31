@@ -2,8 +2,8 @@ package ru.selezneva.nftables.View.Panel.RuleBuildPanels;
 
 import com.google.common.collect.ImmutableList;
 import ru.selezneva.nftables.Model.criteria.TransportCriteriaModel;
-import ru.selezneva.nftables.Model.criteria.newRuleDataConsumer;
-import ru.selezneva.nftables.Model.criteria.newRuleDataSupplier;
+import ru.selezneva.nftables.Model.criteria.interfaces.NewRuleDataConsumer;
+import ru.selezneva.nftables.Model.criteria.interfaces.NewRuleDataSupplier;
 import ru.selezneva.nftables.View.Panel.BasePanel;
 import ru.selezneva.nftables.View.utill.PanelUtill;
 
@@ -15,8 +15,8 @@ import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 
-public class TransportCriteriaPanel extends BasePanel implements newRuleDataSupplier {
-    private TransportCriteriaModel model;
+public class TransportCriteriaPanel extends BasePanel implements NewRuleDataSupplier {
+    private TransportCriteriaModel model= TransportCriteriaModel.builder().build();
     private String[] tcpFlags = {"syn", "ack", "rst", "psh", "ecn", "cwr"};
 
     JRadioButton tcpRdioButton = new JRadioButton("tcp");
@@ -34,9 +34,9 @@ public class TransportCriteriaPanel extends BasePanel implements newRuleDataSupp
 
 
     JTextField sP = new JFormattedTextField(new MaskFormatter("####"));
-    JTextField sdP = new JFormattedTextField(new MaskFormatter("######-#####"));
+    JTextField sdP = new JFormattedTextField(new MaskFormatter("######:#####"));
     JTextField dP = new JFormattedTextField(new MaskFormatter("#####"));
-    JTextField ddP = new JFormattedTextField(new MaskFormatter("#####-#####"));
+    JTextField ddP = new JFormattedTextField(new MaskFormatter("#####:#####"));
     JPanel flagsPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 5));
 
     public TransportCriteriaPanel() throws ParseException {
@@ -172,31 +172,14 @@ public class TransportCriteriaPanel extends BasePanel implements newRuleDataSupp
         PanelUtill.initRadioButtonlistener(icmpRdioButton, ImmutableList.of(ICMPTypeCheckbox));
     }
 
-    private void gatherValues()
-    {
-     this.model= TransportCriteriaModel.builder()
-             .protocols(model.parseProtocol(protocolCheck))
-             .sourcePort(PanelUtill.getSelectedCriteriaFieldValue(sourcePortCheckbox,sP))
-             .destPort(PanelUtill.getSelectedCriteriaFieldValue(destPortCheckbox,dP))
-             .sourceRangeFromPort(PanelUtill.parseRangeFrom(sdP.getText()))
-             .sourceRangeToPort(PanelUtill.parseRangeTo(sdP.getText()))
-             .destRangeFromPort(PanelUtill.parseRangeTo(ddP.getText()))
-             .destRangeToPort(PanelUtill.parseRangeTo(ddP.getText()))
-             .build();
-    }
-
-
     @Override
-    public newRuleDataConsumer gatherDataOfNewRule() {
+    public NewRuleDataConsumer gatherDataOfNewRule() {
         this.model= TransportCriteriaModel.builder()
-                .protocols(model.parseProtocol(protocolCheck))
+                .transportProtocols(model.parseProtocol(protocolCheck))
                 .sourcePort(PanelUtill.getSelectedCriteriaFieldValue(sourcePortCheckbox,sP))
                 .destPort(PanelUtill.getSelectedCriteriaFieldValue(destPortCheckbox,dP))
-                .sourceRangeFromPort(PanelUtill.parseRangeFrom(sdP.getText()))
-                .sourceRangeToPort(PanelUtill.parseRangeTo(sdP.getText()))
-                .destRangeFromPort(PanelUtill.parseRangeTo(ddP.getText()))
-                .destRangeToPort(PanelUtill.parseRangeTo(ddP.getText()))
-                .build();
+                .sourceRangePort(PanelUtill.getSelectedCriteriaFieldValue(sourcePortRangeCheckbox,sdP))
+                .destRangePort(PanelUtill.getSelectedCriteriaFieldValue(destPortRangeCheckbox,ddP)).build();
         return this.model;
     }
 }

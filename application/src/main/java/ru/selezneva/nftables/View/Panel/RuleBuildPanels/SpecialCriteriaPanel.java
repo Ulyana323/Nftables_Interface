@@ -1,8 +1,8 @@
 package ru.selezneva.nftables.View.Panel.RuleBuildPanels;
 
 import ru.selezneva.nftables.Model.criteria.SpecialCriteriaModel;
-import ru.selezneva.nftables.Model.criteria.newRuleDataConsumer;
-import ru.selezneva.nftables.Model.criteria.newRuleDataSupplier;
+import ru.selezneva.nftables.Model.criteria.interfaces.NewRuleDataConsumer;
+import ru.selezneva.nftables.Model.criteria.interfaces.NewRuleDataSupplier;
 import ru.selezneva.nftables.View.Panel.BasePanel;
 import ru.selezneva.nftables.View.utill.PanelUtill;
 
@@ -12,9 +12,8 @@ import java.awt.*;
 import java.text.ParseException;
 import java.util.Collections;
 import java.util.LinkedList;
-import java.util.List;
 
-public class SpecialCriteriaPanel extends BasePanel implements newRuleDataSupplier {
+public class SpecialCriteriaPanel extends BasePanel implements NewRuleDataSupplier {
     private SpecialCriteriaModel model;
     JTextField sMAc = new JFormattedTextField(new MaskFormatter("##:##:##:##:##:##"));
     JComboBox<String> opCombo = new JComboBox<>();
@@ -77,22 +76,13 @@ public class SpecialCriteriaPanel extends BasePanel implements newRuleDataSuppli
         PanelUtill.initCheckBoxlistener(sourceMACCheckBox, Collections.singletonList(sMAc));
     }
 
-    private void gatherValues(){
-        this.model=SpecialCriteriaModel.builder()
-                .sMAc(PanelUtill.getSelectedCriteriaFieldValue(sourceMACCheckBox,sMAc))
-                .TTL(PanelUtill.getSelectedCriteriaFieldValue(time,TTL))
-                .state(model.parseState(stateCheck.stream().filter(AbstractButton::isSelected).findFirst().orElse(null).getText()))
-                .build();
-
-    }
-
     @Override
-    public newRuleDataConsumer gatherDataOfNewRule() {
-        this.model=SpecialCriteriaModel.builder()
-                .sMAc(PanelUtill.getSelectedCriteriaFieldValue(sourceMACCheckBox,sMAc))
-                .TTL(PanelUtill.getSelectedCriteriaFieldValue(time,TTL))
-                .state(model.parseState(stateCheck.stream().filter(AbstractButton::isSelected).findFirst().orElse(null).getText()))
-                .build();
+    public NewRuleDataConsumer gatherDataOfNewRule() {
+//        this.model=SpecialCriteriaModel.builder()
+//             //   .sMAc(PanelUtill.getSelectedCriteriaFieldValue(sourceMACCheckBox,sMAc))
+//                .TTL(PanelUtill.getSelectedCriteriaFieldValue(time,TTL))
+//                .state(model.parseState(stateCheck.stream().filter(AbstractButton::isSelected).findFirst().orElse(null).getText()))
+//                .build();
         return this.model;
     }
 }
