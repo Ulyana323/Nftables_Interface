@@ -1,35 +1,74 @@
 package ru.selezneva.nftables.Model.criteria;
 
-import lombok.Builder;
-import ru.selezneva.nftables.Controller.Parsing.enums.Target;
+import ru.selezneva.nftables.Controller.Parsing.enums.ParametersVerdict;
+import ru.selezneva.nftables.Model.Criteria;
 import ru.selezneva.nftables.Model.criteria.interfaces.NewRuleDataConsumer;
-import ru.selezneva.nftables.Model.criteriaWithParameter.Criteria;
+import ru.selezneva.nftables.Model.criteriaWithParameter.VerdictCriteriaParameter;
 
-import javax.swing.*;
-import java.util.List;
 
-@Builder
 public class VerdictCriteriaModel implements NewRuleDataConsumer {
+    private final String target;
+    private final String toChain;
+    private final String log_prefix;
+    private final String log_level;
+    private final VerdictCriteriaParameter criteria;
 
-    private Target target;
-    private String toChain;
-    private String log_prefix;
-    private String log_level;
-
-    public Target parseTarget(List<JRadioButton> targets)
-    {
-        for (JRadioButton button : targets) {
-            if(button.isSelected())
-            {
-                target=Target.valueOf(button.getText());
-            }
-        }
-        return target;
+    private VerdictCriteriaModel(Builder b) {
+        this.target = b.target;
+        this.toChain = b.toChain;
+        this.log_level = b.log_level;
+        this.log_prefix = b.log_prefix;
+        this.criteria = b.criteria;
     }
 
 
     @Override
     public Criteria createCriteria() {
-        return null;
+        criteria.printParams();
+        return criteria;
     }
+
+    public static Builder Builder() {
+        return new Builder();
+    }
+
+    public static class Builder {
+        private String target = "не установлена";
+        private String toChain= "не установлена";
+        private String log_prefix= "не установлен";
+        private String log_level= "не установлен";
+        private VerdictCriteriaParameter criteria= new VerdictCriteriaParameter(null);
+
+        public VerdictCriteriaModel build() {
+            return new VerdictCriteriaModel(this);
+        }
+
+        public Builder target(String target) {
+            this.target = target;
+            //todo ИСПРАВИТЬ
+
+            criteria.addParameter(ParametersVerdict.TARGET,target);
+            return this;
+        }
+
+        public Builder toChain(String chain) {
+            this.toChain = chain;
+            criteria.addParameter(ParametersVerdict.JUMP_TO_CHAIN,chain);
+            return this;
+        }
+
+        public Builder log_prefix(String log_prefix) {
+            this.log_prefix = log_prefix;
+            criteria.addParameter(ParametersVerdict.LOG_PREFIX,log_prefix);
+            return this;
+        }
+
+        public Builder log_level(String log_level) {
+            this.log_level = log_level;
+            criteria.addParameter(ParametersVerdict.LOG_LEVEL,log_level);
+            return this;
+        }
+    }
+
+
 }

@@ -1,4 +1,4 @@
-package ru.selezneva.nftables.Model.criteriaWithParameter;
+package ru.selezneva.nftables.Model;
 
 import ru.selezneva.nftables.Model.Rule;
 
@@ -6,7 +6,7 @@ import java.util.EnumMap;
 
 public abstract class Criteria<T extends Enum<T>> {
     final Rule owner;
-    EnumMap<T, String> paramerers;
+    protected EnumMap<T, String> paramerers;
 
     protected Criteria(Rule owner) {
         this.owner = owner;

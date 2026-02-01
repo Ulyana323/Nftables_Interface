@@ -27,7 +27,7 @@ public class VerdictCriteriaPanel extends BasePanel implements NewRuleDataSuppli
     public void removePropertyChangeListener(PropertyChangeListener pcl) {
         pcs.removePropertyChangeListener(pcl);
     }
-    private  VerdictCriteriaModel model;
+    private  VerdictCriteriaModel model= VerdictCriteriaModel.Builder().build();
 
     private List<JRadioButton> targetsList= new LinkedList<>();
 
@@ -161,6 +161,38 @@ public class VerdictCriteriaPanel extends BasePanel implements NewRuleDataSuppli
         PanelUtill.initRadioButtonlistener(logRudioButton, ImmutableList.of(logLevelCheckBox,logPrefxCheckBox));
         PanelUtill.initRadioButtonlistener(jumpRudioButton, ImmutableList.of(toChainCheckBox,chainCheck));
         addPropertyChangeListener(RuleCreateController.get());
+        jumpRudioButton.addActionListener(e->{
+            if(jumpRudioButton.isSelected()){
+                logLevelCheckBox.setSelected(false);
+                logPrefxCheckBox.setSelected(false);
+            }
+        });
+        logRudioButton.addActionListener(e->{
+            if(logRudioButton.isSelected()){
+                toChainCheckBox.setSelected(false);
+            }
+        });
+        acceptRudioButton.addActionListener(e->{
+            if(acceptRudioButton.isSelected()){
+                logLevelCheckBox.setSelected(false);
+                logPrefxCheckBox.setSelected(false);
+                toChainCheckBox.setSelected(false);
+            }
+        });
+        rejectRudioButton.addActionListener(e->{
+            if(rejectRudioButton.isSelected()){
+                logLevelCheckBox.setSelected(false);
+                logPrefxCheckBox.setSelected(false);
+                toChainCheckBox.setSelected(false);
+            }
+        });
+        dropRudioButton.addActionListener(e->{
+            if(dropRudioButton.isSelected()){
+                logLevelCheckBox.setSelected(false);
+                logPrefxCheckBox.setSelected(false);
+                toChainCheckBox.setSelected(false);
+            }
+        });
         next.addActionListener((ActionEvent e) ->{
             if(e.getSource().equals(next)){
                 pcs.firePropertyChange("AddRule",0,1);
@@ -170,11 +202,11 @@ public class VerdictCriteriaPanel extends BasePanel implements NewRuleDataSuppli
 
     @Override
     public NewRuleDataConsumer gatherDataOfNewRule() {
-        this.model = VerdictCriteriaModel.builder()
+        this.model = VerdictCriteriaModel.Builder()
                 .toChain((String) PanelUtill.getSelectedCriteriaComboBoxValue(toChainCheckBox,chainCheck))
                 .log_prefix(PanelUtill.getSelectedCriteriaFieldValue(logPrefxCheckBox,prefixField))
                 .log_level((String) PanelUtill.getSelectedCriteriaComboBoxValue(logLevelCheckBox,logLevelCheck))
-                .target(model.parseTarget(targetsList))
+                .target(PanelUtill.getChoiceFromRadioButtons(targetsList))
                 .build();
         return this.model;
     }

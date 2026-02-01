@@ -10,25 +10,26 @@ import javax.swing.*;
 import javax.swing.text.MaskFormatter;
 import java.awt.*;
 import java.text.ParseException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Collections;
-import java.util.LinkedList;
 
 public class SpecialCriteriaPanel extends BasePanel implements NewRuleDataSupplier {
-    private SpecialCriteriaModel model;
+    private SpecialCriteriaModel model = SpecialCriteriaModel.Builder().build();
     JTextField sMAc = new JFormattedTextField(new MaskFormatter("##:##:##:##:##:##"));
     JComboBox<String> opCombo = new JComboBox<>();
     JComboBox<String> ipCombo = new JComboBox<>();
     JCheckBox sourceMACCheckBox = new JCheckBox("MAC адрес источника:");
-    JCheckBox destMACCheckBox = new JCheckBox("MAC адрес назначения:");
+    JToggleButton stateINVAID = new JToggleButton("INVALID");
+    JToggleButton stateESTABLISHED = new JToggleButton("ESTABLISHED");
+    JToggleButton stateNEW = new JToggleButton("NEW");
+    JToggleButton stateRELATED = new JToggleButton("RELATED");
     JCheckBox operationCheckBox = new JCheckBox("Операция");
     JCheckBox sourseIPCheckBox = new JCheckBox("IP отправителя");
-
-    java.util.List<JCheckBox> stateCheck = new LinkedList<>();
-
-    JTextField TTL = new JTextField(10);
+    JSpinner TTL = new JSpinner(new SpinnerNumberModel(0, 0, 1000, 1));
     JCheckBox state = new JCheckBox("Состояние:");
     JCheckBox time = new JCheckBox("Время жизни:");
-    private String[] states = {" Установленное (established)", "Новое (new)", "Cвязанное (related)", "Неккоректное (invalid)"};
+
 
     public SpecialCriteriaPanel() throws ParseException {
         initView();
@@ -38,31 +39,26 @@ public class SpecialCriteriaPanel extends BasePanel implements NewRuleDataSuppli
     private void initView() {
         setLayout(new GridBagLayout());
 
+        JPanel statPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
+        statPanel.add(stateESTABLISHED);
+        statPanel.add(stateRELATED);
+        statPanel.add(stateINVAID);
+        statPanel.add(stateNEW);
+
+
         add(sourceMACCheckBox, new GridBagConstraints(0, 0, 1, 1, 1.0, 0.0,
-                GridBagConstraints.WEST, GridBagConstraints.NONE, new Insets(3, 1, 3, 1), 0, 0));
+                GridBagConstraints.WEST, GridBagConstraints.NONE, new Insets(5, 1, 5, 1), 0, 0));
         sMAc.setColumns(20);
         add(sMAc, new GridBagConstraints(2, 0, 1, 1, 1.0, 0.0,
-                GridBagConstraints.WEST, GridBagConstraints.NONE, new Insets(3, 1, 3, 1), 0, 0));
+                GridBagConstraints.WEST, GridBagConstraints.NONE, new Insets(5, 1, 5, 1), 0, 0));
         add(state, new GridBagConstraints(0, 1, 1, 1, 1.0, 0.0,
-                GridBagConstraints.WEST, GridBagConstraints.NONE, new Insets(3, 1, 3, 1), 0, 0));
-        JPanel statesPanel = new JPanel();
-        statesPanel.setLayout(new BoxLayout(statesPanel, BoxLayout.Y_AXIS));
-        for (String stateName : states) {
-            JCheckBox cb = new JCheckBox(stateName);
-            stateCheck.add(cb);
-            state.addItemListener(e -> {
-                boolean enabled = state.isSelected();
-                cb.setEnabled(enabled);
-                if (!enabled) cb.setSelected(false);
-            });
-            cb.setEnabled(state.isSelected());
-        }
-        add(statesPanel, new GridBagConstraints(2, 1, 1, 1, 1.0, 0.0,
-                GridBagConstraints.WEST, GridBagConstraints.NONE, new Insets(3, 1, 3, 1), 0, 0));
+                GridBagConstraints.WEST, GridBagConstraints.NONE, new Insets(5, 1, 5, 1), 0, 0));
+        add(statPanel, new GridBagConstraints(2, 1, 1, 1, 1.0, 0.0,
+                GridBagConstraints.WEST, GridBagConstraints.NONE, new Insets(5, 1, 5, 1), 0, 0));
         add(time, new GridBagConstraints(0, 2, 1, 1, 1.0, 0.0,
-                GridBagConstraints.WEST, GridBagConstraints.NONE, new Insets(3, 1, 3, 1), 0, 0));
+                GridBagConstraints.WEST, GridBagConstraints.NONE, new Insets(5, 1, 5, 1), 0, 0));
         add(TTL, new GridBagConstraints(2, 2, 1, 1, 1.0, 0.0,
-                GridBagConstraints.WEST, GridBagConstraints.NONE, new Insets(3, 1, 3, 1), 0, 0));
+                GridBagConstraints.WEST, GridBagConstraints.NONE, new Insets(5, 1, 5, 1), 0, 0));
         setBorder(BorderFactory.createTitledBorder("Явные критерии"));
     }
 
@@ -74,15 +70,21 @@ public class SpecialCriteriaPanel extends BasePanel implements NewRuleDataSuppli
         PanelUtill.initCheckBoxlistener(sourseIPCheckBox, Collections.singletonList(ipCombo));
         PanelUtill.initCheckBoxlistener(operationCheckBox, Collections.singletonList(opCombo));
         PanelUtill.initCheckBoxlistener(sourceMACCheckBox, Collections.singletonList(sMAc));
+        List<JToggleButton> statesList = new ArrayList<>();
+        statesList.add(stateESTABLISHED);
+        statesList.add(stateNEW);
+        statesList.add(stateINVAID);
+        statesList.add(stateRELATED);
+        PanelUtill.initCheckBoxlistener(state,statesList);
     }
 
     @Override
     public NewRuleDataConsumer gatherDataOfNewRule() {
-//        this.model=SpecialCriteriaModel.builder()
-//             //   .sMAc(PanelUtill.getSelectedCriteriaFieldValue(sourceMACCheckBox,sMAc))
-//                .TTL(PanelUtill.getSelectedCriteriaFieldValue(time,TTL))
-//                .state(model.parseState(stateCheck.stream().filter(AbstractButton::isSelected).findFirst().orElse(null).getText()))
-//                .build();
+        this.model = SpecialCriteriaModel.Builder()
+                .sMac(PanelUtill.getSelectedCriteriaFieldValue(sourceMACCheckBox, sMAc))
+                .TTL(PanelUtill.getSelectedCriteriaNumberFromSpinner(time, TTL))
+                .state(PanelUtill.getStatesFromToggleButtons(state, stateESTABLISHED, stateNEW, stateINVAID, stateRELATED))
+                .build();
         return this.model;
     }
 }

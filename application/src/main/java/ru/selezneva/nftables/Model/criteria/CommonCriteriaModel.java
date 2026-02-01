@@ -4,7 +4,7 @@ import lombok.Getter;
 import ru.selezneva.nftables.Controller.Parsing.enums.ParametersCommon;
 import ru.selezneva.nftables.Model.criteria.interfaces.NewRuleDataConsumer;
 import ru.selezneva.nftables.Model.criteriaWithParameter.CommonCriteriaParameter;
-import ru.selezneva.nftables.Model.criteriaWithParameter.Criteria;
+import ru.selezneva.nftables.Model.Criteria;
 import ru.selezneva.nftables.Model.IptableNode;
 import ru.selezneva.nftables.RuleCreateController;
 
@@ -66,7 +66,7 @@ public class CommonCriteriaModel implements NewRuleDataConsumer {
         private String table = "filter";
         private boolean fragments;
         private  String chain;
-        private CommonCriteriaParameter criteria=new CommonCriteriaParameter();
+        private CommonCriteriaParameter criteria=new CommonCriteriaParameter(null);
 
         public CommonCriteriaModel build() {
             return new CommonCriteriaModel(this);
@@ -90,16 +90,6 @@ public class CommonCriteriaModel implements NewRuleDataConsumer {
             return this;
         }
 
-//        public Builder sourcePort(String port) {
-//
-//            criteria.addParameter(ParametersCommon.);
-//            return this;
-//        }
-
-//        public Builder destPort(String port) {
-//            this.destPort = port;
-//            return this;
-//        }
 
         public Builder fromInterface(String fromInterface) {
             this.fromInterface = fromInterface;

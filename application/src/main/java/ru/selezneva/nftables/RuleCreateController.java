@@ -75,11 +75,9 @@ public class RuleCreateController implements PropertyChangeListener {
             this.transportCriteriaPanel= (TransportCriteriaPanel) evt.getNewValue();
         }
         if (evt.getPropertyName().equals("allRulesCriteriaInit")) {
-            initRuleOperation(commonCriteriaPanel,transportCriteriaPanel);
+            initRuleOperation(commonCriteriaPanel,transportCriteriaPanel,specialCriteriaPanel,verdictCriteriaPanel);
         }
     }
-
-
     private void initRuleOperation(NewRuleDataSupplier ...newRuleDataSupplier) {
         addRuleOperation = new AddRuleOperation(newRuleDataSupplier);
     }

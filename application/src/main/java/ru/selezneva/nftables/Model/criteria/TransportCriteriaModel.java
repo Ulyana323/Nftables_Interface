@@ -3,7 +3,7 @@ package ru.selezneva.nftables.Model.criteria;
 import ru.selezneva.nftables.Controller.Parsing.enums.ParametersTransportProtocol;
 import ru.selezneva.nftables.Controller.Parsing.enums.TransportProtocol;
 import ru.selezneva.nftables.Model.criteria.interfaces.NewRuleDataConsumer;
-import ru.selezneva.nftables.Model.criteriaWithParameter.Criteria;
+import ru.selezneva.nftables.Model.Criteria;
 import ru.selezneva.nftables.Model.criteriaWithParameter.TransportCriteriaParameter;
 
 import javax.swing.*;
@@ -20,7 +20,7 @@ public class TransportCriteriaModel implements NewRuleDataConsumer {
     private final String icmpType;
     private List<String> flagsTCP;
     private final TransportCriteriaParameter criteria;
-    public static Builder builder() {
+    public static Builder Builder() {
         return new Builder();
     }
 
@@ -54,7 +54,7 @@ public class TransportCriteriaModel implements NewRuleDataConsumer {
         private String destRangePort = "не установлен";
         private String icmpType = "не установлен";
         private List<String> flagsTCP = new ArrayList<>();
-        private TransportCriteriaParameter criteria = new TransportCriteriaParameter();
+        private TransportCriteriaParameter criteria = new TransportCriteriaParameter(null);
 
         public TransportCriteriaModel build() {
             return new TransportCriteriaModel(this);
@@ -63,7 +63,6 @@ public class TransportCriteriaModel implements NewRuleDataConsumer {
         public Builder transportProtocols(List<TransportProtocol> protocols) {
             this.protocols = protocols;
             setProtocols(protocols);
-            //   criteria.addParameter(ParametersTransportProtocol.);
             return this;
         }
 

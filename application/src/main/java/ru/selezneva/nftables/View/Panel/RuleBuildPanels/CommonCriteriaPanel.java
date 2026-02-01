@@ -26,8 +26,6 @@ public class CommonCriteriaPanel extends BasePanel implements NewRuleDataSupplie
     JComboBox<String> chain;
     JTextField sIP = new JFormattedTextField(new MaskFormatter("###.###.#.#"));
     JTextField dIP = new JFormattedTextField(new MaskFormatter("###.###.#.#"));
-    JTextField sP = new JFormattedTextField(new MaskFormatter("####"));
-    JTextField dP = new JFormattedTextField(new MaskFormatter("#####"));
     JComboBox<String> interfceIn = new JComboBox<>();
     JComboBox<String> interfaceOut = new JComboBox<>();
     JComboBox<String> fragments = new JComboBox<>(IfFragment);
@@ -35,8 +33,6 @@ public class CommonCriteriaPanel extends BasePanel implements NewRuleDataSupplie
     JCheckBox sourceIP = new JCheckBox("IP отправителя:");
     JCheckBox destIPCheckbox = new JCheckBox("IP получателя:");
     JCheckBox protocolCheckbox = new JCheckBox("Протокол:");
-    JCheckBox sourcePortCheckbox = new JCheckBox("Порт отправителя:");
-    JCheckBox destPortCheckbox = new JCheckBox("Порт получателя:");
     JCheckBox interfaceInCheckbox = new JCheckBox("С интерфейса");
     JCheckBox interfaceOutCheckbox = new JCheckBox("От интерфейса ");
     JCheckBox packageLengthCheckbox = new JCheckBox("Длина пакета");
@@ -99,18 +95,6 @@ public class CommonCriteriaPanel extends BasePanel implements NewRuleDataSupplie
         add(sIP, new GridBagConstraints(1, 2, 1, 1, 0.0, 0.0,
                 GridBagConstraints.BASELINE, GridBagConstraints.BOTH, new Insets(3, 1, 3, 1), 0, 0));
 
-        add(sourcePortCheckbox, new GridBagConstraints(0, 3, 1, 1, 0.0, 0.0,
-                GridBagConstraints.BASELINE, GridBagConstraints.BOTH, new Insets(3, 1, 3, 1), 0, 0));
-
-        add(sP, new GridBagConstraints(1, 3, 1, 1, 0.0, 0.0,
-                GridBagConstraints.BASELINE, GridBagConstraints.BOTH, new Insets(3, 1, 3, 1), 0, 0));
-
-        add(destPortCheckbox, new GridBagConstraints(2, 3, 1, 1, 0.0, 0.0,
-                GridBagConstraints.BASELINE, GridBagConstraints.BOTH, new Insets(3, 1, 3, 1), 0, 0));
-
-        add(dP, new GridBagConstraints(3, 3, 1, 1, 0.0, 0.0,
-                GridBagConstraints.BASELINE, GridBagConstraints.BOTH, new Insets(3, 1, 3, 1), 0, 0));
-
         add(new JLabel("Дополнительно: "), new GridBagConstraints(0, 4, 4, 1, 0.0, 0.0,
                 GridBagConstraints.BASELINE, GridBagConstraints.BOTH, new Insets(3, 1, 3, 1), 3, 10));
 
@@ -137,8 +121,6 @@ public class CommonCriteriaPanel extends BasePanel implements NewRuleDataSupplie
     private void initListeners() {
         initCheckBoxlistener(sourceIP, Collections.singletonList(sIP));
         initCheckBoxlistener(destIPCheckbox, Collections.singletonList(dIP));
-        initCheckBoxlistener(sourcePortCheckbox, Collections.singletonList(sP));
-        initCheckBoxlistener(destPortCheckbox, Collections.singletonList(dP));
         initCheckBoxlistener(interfaceInCheckbox, Collections.singletonList(interfceIn));
         initCheckBoxlistener(interfaceOutCheckbox, Collections.singletonList(interfaceOut));
         initCheckBoxlistener(packageLengthCheckbox, Collections.singletonList(packageLength));
@@ -150,8 +132,6 @@ public class CommonCriteriaPanel extends BasePanel implements NewRuleDataSupplie
     public NewRuleDataConsumer gatherDataOfNewRule() {
         this.criteriaModel = CommonCriteriaModel.Builder().sourceIP(PanelUtill.getSelectedCriteriaFieldValue(sourceIP, sIP))
                 .destIP(PanelUtill.getSelectedCriteriaFieldValue(destIPCheckbox, dIP))
-                //.sourcePort(PanelUtill.getSelectedCriteriaFieldValue(sourcePortCheckbox, sP))
-                // .destPort(PanelUtill.getSelectedCriteriaFieldValue(destPortCheckbox, dP))
                 .fromInterface((String) PanelUtill.getSelectedCriteriaComboBoxValue(interfaceInCheckbox, interfceIn))
                 .toInterface((String) PanelUtill.getSelectedCriteriaComboBoxValue(interfaceOutCheckbox, interfaceOut))
                 .protocol((String) PanelUtill.getSelectedCriteriaComboBoxValue(protocolCheckbox, protocolCheck))

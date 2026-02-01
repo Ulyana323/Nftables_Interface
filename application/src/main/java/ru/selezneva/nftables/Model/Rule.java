@@ -1,8 +1,7 @@
 package ru.selezneva.nftables.Model;
 
 import ru.selezneva.nftables.Controller.Parsing.enums.ChainName;
-import ru.selezneva.nftables.Controller.Parsing.enums.Target;
-import ru.selezneva.nftables.Model.criteriaWithParameter.Criteria;
+import ru.selezneva.nftables.Controller.Parsing.enums.ParametersVerdict;
 
 import java.util.List;
 
@@ -10,7 +9,7 @@ public class Rule {
     private final int num;
     private final ChainName chain;
     private final List<Criteria> criteriaList;
-    private final Target target;
+    private final ParametersVerdict target;
 
     private Rule(Builder b)
     {
@@ -28,7 +27,7 @@ public class Rule {
         private int num;
         private ChainName chain;
         private List<Criteria> criteriaList;
-        private Target target;
+        private ParametersVerdict target;
 
         Builder number(int num) {
             this.num = num;
@@ -45,7 +44,7 @@ public class Rule {
             return this;
         }
 
-        Builder target(Target target) {
+        Builder target(ParametersVerdict target) {
             this.target = target;
             return this;
         }

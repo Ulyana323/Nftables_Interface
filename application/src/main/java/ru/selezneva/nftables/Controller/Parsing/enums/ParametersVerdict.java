@@ -1,7 +1,9 @@
 package ru.selezneva.nftables.Controller.Parsing.enums;
 
-public enum Target {
+public enum ParametersVerdict {
     ACCEPT("ACCEPT"),
+    TARGET(" "),
+    JUMP_TO_CHAIN("-j"),
     DROP("DROP"),
     LOG("LOG"),
     LOG_LEVEL("LOG --log-level"),
@@ -15,7 +17,7 @@ public enum Target {
 
     private final String command;
 
-    Target(String command) {
+    ParametersVerdict(String command) {
         this.command = command;
     }
 }

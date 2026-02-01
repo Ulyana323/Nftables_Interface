@@ -31,10 +31,10 @@ public class ChainsParser implements Parser {
                     try {
                         sb.append(rawChains.get(i + 1)).append("\n");
                         chains.add(new Chain(rawChains.get(i + 1),
-                                Target.valueOf(rawChains.get(i + 3).substring(0, rawChains.get(i + 3).length() - extraSpacesAfterPolicy))));
+                                ParametersVerdict.valueOf(rawChains.get(i + 3).substring(0, rawChains.get(i + 3).length() - extraSpacesAfterPolicy))));
                     } catch (IllegalArgumentException e) {
                         System.out.println(e.getMessage());
-                        chains.add(new Chain(rawChains.get(i + 1), Target.NO));
+                        chains.add(new Chain(rawChains.get(i + 1), ParametersVerdict.NO));
                     }
                 }
             }

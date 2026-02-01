@@ -1,11 +1,10 @@
 package ru.selezneva.nftables.Controller.Operations.addRule;
 
 import ru.selezneva.nftables.Controller.DoOperation;
-import ru.selezneva.nftables.Model.criteriaWithParameter.Criteria;
+import ru.selezneva.nftables.Model.Criteria;
 import ru.selezneva.nftables.Model.criteria.interfaces.NewRuleDataConsumer;
 import ru.selezneva.nftables.Model.criteria.interfaces.NewRuleDataSupplier;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
