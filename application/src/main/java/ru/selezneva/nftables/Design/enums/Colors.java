@@ -1,4 +1,4 @@
-package ru.selezneva.nftables.Enums;
+package ru.selezneva.nftables.Design.enums;
 
 import java.awt.*;
 

@@ -1,8 +1,6 @@
 package ru.selezneva.nftables.Design.button;
 
 import ru.selezneva.nftables.Design.DesignedComponent;
-import ru.selezneva.nftables.Enums.Colors;
-import ru.selezneva.nftables.View.utill.PanelUtill;
 
 import javax.swing.*;
 import java.awt.*;

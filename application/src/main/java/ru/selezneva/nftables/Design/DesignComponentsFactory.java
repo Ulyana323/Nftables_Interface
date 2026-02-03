@@ -1,7 +1,7 @@
 package ru.selezneva.nftables.Design;
 
 import ru.selezneva.nftables.Design.button.ButtonFactory;
-import ru.selezneva.nftables.Enums.ButtonTypes;
+import ru.selezneva.nftables.Design.enums.ButtonTypes;
 
 import javax.swing.*;
 

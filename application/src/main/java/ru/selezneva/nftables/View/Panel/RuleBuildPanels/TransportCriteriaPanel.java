@@ -1,6 +1,7 @@
 package ru.selezneva.nftables.View.Panel.RuleBuildPanels;
 
 import com.google.common.collect.ImmutableList;
+import lombok.Getter;
 import ru.selezneva.nftables.Model.criteria.TransportCriteriaModel;
 import ru.selezneva.nftables.Model.criteria.interfaces.NewRuleDataConsumer;
 import ru.selezneva.nftables.Model.criteria.interfaces.NewRuleDataSupplier;
@@ -15,8 +16,11 @@ import java.util.LinkedList;
 import java.util.List;
 
 public class TransportCriteriaPanel extends BasePanel implements NewRuleDataSupplier {
+    @Getter
     private TransportCriteriaModel model = TransportCriteriaModel.Builder().build();
     private String[] tcpFlags = {"syn", "ack", "rst", "psh", "ecn", "cwr"};
+    private String[] icmpTypes = {"any", "echo-reply", "redirect", "echo-request", "parameter-problem"
+            , "destination-unreachable","source-quench","router-advertisement","timestamp-request","timestamp-reply"};
 
     JRadioButton tcpRdioButton = new JRadioButton("tcp");
     JRadioButton udpRdioButton = new JRadioButton("udp");
@@ -29,7 +33,7 @@ public class TransportCriteriaPanel extends BasePanel implements NewRuleDataSupp
     JCheckBox destPortCheckbox = new JCheckBox("Порт назначения:");
     JCheckBox destPortRangeCheckbox = new JCheckBox("Диапазон:");
     JCheckBox flagsCheckbox = new JCheckBox("Для TCP пропускать флаги:");
-    JComboBox<String> ICMPTypes = new JComboBox<>();
+    JComboBox<String> ICMPTypes = new JComboBox<>(icmpTypes);
     JSpinner sP = new JSpinner(new SpinnerNumberModel(0, 0, 65535, 1));
     JSpinner sourceStartRangePort = new JSpinner(new SpinnerNumberModel(0, 0, 65535, 1));
     JSpinner sourceEndRangePort = new JSpinner(new SpinnerNumberModel(0, 0, 65535, 1));
@@ -38,7 +42,7 @@ public class TransportCriteriaPanel extends BasePanel implements NewRuleDataSupp
     JSpinner destEndRangePort = new JSpinner(new SpinnerNumberModel(0, 0, 65535, 1));
     JPanel flagsPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 5));
 
-    public TransportCriteriaPanel() throws ParseException {
+    public TransportCriteriaPanel() {
         initView();
         initListeners();
     }
@@ -69,7 +73,7 @@ public class TransportCriteriaPanel extends BasePanel implements NewRuleDataSupp
         }
         gbc.gridy = 1;
         gbc.gridx = 0;
-        gbc.gridwidth = 5;
+        gbc.gridwidth = 6;
         add(new JSeparator(), gbc);
 
         // Заголовок TCP/UDP
@@ -192,7 +196,9 @@ public class TransportCriteriaPanel extends BasePanel implements NewRuleDataSupp
                 .transportProtocols(model.parseProtocol(protocolCheck))
                 .sourcePort(PanelUtill.getSelectedCriteriaNumberFromSpinner(sourcePortCheckbox, sP))
                 .destPort(PanelUtill.getSelectedCriteriaNumberFromSpinner(destPortCheckbox, dP))
+                .flagsTCP(PanelUtill.getSelectedTCPFlagsFromListCheckBox(flagsCheckbox,flagsCheck))
                 .sourceRangePort(PanelUtill.getSelectedCriteriaRangePort(sourcePortRangeCheckbox,sourceStartRangePort,sourceEndRangePort))
+                .icmpType((String) PanelUtill.getSelectedCriteriaComboBoxValue(ICMPTypeCheckbox,ICMPTypes))
                 .destRangePort(PanelUtill.getSelectedCriteriaRangePort(destPortRangeCheckbox,destStartRangePort,destEndRangePort)).build();
         return this.model;
     }

@@ -1,5 +1,6 @@
 package ru.selezneva.nftables.View.Panel.RuleBuildPanels;
 
+import lombok.Getter;
 import ru.selezneva.nftables.Model.Chain;
 import ru.selezneva.nftables.Model.Root;
 import ru.selezneva.nftables.Model.criteria.CommonCriteriaModel;
@@ -18,27 +19,23 @@ import java.util.Collections;
 import static ru.selezneva.nftables.View.utill.PanelUtill.initCheckBoxlistener;
 
 public class CommonCriteriaPanel extends BasePanel implements NewRuleDataSupplier {
+    @Getter
     private CommonCriteriaModel criteriaModel = CommonCriteriaModel.Builder().build();
     Root root = Root.get();
     private String[] tables = {"filter", "nat", "mangle"};
-    private String[] IfFragment = {"да", "нет"};
     JComboBox<String> table = new JComboBox<>(tables);
     JComboBox<String> chain;
     JTextField sIP = new JFormattedTextField(new MaskFormatter("###.###.#.#"));
     JTextField dIP = new JFormattedTextField(new MaskFormatter("###.###.#.#"));
     JComboBox<String> interfceIn = new JComboBox<>();
     JComboBox<String> interfaceOut = new JComboBox<>();
-    JComboBox<String> fragments = new JComboBox<>(IfFragment);
     JTextField packageLength = new JFormattedTextField(new MaskFormatter("#####-####"));
     JCheckBox sourceIP = new JCheckBox("IP отправителя:");
     JCheckBox destIPCheckbox = new JCheckBox("IP получателя:");
-    JCheckBox protocolCheckbox = new JCheckBox("Протокол:");
     JCheckBox interfaceInCheckbox = new JCheckBox("С интерфейса");
     JCheckBox interfaceOutCheckbox = new JCheckBox("От интерфейса ");
     JCheckBox packageLengthCheckbox = new JCheckBox("Длина пакета");
     JCheckBox fragmentsCheckbox = new JCheckBox("Фрагменты");//Да/Нет
-    private String[] protocols = {"tcp", "udp", "icmp", "любой"};
-    JComboBox<String> protocolCheck = new JComboBox<>(protocols);
 
 
     public CommonCriteriaPanel() throws IOException, ParseException {
@@ -48,12 +45,12 @@ public class CommonCriteriaPanel extends BasePanel implements NewRuleDataSupplie
     }
 
     private void initChains() throws IOException {
-        String[] chains = new String[criteriaModel.getChains().size()];
-        for (int i = 0; i < criteriaModel.getChains().size(); i++) {
-            Chain curChain = (Chain) criteriaModel.getChains().get(i);
-            chains[i] = curChain.getChainName();
-        }
-        this.chain = new JComboBox<>(chains);
+//        String[] chains = new String[criteriaModel.getChains().size()];
+//        for (int i = 0; i < criteriaModel.getChains().size(); i++) {
+//            Chain curChain = (Chain) criteriaModel.getChains().get(i);
+//            chains[i] = curChain.getChainName();
+//        }//todo для винды
+        this.chain = new JComboBox<>(tables);
     }
 
     private void initView() {
@@ -62,59 +59,47 @@ public class CommonCriteriaPanel extends BasePanel implements NewRuleDataSupplie
         setBorder(BorderFactory.createTitledBorder("IPV4/IPV6"));
 
         add(new JLabel("Таблица:"), new GridBagConstraints(0, 0, 1, 1, 1.0, 0.0,
-                GridBagConstraints.CENTER, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 10));
-
-        add(table, new GridBagConstraints(1, 0, 1, 1, 1.0, 0.0,
-                GridBagConstraints.BASELINE, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 10));
-
-        add(new JLabel("Цепочка:"), new GridBagConstraints(2, 0, 1, 1, 1.0, 0.0,
                 GridBagConstraints.CENTER, GridBagConstraints.NONE, new Insets(3, 1, 3, 1), 0, 10));
 
-        add(chain, new GridBagConstraints(3, 0, 1, 1, 1.0, 0.0,
-                GridBagConstraints.BASELINE, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 10));
+        add(table, new GridBagConstraints(1, 0, 1, 1, 1.0, 0.0,
+                GridBagConstraints.WEST, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 10));
 
-        add(protocolCheckbox, new GridBagConstraints(0, 1, 1, 1, 0.0, 0.0,
-                GridBagConstraints.BASELINE, GridBagConstraints.BOTH, new Insets(3, 1, 3, 1), 0, 0));
+        add(new JLabel("Цепочка:"), new GridBagConstraints(0, 1, 1, 1, 1.0, 0.0,
+                GridBagConstraints.CENTER, GridBagConstraints.NONE, new Insets(3, 1, 3, 1), 0, 10));
 
-        add(protocolCheck, new GridBagConstraints(1, 1, 3, 1, 0.0, 0.0,
-                GridBagConstraints.BASELINE, GridBagConstraints.BOTH, new Insets(3, 1, 3, 1), 0, 0));
+        add(chain, new GridBagConstraints(1, 1, 1, 1, 1.0, 0.0,
+                GridBagConstraints.WEST, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 10));
 
-        initCheckBoxlistener(protocolCheckbox, Collections.singletonList(protocolCheck));
-        add(sourceIP, new GridBagConstraints(0, 2, 1, 1, 0.0, 0.0,
-                GridBagConstraints.BASELINE, GridBagConstraints.BOTH, new Insets(3, 1, 3, 1), 0, 0));
+        add(sourceIP, new GridBagConstraints(2, 0, 1, 1, 1.0, 0.0,
+                GridBagConstraints.WEST, GridBagConstraints.BOTH, new Insets(3, 12, 3, 1), 0, 0));
 
-        add(sIP, new GridBagConstraints(1, 2, 1, 1, 0.0, 0.0,
-                GridBagConstraints.BASELINE, GridBagConstraints.BOTH, new Insets(3, 1, 3, 1), 0, 0));
+        add(sIP, new GridBagConstraints(3, 0, 1, 1, 1.0, 0.0,
+                GridBagConstraints.WEST, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 0));
 
-        add(destIPCheckbox, new GridBagConstraints(2, 2, 1, 1, 0.0, 0.0,
-                GridBagConstraints.BASELINE, GridBagConstraints.BOTH, new Insets(3, 1, 3, 1), 0, 0));
+        add(destIPCheckbox, new GridBagConstraints(2, 1, 1, 1, 1.0, 0.0,
+                GridBagConstraints.WEST, GridBagConstraints.BOTH, new Insets(3, 12, 3, 1), 0, 0));
 
-        add(dIP, new GridBagConstraints(3, 2, 1, 1, 0.0, 0.0,
-                GridBagConstraints.BASELINE, GridBagConstraints.BOTH, new Insets(3, 1, 3, 1), 0, 0));
-
-        add(sIP, new GridBagConstraints(1, 2, 1, 1, 0.0, 0.0,
-                GridBagConstraints.BASELINE, GridBagConstraints.BOTH, new Insets(3, 1, 3, 1), 0, 0));
+        add(dIP, new GridBagConstraints(3, 1, 1, 1, 1.0, 0.0,
+                GridBagConstraints.WEST, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 0));
 
         add(new JLabel("Дополнительно: "), new GridBagConstraints(0, 4, 4, 1, 0.0, 0.0,
                 GridBagConstraints.BASELINE, GridBagConstraints.BOTH, new Insets(3, 1, 3, 1), 3, 10));
 
-        add(interfaceInCheckbox, new GridBagConstraints(2, 5, 1, 1, 0.0, 0.0,
+        add(interfaceInCheckbox, new GridBagConstraints(1, 5, 1, 1, 0.0, 0.0,
                 GridBagConstraints.BASELINE, GridBagConstraints.BOTH, new Insets(3, 1, 3, 1), 0, 0));
 
-        add(interfceIn, new GridBagConstraints(3, 5, 1, 1, 0.0, 0.0,
+        add(interfceIn, new GridBagConstraints(2, 5, 1, 1, 0.0, 0.0,
                 GridBagConstraints.BASELINE, GridBagConstraints.BOTH, new Insets(3, 1, 3, 1), 0, 0));
 
-        add(interfaceOutCheckbox, new GridBagConstraints(2, 6, 1, 1, 0.0, 0.0,
+        add(interfaceOutCheckbox, new GridBagConstraints(1, 6, 1, 1, 0.0, 0.0,
                 GridBagConstraints.BASELINE, GridBagConstraints.BOTH, new Insets(3, 1, 3, 1), 0, 0));
 
-        add(interfaceOut, new GridBagConstraints(3, 6, 1, 1, 0.0, 0.0,
+        add(interfaceOut, new GridBagConstraints(2, 6, 1, 1, 0.0, 0.0,
                 GridBagConstraints.BASELINE, GridBagConstraints.BOTH, new Insets(3, 1, 3, 1), 0, 0));
 
-        add(fragmentsCheckbox, new GridBagConstraints(2, 7, 1, 1, 0.0, 0.0,
+        add(fragmentsCheckbox, new GridBagConstraints(1, 7, 1, 1, 0.0, 0.0,
                 GridBagConstraints.BASELINE, GridBagConstraints.BOTH, new Insets(3, 1, 3, 1), 0, 0));
 
-        add(fragments, new GridBagConstraints(3, 7, 1, 1, 0.0, 0.0,
-                GridBagConstraints.BASELINE, GridBagConstraints.BOTH, new Insets(3, 1, 3, 1), 0, 0));
     }
 
 
@@ -124,7 +109,6 @@ public class CommonCriteriaPanel extends BasePanel implements NewRuleDataSupplie
         initCheckBoxlistener(interfaceInCheckbox, Collections.singletonList(interfceIn));
         initCheckBoxlistener(interfaceOutCheckbox, Collections.singletonList(interfaceOut));
         initCheckBoxlistener(packageLengthCheckbox, Collections.singletonList(packageLength));
-        initCheckBoxlistener(fragmentsCheckbox, Collections.singletonList(fragments));
 
     }
 
@@ -134,7 +118,6 @@ public class CommonCriteriaPanel extends BasePanel implements NewRuleDataSupplie
                 .destIP(PanelUtill.getSelectedCriteriaFieldValue(destIPCheckbox, dIP))
                 .fromInterface((String) PanelUtill.getSelectedCriteriaComboBoxValue(interfaceInCheckbox, interfceIn))
                 .toInterface((String) PanelUtill.getSelectedCriteriaComboBoxValue(interfaceOutCheckbox, interfaceOut))
-                .protocol((String) PanelUtill.getSelectedCriteriaComboBoxValue(protocolCheckbox, protocolCheck))
                 .fragments(fragmentsCheckbox.isSelected())
                 .table(table.getSelectedItem().toString())
                 .chain(chain.getSelectedItem().toString())

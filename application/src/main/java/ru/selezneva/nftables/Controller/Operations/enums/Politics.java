@@ -1,8 +1,8 @@
-package ru.selezneva.nftables.Controller.Parsing.enums;
+package ru.selezneva.nftables.Controller.Operations.enums;
 
-public enum Family {
-    IPTABLES("iptables"),
-    IP6TABLES("ip6tables"),
+public enum Politics {
+    ACCEPT("iptables"),
+    DROP("ip6tables"),
     ARPTABLES("arptables"),
     EBTABLES("ebtables");
     public String getName() {
@@ -11,7 +11,7 @@ public enum Family {
 
     private final String name;
 
-    Family(String name) {
+    Politics(String name) {
         this.name = name;
     }
 }

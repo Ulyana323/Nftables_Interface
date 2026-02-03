@@ -61,6 +61,11 @@ public class LinuxCommandExecutor implements CommandExecutor{
     }
 
     public int executeSudoCommand(String... command) throws IOException {
+        boolean isWindows = System.getProperty("os.name")
+                .toLowerCase().startsWith("windows");
+        if (isWindows) {
+            return 0;
+        }
         if (sudoPassword == null) {
             logger.info("не было авторизации!");
         }
@@ -101,11 +106,6 @@ public class LinuxCommandExecutor implements CommandExecutor{
 
 
     public boolean authAsRoot(String password) throws IOException {
-        boolean isWindows = System.getProperty("os.name")
-                .toLowerCase().startsWith("windows");
-        if (isWindows) {
-            return true;
-        }
 //        sudoUsername="ulyana";
 //        sudoPassword = "mermaid";
 //        return true;

@@ -1,7 +1,7 @@
 package ru.selezneva.nftables.Controller.Auth;
 
 import ru.selezneva.nftables.Controller.LinuxCommandExecutor;
-import ru.selezneva.nftables.Enums.AuthorizeStatus;
+import ru.selezneva.nftables.Design.enums.AuthorizeStatus;
 import ru.selezneva.nftables.Model.Root;
 
 import java.io.IOException;

@@ -1,7 +1,8 @@
-package ru.selezneva.nftables.Model.criteriaWithParameter;
+package ru.selezneva.nftables.Model.criteria.criteriaWithParameter;
 
-import ru.selezneva.nftables.Controller.Parsing.enums.ParametersVerdict;
+import ru.selezneva.nftables.Controller.Operations.enums.ParametersVerdict;
 import ru.selezneva.nftables.Model.Criteria;
+import ru.selezneva.nftables.Model.ModelString;
 import ru.selezneva.nftables.Model.Rule;
 
 import java.util.EnumMap;
@@ -11,7 +12,10 @@ public class VerdictCriteriaParameter extends Criteria {
         super(owner);
         this.paramerers = new EnumMap(ParametersVerdict.class);
     }
-
+    @Override
+    public String toString() {
+        return ModelString.VERDICT.toString();
+    }
     @Override
     public void addParameter(Enum criteria, String value) {
         try {

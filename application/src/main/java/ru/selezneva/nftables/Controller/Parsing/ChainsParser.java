@@ -2,7 +2,9 @@ package ru.selezneva.nftables.Controller.Parsing;
 
 import ru.selezneva.nftables.Controller.CommandExecutor;
 import ru.selezneva.nftables.Controller.LinuxCommandExecutor;
-import ru.selezneva.nftables.Controller.Parsing.enums.*;
+import ru.selezneva.nftables.Controller.Operations.enums.CommandName;
+import ru.selezneva.nftables.Controller.Operations.enums.Family;
+import ru.selezneva.nftables.Controller.Operations.enums.ParametersVerdict;
 import ru.selezneva.nftables.Model.Chain;
 import ru.selezneva.nftables.Model.IptableNode;
 
@@ -19,6 +21,11 @@ public class ChainsParser implements Parser {
 
     @Override
     public List<IptableNode> parse(String... table) {
+        boolean isWindows = System.getProperty("os.name")
+                .toLowerCase().startsWith("windows");
+        if (isWindows) {
+            return null;
+        }
 
         commandExecutor = LinuxCommandExecutor.getInstance();
         try {

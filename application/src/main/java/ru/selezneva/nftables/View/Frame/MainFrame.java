@@ -1,9 +1,8 @@
 package ru.selezneva.nftables.View.Frame;
 
-import ru.selezneva.nftables.Enums.AuthorizeStatus;
+import ru.selezneva.nftables.Design.enums.AuthorizeStatus;
 import ru.selezneva.nftables.Model.Root;
-import ru.selezneva.nftables.Model.criteria.interfaces.NewRuleDataSupplier;
-import ru.selezneva.nftables.RuleCreateController;
+import ru.selezneva.nftables.Controller.RuleCreateController;
 import ru.selezneva.nftables.View.Dialog.*;
 import ru.selezneva.nftables.View.Panel.PanelSwitcher;
 import ru.selezneva.nftables.View.Panel.ShowPanel.ShowPanel;
@@ -15,8 +14,6 @@ import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 import java.text.ParseException;
-import java.util.List;
-import java.util.LinkedList;
 
 public class MainFrame extends BaseFrame implements PropertyChangeListener {
 
@@ -120,9 +117,6 @@ public class MainFrame extends BaseFrame implements PropertyChangeListener {
             if (e.getSource().equals(addRule)) {
                 pcs.firePropertyChange("newRuleAction",0,1);
                 initRuleBuilder();
-
-                pcs.firePropertyChange("CommonCriteriaInit",0,buildRulesDialog.getCommonCriteriaPanel());
-                pcs.firePropertyChange("TransportCriteriaInit",0,buildRulesDialog.getTransportCriteriaPanel());
                 pcs.firePropertyChange("allRulesCriteriaInit",0,buildRulesDialog.getTransportCriteriaPanel());
                 frameSwitcher.switchIt("builder");
             }

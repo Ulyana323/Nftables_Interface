@@ -1,5 +1,6 @@
 package ru.selezneva.nftables.View.Panel.RuleBuildPanels;
 
+import lombok.Getter;
 import ru.selezneva.nftables.Model.criteria.SpecialCriteriaModel;
 import ru.selezneva.nftables.Model.criteria.interfaces.NewRuleDataConsumer;
 import ru.selezneva.nftables.Model.criteria.interfaces.NewRuleDataSupplier;
@@ -15,6 +16,8 @@ import java.util.List;
 import java.util.Collections;
 
 public class SpecialCriteriaPanel extends BasePanel implements NewRuleDataSupplier {
+
+    @Getter
     private SpecialCriteriaModel model = SpecialCriteriaModel.Builder().build();
     JTextField sMAc = new JFormattedTextField(new MaskFormatter("##:##:##:##:##:##"));
     JComboBox<String> opCombo = new JComboBox<>();

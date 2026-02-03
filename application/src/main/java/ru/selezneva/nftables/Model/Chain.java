@@ -1,8 +1,8 @@
 package ru.selezneva.nftables.Model;
 
 import lombok.Getter;
-import ru.selezneva.nftables.Controller.Parsing.enums.TableName;
-import ru.selezneva.nftables.Controller.Parsing.enums.ParametersVerdict;
+import ru.selezneva.nftables.Controller.Operations.enums.TableName;
+import ru.selezneva.nftables.Controller.Operations.enums.ParametersVerdict;
 
 import java.util.Map;
 @Getter

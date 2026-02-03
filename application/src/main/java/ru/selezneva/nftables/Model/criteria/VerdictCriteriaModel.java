@@ -1,17 +1,21 @@
 package ru.selezneva.nftables.Model.criteria;
 
-import ru.selezneva.nftables.Controller.Parsing.enums.ParametersVerdict;
+import lombok.Getter;
+import ru.selezneva.nftables.Controller.Operations.enums.ParametersVerdict;
 import ru.selezneva.nftables.Model.Criteria;
 import ru.selezneva.nftables.Model.criteria.interfaces.NewRuleDataConsumer;
-import ru.selezneva.nftables.Model.criteriaWithParameter.VerdictCriteriaParameter;
+import ru.selezneva.nftables.Model.criteria.criteriaWithParameter.VerdictCriteriaParameter;
 
 
+@Getter
 public class VerdictCriteriaModel implements NewRuleDataConsumer {
     private final String target;
     private final String toChain;
     private final String log_prefix;
     private final String log_level;
     private final VerdictCriteriaParameter criteria;
+
+
 
     private VerdictCriteriaModel(Builder b) {
         this.target = b.target;

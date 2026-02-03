@@ -1,12 +1,12 @@
 package ru.selezneva.nftables.Model.criteria;
 
 import lombok.Getter;
-import ru.selezneva.nftables.Controller.Parsing.enums.ParametersCommon;
+import ru.selezneva.nftables.Controller.Operations.enums.ParametersCommon;
 import ru.selezneva.nftables.Model.criteria.interfaces.NewRuleDataConsumer;
-import ru.selezneva.nftables.Model.criteriaWithParameter.CommonCriteriaParameter;
+import ru.selezneva.nftables.Model.criteria.criteriaWithParameter.CommonCriteriaParameter;
 import ru.selezneva.nftables.Model.Criteria;
 import ru.selezneva.nftables.Model.IptableNode;
-import ru.selezneva.nftables.RuleCreateController;
+import ru.selezneva.nftables.Controller.RuleCreateController;
 
 import java.io.IOException;
 import java.util.List;
@@ -17,9 +17,6 @@ public class CommonCriteriaModel implements NewRuleDataConsumer {
     private List<IptableNode> chains;
     private final String sourceIP;
     private final String destIP;
-    private final String protocol;
-    private final String sourcePort;
-    private final String destPort;
     private final String fromInterface;
     private final String toInterface;
     private final boolean fragments;
@@ -33,12 +30,9 @@ public class CommonCriteriaModel implements NewRuleDataConsumer {
     private CommonCriteriaModel(Builder b) {
         this.sourceIP = b.sourceIP;
         this.destIP = b.destIP;
-        this.sourcePort = b.sourcePort;
-        this.destPort = b.destPort;
         this.fromInterface = b.fromInterface;
         this.toInterface = b.toInterface;
         this.fragments = b.fragments;
-        this.protocol = b.protocol;
         this.table = b.table;
         this.chain=b.chain;
         this.criteria=b.criteria;
@@ -58,12 +52,9 @@ public class CommonCriteriaModel implements NewRuleDataConsumer {
     public static class Builder {
         private String sourceIP = "не установлен";
         private String destIP = "не установлен";
-        private String protocol = "не установлен";
-        private String sourcePort = "не установлен";
-        private String destPort = "не установлен";
         private String fromInterface = "не установлен";
         private String toInterface = "не установлен";
-        private String table = "filter";
+        private String table;
         private boolean fragments;
         private  String chain;
         private CommonCriteriaParameter criteria=new CommonCriteriaParameter(null);
@@ -84,13 +75,6 @@ public class CommonCriteriaModel implements NewRuleDataConsumer {
             return this;
         }
 
-        public Builder protocol(String protocol) {
-            this.protocol = protocol;
-            criteria.addParameter(ParametersCommon.PROTOCOL,protocol);
-            return this;
-        }
-
-
         public Builder fromInterface(String fromInterface) {
             this.fromInterface = fromInterface;
             criteria.addParameter(ParametersCommon.IN_INTERFACE,fromInterface);
@@ -106,7 +90,9 @@ public class CommonCriteriaModel implements NewRuleDataConsumer {
         public  Builder fragments(boolean fragments) {
             this.fragments = fragments;
             if(fragments) {
-                this.criteria.addParameter(ParametersCommon.FRAGMENT, "");
+                this.criteria.addParameter(ParametersCommon.FRAGMENT, "учитывать");
+            }else{
+                this.criteria.addParameter(ParametersCommon.FRAGMENT, "не учитывать");
             }
             return this;
         }

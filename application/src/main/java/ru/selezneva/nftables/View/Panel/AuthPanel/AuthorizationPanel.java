@@ -2,8 +2,8 @@ package ru.selezneva.nftables.View.Panel.AuthPanel;
 
 import ru.selezneva.nftables.Controller.Auth.AuthorizeService;
 import ru.selezneva.nftables.Design.DesignComponentsFactory;
-import ru.selezneva.nftables.Enums.ButtonTypes;
-import ru.selezneva.nftables.Enums.Fonts;
+import ru.selezneva.nftables.Design.enums.ButtonTypes;
+import ru.selezneva.nftables.Design.enums.Fonts;
 import ru.selezneva.nftables.Model.Root;
 import ru.selezneva.nftables.View.Panel.BasePanel;
 import ru.selezneva.nftables.View.utill.StringUtill;

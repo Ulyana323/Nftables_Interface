@@ -60,23 +60,39 @@ public class PanelUtill {
         if (checkBox.isSelected()) {
             range.append(start.getValue().toString()).append(":").append(end.getValue().toString());
             return range.toString();
+        }else {
+            return "не установлен";
         }
-        return "не установлен";
     }
 
     public static String getSelectedCriteriaNumberFromSpinner(JCheckBox checkBox, JSpinner port) {
         if (checkBox.isSelected()) {
             return port.getValue().toString();
+        } else{
+            return "не установлен";
         }
-        return "не установлен";
     }
 
 
     public static Object getSelectedCriteriaComboBoxValue(JCheckBox checkBox, JComboBox<String> component) {
         if (checkBox.isSelected()) {
-            return component.getSelectedItem();
+            return component.getSelectedItem().toString();
         }
         return "не установлен";
+    }
+
+    public static String getSelectedTCPFlagsFromListCheckBox(JCheckBox parent, List<JCheckBox> flags) {
+        StringBuilder result = new StringBuilder();
+        if (parent.isSelected()) {
+            for (JCheckBox flag : flags) {
+                if (flag.isSelected()) {
+                    result.append(flag.getText().toUpperCase()).append(",");
+                }
+            }
+            return result.substring(0, result.length() - 1);
+        } else {
+            return "не установлены";
+        }
     }
 
 }

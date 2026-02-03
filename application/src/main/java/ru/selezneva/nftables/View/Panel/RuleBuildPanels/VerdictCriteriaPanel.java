@@ -1,10 +1,11 @@
 package ru.selezneva.nftables.View.Panel.RuleBuildPanels;
 
 import com.google.common.collect.ImmutableList;
+import lombok.Getter;
 import ru.selezneva.nftables.Model.criteria.VerdictCriteriaModel;
 import ru.selezneva.nftables.Model.criteria.interfaces.NewRuleDataConsumer;
 import ru.selezneva.nftables.Model.criteria.interfaces.NewRuleDataSupplier;
-import ru.selezneva.nftables.RuleCreateController;
+import ru.selezneva.nftables.Controller.RuleCreateController;
 import ru.selezneva.nftables.View.Panel.BasePanel;
 import ru.selezneva.nftables.View.utill.PanelUtill;
 
@@ -18,6 +19,7 @@ import java.util.LinkedList;
 import java.util.List;
 
 public class VerdictCriteriaPanel extends BasePanel implements NewRuleDataSupplier {
+
     public PropertyChangeSupport pcs = new PropertyChangeSupport(this);
 
     public void addPropertyChangeListener(PropertyChangeListener pcl) {
@@ -27,6 +29,7 @@ public class VerdictCriteriaPanel extends BasePanel implements NewRuleDataSuppli
     public void removePropertyChangeListener(PropertyChangeListener pcl) {
         pcs.removePropertyChangeListener(pcl);
     }
+    @Getter
     private  VerdictCriteriaModel model= VerdictCriteriaModel.Builder().build();
 
     private List<JRadioButton> targetsList= new LinkedList<>();
@@ -45,20 +48,23 @@ public class VerdictCriteriaPanel extends BasePanel implements NewRuleDataSuppli
     private String[] states = {"established", "new"};
     JComboBox<String> logLevelCheck = new JComboBox<>(states);
     private String[] chains = {"chain1:base", "chain2:base", "chain3:regular"};
-    JComboBox<String> chainCheck = new JComboBox<>(chains);
+    JComboBox<String> chain;
     JButton next = new JButton("Создать правило");
     JButton back = new JButton("назад");
 
     public VerdictCriteriaPanel() {
+        initChains();
         initView();
         initListeners();
 
     }
-    private JPanel createButtonPanel(){
-        JPanel jpanel= new JPanel();
-        jpanel.add(back);
-        jpanel.add(next);
-        return jpanel;
+    private void initChains() {
+//        String[] chains = new String[criteriaModel.getChains().size()];
+//        for (int i = 0; i < criteriaModel.getChains().size(); i++) {
+//            Chain curChain = (Chain) criteriaModel.getChains().get(i);
+//            chains[i] = curChain.getChainName();
+//        }//todo для винды
+        this.chain = new JComboBox<>(chains);
     }
 
     private void initView() {
@@ -111,8 +117,8 @@ public class VerdictCriteriaPanel extends BasePanel implements NewRuleDataSuppli
         constraints.gridx = 1;
         constraints.gridwidth = 3;
         constraints.anchor = GridBagConstraints.WEST;
-        chainCheck.setPreferredSize(new Dimension(200, 25));
-        add(chainCheck, constraints);
+        chain.setPreferredSize(new Dimension(200, 25));
+        add(chain, constraints);
 
         row++;
 
@@ -157,9 +163,9 @@ public class VerdictCriteriaPanel extends BasePanel implements NewRuleDataSuppli
     private void initListeners() {
         PanelUtill.initCheckBoxlistener(logLevelCheckBox, Collections.singletonList(logLevelCheck));
         PanelUtill.initCheckBoxlistener(logPrefxCheckBox, Collections.singletonList(prefixField));
-        PanelUtill.initCheckBoxlistener(toChainCheckBox, Collections.singletonList(chainCheck));
+        PanelUtill.initCheckBoxlistener(toChainCheckBox, Collections.singletonList(chain));
         PanelUtill.initRadioButtonlistener(logRudioButton, ImmutableList.of(logLevelCheckBox,logPrefxCheckBox));
-        PanelUtill.initRadioButtonlistener(jumpRudioButton, ImmutableList.of(toChainCheckBox,chainCheck));
+        PanelUtill.initRadioButtonlistener(jumpRudioButton, ImmutableList.of(toChainCheckBox, chain));
         addPropertyChangeListener(RuleCreateController.get());
         jumpRudioButton.addActionListener(e->{
             if(jumpRudioButton.isSelected()){
@@ -203,7 +209,7 @@ public class VerdictCriteriaPanel extends BasePanel implements NewRuleDataSuppli
     @Override
     public NewRuleDataConsumer gatherDataOfNewRule() {
         this.model = VerdictCriteriaModel.Builder()
-                .toChain((String) PanelUtill.getSelectedCriteriaComboBoxValue(toChainCheckBox,chainCheck))
+                .toChain((String) PanelUtill.getSelectedCriteriaComboBoxValue(toChainCheckBox, chain))
                 .log_prefix(PanelUtill.getSelectedCriteriaFieldValue(logPrefxCheckBox,prefixField))
                 .log_level((String) PanelUtill.getSelectedCriteriaComboBoxValue(logLevelCheckBox,logLevelCheck))
                 .target(PanelUtill.getChoiceFromRadioButtons(targetsList))

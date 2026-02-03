@@ -1,16 +1,17 @@
 package ru.selezneva.nftables.Model.criteria;
 
-import ru.selezneva.nftables.Controller.Parsing.enums.ParametersTransportProtocol;
-import ru.selezneva.nftables.Controller.Parsing.enums.TransportProtocol;
+import lombok.Getter;
+import ru.selezneva.nftables.Controller.Operations.enums.ParametersTransportProtocol;
+import ru.selezneva.nftables.Controller.Operations.enums.TransportProtocol;
 import ru.selezneva.nftables.Model.criteria.interfaces.NewRuleDataConsumer;
 import ru.selezneva.nftables.Model.Criteria;
-import ru.selezneva.nftables.Model.criteriaWithParameter.TransportCriteriaParameter;
+import ru.selezneva.nftables.Model.criteria.criteriaWithParameter.TransportCriteriaParameter;
 
 import javax.swing.*;
-import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 
+@Getter
 public class TransportCriteriaModel implements NewRuleDataConsumer {
     private List<TransportProtocol> protocols;
     private final String sourcePort;
@@ -18,11 +19,12 @@ public class TransportCriteriaModel implements NewRuleDataConsumer {
     private final String sourceRangePort;
     private final String destRangePort;
     private final String icmpType;
-    private List<String> flagsTCP;
+    private String flagsTCP;
     private final TransportCriteriaParameter criteria;
     public static Builder Builder() {
         return new Builder();
     }
+
 
     private TransportCriteriaModel(Builder b) {
         this.sourcePort = b.sourcePort;
@@ -31,6 +33,7 @@ public class TransportCriteriaModel implements NewRuleDataConsumer {
         this.destRangePort = b.destRangePort;
         this.icmpType = b.icmpType;
         this.criteria = b.criteria;
+        this.flagsTCP = b.flagsTCP;
     }
 
     public List<TransportProtocol> parseProtocol(List<JRadioButton> inputProtocols) {
@@ -53,7 +56,7 @@ public class TransportCriteriaModel implements NewRuleDataConsumer {
         private String sourceRangePort = "не установлен";
         private String destRangePort = "не установлен";
         private String icmpType = "не установлен";
-        private List<String> flagsTCP = new ArrayList<>();
+        private String flagsTCP = "не установлены";
         private TransportCriteriaParameter criteria = new TransportCriteriaParameter(null);
 
         public TransportCriteriaModel build() {
@@ -76,9 +79,13 @@ public class TransportCriteriaModel implements NewRuleDataConsumer {
             this.sourcePort = sourcePort;
             if (TCP) {
                 criteria.addParameter(ParametersTransportProtocol.TCP_SOURCE_PORT, sourcePort);
+            } else {
+                criteria.addParameter(ParametersTransportProtocol.TCP_SOURCE_PORT, "не установлен");
             }
             if (UDP) {
                 criteria.addParameter(ParametersTransportProtocol.UDP_SOURCE_PORT, sourcePort);
+            } else {
+                criteria.addParameter(ParametersTransportProtocol.UDP_SOURCE_PORT, "не установлен");
             }
             return this;
         }
@@ -86,9 +93,13 @@ public class TransportCriteriaModel implements NewRuleDataConsumer {
             this.destPort = destPort;
             if (TCP) {
                 criteria.addParameter(ParametersTransportProtocol.TCP_DEST_PORT, destPort);
+            } else {
+                criteria.addParameter(ParametersTransportProtocol.TCP_DEST_PORT, "не установлен");
             }
             if (UDP) {
                 criteria.addParameter(ParametersTransportProtocol.UDP_DEST_PORT, destPort);
+            } else {
+                criteria.addParameter(ParametersTransportProtocol.UDP_DEST_PORT, "не установлен");
             }
             return this;
         }
@@ -96,9 +107,13 @@ public class TransportCriteriaModel implements NewRuleDataConsumer {
             this.sourceRangePort = sPort;
             if (TCP) {
                 criteria.addParameter(ParametersTransportProtocol.TCP_MULTUPORT_SP, sPort);
+            } else {
+                criteria.addParameter(ParametersTransportProtocol.TCP_MULTUPORT_SP, "не установлен");
             }
             if (UDP) {
                 criteria.addParameter(ParametersTransportProtocol.UDP_MULTUPORT_SP, sPort);
+            } else {
+                criteria.addParameter(ParametersTransportProtocol.UDP_MULTUPORT_SP, "не установлен");
             }
             return this;
         }
@@ -106,9 +121,13 @@ public class TransportCriteriaModel implements NewRuleDataConsumer {
             this.destRangePort = dPort;
             if (TCP) {
                 criteria.addParameter(ParametersTransportProtocol.TCP_MULTUPORT_DP, dPort);
+            } else {
+                criteria.addParameter(ParametersTransportProtocol.TCP_MULTUPORT_DP, "не установлен");
             }
             if (UDP) {
                 criteria.addParameter(ParametersTransportProtocol.UDP_MULTUPORT_DP, dPort);
+            } else {
+                criteria.addParameter(ParametersTransportProtocol.UDP_MULTUPORT_DP, "не установлен");
             }
             return this;
         }
@@ -118,13 +137,9 @@ public class TransportCriteriaModel implements NewRuleDataConsumer {
             return this;
         }
 
-        public Builder flagsTCP(List<String> flagsTCP) {
+        public Builder flagsTCP(String flags) {
             this.flagsTCP = flagsTCP;
-            StringBuilder flags= new StringBuilder();
-            for (String s : flagsTCP) {
-                flags.append(s).append(",");
-            }
-            criteria.addParameter(ParametersTransportProtocol.TCP_FLAGS,flags.toString());
+            criteria.addParameter(ParametersTransportProtocol.TCP_FLAGS, flags);
             return this;
         }
 

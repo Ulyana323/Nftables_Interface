@@ -1,6 +1,6 @@
 package ru.selezneva.nftables.View.Panel;
 
-import ru.selezneva.nftables.Switch;
+import ru.selezneva.nftables.View.Switch;
 
 import javax.swing.*;
 import java.awt.*;

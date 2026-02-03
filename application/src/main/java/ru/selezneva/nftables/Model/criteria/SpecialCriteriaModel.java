@@ -1,11 +1,12 @@
 package ru.selezneva.nftables.Model.criteria;
 
-import ru.selezneva.nftables.Controller.Parsing.enums.ConnectionState;
-import ru.selezneva.nftables.Controller.Parsing.enums.ParametersSpecial;
+import lombok.Getter;
+import ru.selezneva.nftables.Controller.Operations.enums.ParametersSpecial;
 import ru.selezneva.nftables.Model.Criteria;
 import ru.selezneva.nftables.Model.criteria.interfaces.NewRuleDataConsumer;
-import ru.selezneva.nftables.Model.criteriaWithParameter.SpecialCriteriaParameter;
+import ru.selezneva.nftables.Model.criteria.criteriaWithParameter.SpecialCriteriaParameter;
 
+@Getter
 public class SpecialCriteriaModel implements NewRuleDataConsumer {
     private final String sMAc ;
     private final String state;

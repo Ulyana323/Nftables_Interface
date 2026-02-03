@@ -1,11 +1,10 @@
 package ru.selezneva.nftables.Model;
 
-import ru.selezneva.nftables.Model.Rule;
-
 import java.util.EnumMap;
 
 public abstract class Criteria<T extends Enum<T>> {
     final Rule owner;
+
     protected EnumMap<T, String> paramerers;
 
     protected Criteria(Rule owner) {
@@ -19,5 +18,8 @@ public abstract class Criteria<T extends Enum<T>> {
             System.out.print(key.toString()+ ": ");
             System.out.println(paramerers.get(key));
         }
+    }
+    public String getParameterValue(Object key){
+         return paramerers.get(key);
     }
 }

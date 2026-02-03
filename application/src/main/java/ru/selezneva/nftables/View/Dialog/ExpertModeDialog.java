@@ -2,8 +2,8 @@ package ru.selezneva.nftables.View.Dialog;
 
 import ru.selezneva.nftables.Controller.ExpertMode.ExpertService;
 import ru.selezneva.nftables.Design.DesignComponentsFactory;
-import ru.selezneva.nftables.Enums.ButtonTypes;
-import ru.selezneva.nftables.Enums.Colors;
+import ru.selezneva.nftables.Design.enums.ButtonTypes;
+import ru.selezneva.nftables.Design.enums.Colors;
 import ru.selezneva.nftables.View.KeyListen;
 
 import javax.swing.*;

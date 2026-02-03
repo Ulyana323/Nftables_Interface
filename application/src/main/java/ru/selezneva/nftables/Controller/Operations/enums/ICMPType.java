@@ -1,4 +1,4 @@
-package ru.selezneva.nftables.Controller.Parsing.enums;
+package ru.selezneva.nftables.Controller.Operations.enums;
 
 import lombok.Getter;
 
