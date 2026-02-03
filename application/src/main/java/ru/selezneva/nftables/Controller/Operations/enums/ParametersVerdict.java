@@ -1,17 +1,17 @@
 package ru.selezneva.nftables.Controller.Operations.enums;
 
 public enum ParametersVerdict {
-    ACCEPT("ACCEPT"),
+    ACCEPT(" ACCEPT"),
     TARGET(" "),
-    JUMP_TO_CHAIN("-j"),
-    DROP("DROP"),
-    LOG("LOG"),
-    LOG_LEVEL("LOG --log-level"),
-    LOG_PREFIX("LOG --log-prefix"),
-    REJECT("REGECT"),
-    NO("NO");
+    JUMP_TO_CHAIN("-j "),
+    DROP(" DROP"),
+    LOG(" LOG"),
+    LOG_LEVEL(" LOG --log-level "),
+    LOG_PREFIX(" LOG --log-prefix "),
+    REJECT(" REGECT"),
+    NO(" NO");
 
-    public String getCommand() {
+    public String getCriterion() {
         return command;
     }
 

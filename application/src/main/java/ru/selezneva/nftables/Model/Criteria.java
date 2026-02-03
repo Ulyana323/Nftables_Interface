@@ -1,10 +1,12 @@
 package ru.selezneva.nftables.Model;
 
+import lombok.Getter;
+
 import java.util.EnumMap;
 
 public abstract class Criteria<T extends Enum<T>> {
     final Rule owner;
-
+    @Getter
     protected EnumMap<T, String> paramerers;
 
     protected Criteria(Rule owner) {
@@ -22,4 +24,5 @@ public abstract class Criteria<T extends Enum<T>> {
     public String getParameterValue(Object key){
          return paramerers.get(key);
     }
+
 }

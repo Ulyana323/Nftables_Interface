@@ -2,6 +2,8 @@ package ru.selezneva.nftables.View.Panel.RuleBuildPanels;
 
 import com.google.common.collect.ImmutableList;
 import lombok.Getter;
+import ru.selezneva.nftables.Model.Chain;
+import ru.selezneva.nftables.Model.criteria.CommonCriteriaModel;
 import ru.selezneva.nftables.Model.criteria.VerdictCriteriaModel;
 import ru.selezneva.nftables.Model.criteria.interfaces.NewRuleDataConsumer;
 import ru.selezneva.nftables.Model.criteria.interfaces.NewRuleDataSupplier;
@@ -14,6 +16,7 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
+import java.io.IOException;
 import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
@@ -31,6 +34,8 @@ public class VerdictCriteriaPanel extends BasePanel implements NewRuleDataSuppli
     }
     @Getter
     private  VerdictCriteriaModel model= VerdictCriteriaModel.Builder().build();
+
+    private CommonCriteriaModel criteriaModel = CommonCriteriaModel.Builder().build();
 
     private List<JRadioButton> targetsList= new LinkedList<>();
 
@@ -52,18 +57,18 @@ public class VerdictCriteriaPanel extends BasePanel implements NewRuleDataSuppli
     JButton next = new JButton("Создать правило");
     JButton back = new JButton("назад");
 
-    public VerdictCriteriaPanel() {
+    public VerdictCriteriaPanel() throws IOException {
         initChains();
         initView();
         initListeners();
 
     }
-    private void initChains() {
-//        String[] chains = new String[criteriaModel.getChains().size()];
-//        for (int i = 0; i < criteriaModel.getChains().size(); i++) {
-//            Chain curChain = (Chain) criteriaModel.getChains().get(i);
-//            chains[i] = curChain.getChainName();
-//        }//todo для винды
+    private void initChains() throws IOException {
+        String[] chains = new String[criteriaModel.getChains().size()];
+        for (int i = 0; i < criteriaModel.getChains().size(); i++) {
+            Chain curChain = (Chain) criteriaModel.getChains().get(i);
+            chains[i] = curChain.getChainName();
+        }
         this.chain = new JComboBox<>(chains);
     }
 
@@ -209,7 +214,7 @@ public class VerdictCriteriaPanel extends BasePanel implements NewRuleDataSuppli
     @Override
     public NewRuleDataConsumer gatherDataOfNewRule() {
         this.model = VerdictCriteriaModel.Builder()
-                .toChain((String) PanelUtill.getSelectedCriteriaComboBoxValue(toChainCheckBox, chain))
+               .toChain((String) PanelUtill.getSelectedCriteriaComboBoxValue(toChainCheckBox, chain))
                 .log_prefix(PanelUtill.getSelectedCriteriaFieldValue(logPrefxCheckBox,prefixField))
                 .log_level((String) PanelUtill.getSelectedCriteriaComboBoxValue(logLevelCheckBox,logLevelCheck))
                 .target(PanelUtill.getChoiceFromRadioButtons(targetsList))

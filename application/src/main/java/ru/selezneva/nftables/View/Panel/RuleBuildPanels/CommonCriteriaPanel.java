@@ -45,12 +45,12 @@ public class CommonCriteriaPanel extends BasePanel implements NewRuleDataSupplie
     }
 
     private void initChains() throws IOException {
-//        String[] chains = new String[criteriaModel.getChains().size()];
-//        for (int i = 0; i < criteriaModel.getChains().size(); i++) {
-//            Chain curChain = (Chain) criteriaModel.getChains().get(i);
-//            chains[i] = curChain.getChainName();
-//        }//todo для винды
-        this.chain = new JComboBox<>(tables);
+        String[] chains = new String[criteriaModel.getChains().size()];
+        for (int i = 0; i < criteriaModel.getChains().size(); i++) {
+            Chain curChain = (Chain) criteriaModel.getChains().get(i);
+            chains[i] = curChain.getChainName();
+        }
+        this.chain = new JComboBox<>(chains);
     }
 
     private void initView() {

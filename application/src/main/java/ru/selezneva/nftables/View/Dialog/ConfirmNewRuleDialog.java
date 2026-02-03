@@ -23,6 +23,7 @@ public class ConfirmNewRuleDialog extends BaseDialog {
     private final SpecialCriteriaParameter specialCriteriaParameter;
     private final VerdictCriteriaParameter verdictCriteriaParameter;
 
+    public boolean next = false;
 
     private final JButton yes = new JButton("Подтвердить создание");
     private final JButton no = new JButton("Назад");
@@ -37,21 +38,24 @@ public class ConfirmNewRuleDialog extends BaseDialog {
 
         initLayot();
         initListeners();
-        setSize(new Dimension(1000, 590));
+        setSize(new Dimension(1300, 590));
         setVisible(true);
         setResizable(false);
         pack();
     }
 
+
+
     private void initListeners() {
         no.addActionListener(e->{
             this.dispose();
+            next=false;
         });
         yes.addActionListener(e->{
-            System.out.println("YES");
+            next=true;
+            setVisible(false);
            //controller.addRule();
         });
-
     }
 
     private void initLayot(){

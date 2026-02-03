@@ -90,7 +90,7 @@ public class CommonCriteriaModel implements NewRuleDataConsumer {
         public  Builder fragments(boolean fragments) {
             this.fragments = fragments;
             if(fragments) {
-                this.criteria.addParameter(ParametersCommon.FRAGMENT, "учитывать");
+                this.criteria.addParameter(ParametersCommon.FRAGMENT, " ");
             }else{
                 this.criteria.addParameter(ParametersCommon.FRAGMENT, "не учитывать");
             }

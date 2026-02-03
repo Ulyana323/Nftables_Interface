@@ -35,6 +35,13 @@ public class AddRuleOperation implements DoOperation {
         SpecialCriteriaParameter special = (SpecialCriteriaParameter) criterias.stream().filter(x-> x.toString().equals(ModelString.SPECIAL.toString())).collect(Collectors.toList()).get(0);
         VerdictCriteriaParameter verdict = (VerdictCriteriaParameter) criterias.stream().filter(x-> x.toString().equals(ModelString.VERDICT.toString())).collect(Collectors.toList()).get(0);
         ConfirmNewRuleDialog confirmNewRuleDialog= new ConfirmNewRuleDialog(null,common,transport,special,verdict);
+        if(confirmNewRuleDialog.next){
+           CommandBuilder.buildNewRule(common,transport,special,verdict);
+        }else{
+            System.out.println("NO");
+        }
+
+
     }
 
     private void analyzeDataAndMakeConfirm(){

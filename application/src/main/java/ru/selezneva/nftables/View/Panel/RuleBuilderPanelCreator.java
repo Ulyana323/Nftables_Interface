@@ -16,17 +16,20 @@ public class RuleBuilderPanelCreator extends PanelCreator {
             case COMMON_BUILDER: {
                 try {
                     panel = new CommonCriteriaPanel();
-                }catch (IOException e){
+                } catch (IOException e) {
                     System.out.println(e.getMessage());
                 }
-
                 break;
             }
             case TRANSPORT_BUILDER:
                 panel = new TransportCriteriaPanel();
                 break;
             case VERDICT_BUILDER:
-                panel = new VerdictCriteriaPanel();
+                try {
+                    panel = new VerdictCriteriaPanel();
+                } catch (IOException e) {
+                    System.out.println(e.getMessage());
+                }
                 break;
             case SPECIAL_BUILDER:
                 panel = new SpecialCriteriaPanel();

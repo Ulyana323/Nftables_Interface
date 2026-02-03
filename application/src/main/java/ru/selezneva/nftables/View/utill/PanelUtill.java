@@ -18,6 +18,9 @@ public class PanelUtill {
     public static String getChoiceFromRadioButtons(List<JRadioButton> childs) {
         for (JRadioButton j : childs) {
             if(j.isSelected()){
+                if(j.getText().equals("jump")){
+                    return " ";
+                }
                 return j.getText();
             }
         }
