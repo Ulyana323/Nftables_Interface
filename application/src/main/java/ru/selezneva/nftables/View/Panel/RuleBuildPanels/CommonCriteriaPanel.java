@@ -2,6 +2,7 @@ package ru.selezneva.nftables.View.Panel.RuleBuildPanels;
 
 import lombok.Getter;
 import ru.selezneva.nftables.Model.Chain;
+import ru.selezneva.nftables.Model.Interface;
 import ru.selezneva.nftables.Model.Root;
 import ru.selezneva.nftables.Model.criteria.CommonCriteriaModel;
 import ru.selezneva.nftables.Model.criteria.interfaces.NewRuleDataConsumer;
@@ -27,8 +28,8 @@ public class CommonCriteriaPanel extends BasePanel implements NewRuleDataSupplie
     JComboBox<String> chain;
     JTextField sIP = new JFormattedTextField(new MaskFormatter("###.###.#.#"));
     JTextField dIP = new JFormattedTextField(new MaskFormatter("###.###.#.#"));
-    JComboBox<String> interfceIn = new JComboBox<>();
-    JComboBox<String> interfaceOut = new JComboBox<>();
+    JComboBox<String> interfceIn;
+    JComboBox<String> interfaceOut;
     JTextField packageLength = new JFormattedTextField(new MaskFormatter("#####-####"));
     JCheckBox sourceIP = new JCheckBox("IP отправителя:");
     JCheckBox destIPCheckbox = new JCheckBox("IP получателя:");
@@ -40,17 +41,27 @@ public class CommonCriteriaPanel extends BasePanel implements NewRuleDataSupplie
 
     public CommonCriteriaPanel() throws IOException, ParseException {
         initChains();
+        initInterfaces();
         initView();
         initListeners();
     }
 
     private void initChains() throws IOException {
         String[] chains = new String[criteriaModel.getChains().size()];
-        for (int i = 0; i < criteriaModel.getChains().size(); i++) {
+        for (int i = 0; i < chains.length; i++) {
             Chain curChain = (Chain) criteriaModel.getChains().get(i);
             chains[i] = curChain.getChainName();
         }
         this.chain = new JComboBox<>(chains);
+    }
+    private void initInterfaces() throws IOException {
+        String[] interfaces = new String[criteriaModel.getInterfaces().size()];
+        for (int i = 0; i < interfaces.length; i++) {
+            Interface curInt = (Interface) criteriaModel.getInterfaces().get(i);
+            interfaces[i] = curInt.getInterfaceName();
+        }
+        this.interfaceOut = new JComboBox<>(interfaces);
+        this.interfceIn = new JComboBox<>(interfaces);
     }
 
     private void initView() {

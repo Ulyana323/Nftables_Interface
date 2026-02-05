@@ -53,6 +53,10 @@ public class TransportCriteriaPanel extends BasePanel implements NewRuleDataSupp
         gbc.fill = GridBagConstraints.HORIZONTAL;
         gbc.insets = new Insets(3, 3, 3, 3);
         gbc.weightx = 1.0;
+        ButtonGroup bg= new ButtonGroup();
+        bg.add(tcpRdioButton);
+        bg.add(udpRdioButton);
+        bg.add(icmpRdioButton);
 
 
         // Протокол

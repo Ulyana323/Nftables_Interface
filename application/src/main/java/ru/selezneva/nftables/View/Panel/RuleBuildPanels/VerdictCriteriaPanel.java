@@ -217,7 +217,7 @@ public class VerdictCriteriaPanel extends BasePanel implements NewRuleDataSuppli
                .toChain((String) PanelUtill.getSelectedCriteriaComboBoxValue(toChainCheckBox, chain))
                 .log_prefix(PanelUtill.getSelectedCriteriaFieldValue(logPrefxCheckBox,prefixField))
                 .log_level((String) PanelUtill.getSelectedCriteriaComboBoxValue(logLevelCheckBox,logLevelCheck))
-                .target(PanelUtill.getChoiceFromRadioButtons(targetsList))
+                .target(PanelUtill.getTargetFromRadioButtons(targetsList))
                 .build();
         return this.model;
     }

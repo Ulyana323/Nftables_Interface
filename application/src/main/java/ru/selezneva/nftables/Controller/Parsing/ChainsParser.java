@@ -21,12 +21,6 @@ public class ChainsParser implements Parser {
 
     @Override
     public List<IptableNode> parse(String... table) {
-        boolean isWindows = System.getProperty("os.name")
-                .toLowerCase().startsWith("windows");
-        if (isWindows) {
-            return null;
-        }
-
         commandExecutor = LinuxCommandExecutor.getInstance();
         try {
             commandExecutor.execute("update-alternatives", "--set", "iptables",  "/usr/sbin/iptables-nft" );
@@ -45,7 +39,7 @@ public class ChainsParser implements Parser {
                     }
                 }
             }
-            System.out.println(String.valueOf(sb));
+            System.out.println(sb);
             for (IptableNode chain : chains) {
                 System.out.println(chain.render());
             }

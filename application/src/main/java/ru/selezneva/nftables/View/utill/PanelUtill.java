@@ -15,16 +15,13 @@ public class PanelUtill {
         });
     }
 
-    public static String getChoiceFromRadioButtons(List<JRadioButton> childs) {
+    public static String getTargetFromRadioButtons(List<JRadioButton> childs) {
         for (JRadioButton j : childs) {
             if(j.isSelected()){
-                if(j.getText().equals("jump")){
-                    return " ";
-                }
-                return j.getText();
+                return j.getText().toUpperCase();
             }
         }
-        return "ACCEPT";
+        return " -j ACCEPT";
     }
 
     public static String getStatesFromToggleButtons(JCheckBox parent, JToggleButton... buttons) {

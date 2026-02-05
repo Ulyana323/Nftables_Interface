@@ -41,6 +41,9 @@ public class CommonCriteriaModel implements NewRuleDataConsumer {
     public List<IptableNode> getChains() throws IOException {
         return RuleCreateController.get().getChains();
     }
+    public List<IptableNode> getInterfaces() throws IOException {
+        return RuleCreateController.get().getInterfaces();
+    }
 
     @Override
     public Criteria createCriteria() {

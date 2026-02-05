@@ -32,7 +32,8 @@ public class CommandBuilder {
         endRuleDefinition.append(commonParameters.get(ParametersCommon.CHAIN));
 
         for (Map.Entry<ParametersCommon, String> p : commonParameters.entrySet()) {
-            if (!Arrays.stream(emptyParameterSign).anyMatch(x -> x.equals(p.getValue())) && !p.getKey().equals(ParametersCommon.CHAIN) && !p.getKey().equals(ParametersCommon.TABLE)) {
+            if (!Arrays.stream(emptyParameterSign).anyMatch(x -> x.equals(p.getValue())) && !p.getKey().equals(ParametersCommon.CHAIN)
+                    && !p.getKey().equals(ParametersCommon.TABLE)) {
                 endRuleDefinition.append(p.getKey().getCriterion() + p.getValue());
             }
         }
@@ -47,12 +48,12 @@ public class CommandBuilder {
             }
         }
         for (Map.Entry<ParametersVerdict, String> p : verdictParameters.entrySet()) {
-            if (!Arrays.stream(emptyParameterSign).anyMatch(x -> x.equals(p.getValue()))) {
+            if (!Arrays.stream(emptyParameterSign).anyMatch(x -> x.equals(p.getValue())) && !p.getKey().equals(ParametersVerdict.TARGET)) {
                 endRuleDefinition.append(p.getKey().getCriterion() + p.getValue());
             }
         }
         System.out.println(String.valueOf(endRuleDefinition));
-        return null;
+        return String.valueOf(endRuleDefinition);
     }
 }
 

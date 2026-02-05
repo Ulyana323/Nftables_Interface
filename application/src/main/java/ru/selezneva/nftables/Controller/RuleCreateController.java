@@ -3,6 +3,7 @@ package ru.selezneva.nftables.Controller;
 import lombok.Getter;
 import ru.selezneva.nftables.Controller.Operations.addRule.AddRuleOperation;
 import ru.selezneva.nftables.Controller.Parsing.ChainsParser;
+import ru.selezneva.nftables.Controller.Parsing.InterfacesParcer;
 import ru.selezneva.nftables.Controller.Parsing.Parser;
 import ru.selezneva.nftables.Model.IptableNode;
 import ru.selezneva.nftables.Model.criteria.interfaces.NewRuleDataSupplier;
@@ -27,6 +28,9 @@ public class RuleCreateController implements PropertyChangeListener {
 
     @Getter
     private List<IptableNode> chains;
+    @Getter
+    private List<IptableNode> interfaces;
+
     private AddRuleOperation addRuleOperation;
 
     private RuleCreateController() {
@@ -39,6 +43,10 @@ public class RuleCreateController implements PropertyChangeListener {
     private void parseChain() throws IOException {
         Parser parseChains = new ChainsParser();
         this.chains = parseChains.parse();
+    }
+    private void parseInterfaces() throws IOException {
+        Parser parseInterfaces = new InterfacesParcer();
+        this.interfaces = parseInterfaces.parse();
     }
 
     public static RuleCreateController get() {
@@ -66,6 +74,7 @@ public class RuleCreateController implements PropertyChangeListener {
         if (evt.getPropertyName().equals("newRuleAction")) {
             try {
                 parseChain();
+                parseInterfaces();
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
