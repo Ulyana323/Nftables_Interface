@@ -1,5 +1,7 @@
 package ru.selezneva.nftables.View.Panel;
 
+import ru.selezneva.nftables.View.Panel.enums.PanelType;
+
 import javax.swing.*;
 import java.text.ParseException;
 import java.util.LinkedList;

@@ -1,21 +1,40 @@
 package ru.selezneva.nftables.View.Panel;
 
-import ru.selezneva.nftables.View.Panel.RuleBuildPanels.*;
+import ru.selezneva.nftables.View.Panel.RuleBuildPanels.CommonCriteriaPanel;
+import ru.selezneva.nftables.View.Panel.RuleBuildPanels.SpecialCriteriaPanel;
+import ru.selezneva.nftables.View.Panel.RuleBuildPanels.TransportCriteriaPanel;
+import ru.selezneva.nftables.View.Panel.RuleBuildPanels.VerdictCriteriaPanel;
+import ru.selezneva.nftables.View.Panel.enums.PanelType;
 
-import javax.swing.*;
+import java.io.IOException;
 import java.text.ParseException;
 
 public class RuleBuilderPanelCreator extends PanelCreator {
     @Override
     public BasePanel createPanel(PanelType panelType) throws ParseException {
         BasePanel panel = null;
-        switch (panelType){
-            case NET_BUILDER: panel = new NetCriteriaPanel(); break;
-            case TRANSPORT_BUILDER: panel = new TransportCriteriaPanel(); break;
-            case STATE_BUILDER: panel = new StateCriteriaPanel(); break;
-            case VERDICT_BUILDER: panel = new VerdictCriteriaPanel(); break;
-            case TABLE_BUILDER: panel = new TableCriteriaPanel(); break;
-            case CHANNEL_BUILDER: panel = new ChannelCriteriaPanel(); break;
+        switch (panelType) {
+            case COMMON_BUILDER: {
+                try {
+                    panel = new CommonCriteriaPanel();
+                } catch (IOException e) {
+                    System.out.println(e.getMessage());
+                }
+                break;
+            }
+            case TRANSPORT_BUILDER:
+                panel = new TransportCriteriaPanel();
+                break;
+            case VERDICT_BUILDER:
+                try {
+                    panel = new VerdictCriteriaPanel();
+                } catch (IOException e) {
+                    System.out.println(e.getMessage());
+                }
+                break;
+            case SPECIAL_BUILDER:
+                panel = new SpecialCriteriaPanel();
+                break;
         }
         return panel;
     }

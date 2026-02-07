@@ -1,6 +1,6 @@
 package ru.selezneva.nftables.Model;
 
-import ru.selezneva.nftables.Enums.AuthorizeStatus;
+import ru.selezneva.nftables.Controller.Auth.AuthorizeStatus;
 
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
@@ -34,6 +34,11 @@ public class Root {
     }
     public String getUsername() {
         return username;
+    }
+
+    public boolean isAuthorized()
+    {
+        return authorizeStatus.equals(AuthorizeStatus.AUTHORIZED);
     }
 
     public Root setUsername(String username) {

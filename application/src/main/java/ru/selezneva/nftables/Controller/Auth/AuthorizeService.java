@@ -1,7 +1,7 @@
 package ru.selezneva.nftables.Controller.Auth;
 
 import ru.selezneva.nftables.Controller.LinuxCommandExecutor;
-import ru.selezneva.nftables.Enums.AuthorizeStatus;
+import ru.selezneva.nftables.Controller.Parsing.InterfacesParcer;
 import ru.selezneva.nftables.Model.Root;
 
 import java.io.IOException;
@@ -15,7 +15,9 @@ public class AuthorizeService {
             root.setAuthorized(AuthorizeStatus.ERROR_WHILE_AUTHORIZING);
         }
         root.setAuthorized(AuthorizeStatus.NON_AUTHORIZED);
-        System.out.println("авторизация : " + commandExecutor.authAsRoot(root.getPassword()));
+        InterfacesParcer interfacesParcer = new InterfacesParcer();
+        interfacesParcer.parse();
+        System.out.println("авторизация : " + commandExecutor.execute(root.getPassword()));
     }
 
 }

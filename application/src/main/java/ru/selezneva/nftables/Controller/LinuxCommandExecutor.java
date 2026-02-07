@@ -9,14 +9,15 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.util.Arrays;
-import java.util.InvalidPropertiesFormatException;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.concurrent.*;
 import java.util.function.Consumer;
+import java.util.logging.Logger;
 import java.util.stream.Collectors;
 
-public class LinuxCommandExecutor {
+public class LinuxCommandExecutor implements CommandExecutor{
+    Logger logger= Logger.getLogger(this.getClass().getName());
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private static String sudoPassword = null;
     private static String sudoUsername = null;
@@ -26,38 +27,52 @@ public class LinuxCommandExecutor {
     private LinuxCommandExecutor() {
 
     }
-
-    public void executeCommand(String... command) throws IOException {
-        if (sudoPassword != null) {
-            authAsRoot(sudoPassword);
+    @Override
+    public int execute(String... command) throws IOException {
+        boolean isWindows = System.getProperty("os.name")
+                .toLowerCase().startsWith("windows");
+        if (isWindows) {
+            return 0;
         }
-        ProcessBuilder builder = new ProcessBuilder(command);
-        builder.redirectErrorStream(true);
-        Process process = builder.start();
-
-        StreamGobber streamGobber = new StreamGobber(process.getInputStream(), System.out::println);
-        Future<?> future = executor.submit(streamGobber);
-
-        try {
-            int exitCode = process.waitFor();
-            future.get(10, TimeUnit.SECONDS);
-            System.out.println("Код завершения: " + exitCode);
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            future.cancel(true);
-            throw new RuntimeException("Выполнение команды прервано", e);
-        } catch (ExecutionException e) {
-            throw new RuntimeException("Ошибка при чтении вывода процесса", e);
-        } catch (TimeoutException e) {
-            future.cancel(true);
-            throw new RuntimeException(
-                    "Чтение вывода заняло слишком много времени", e);
-        }
+        return executeSudoCommand(command);
     }
 
-    public int executeSudoCommand(String... command) throws IOException {
+//    public void executeCommand(String... command) throws IOException {
+//        if (sudoPassword != null) {
+//            authAsRoot(sudoPassword);
+//        }
+//        ProcessBuilder builder = new ProcessBuilder(command);
+//        builder.redirectErrorStream(true);
+//        Process process = builder.start();
+//
+//        StreamGobber streamGobber = new StreamGobber(process.getInputStream(), System.out::println);
+//        Future<?> future = executor.submit(streamGobber);
+//
+//        try {
+//            int exitCode = process.waitFor();
+//            future.get(10, TimeUnit.SECONDS);
+//            System.out.println("Код завершения: " + exitCode);
+//        } catch (InterruptedException e) {
+//            Thread.currentThread().interrupt();
+//            future.cancel(true);
+//            throw new RuntimeException("Выполнение команды прервано", e);
+//        } catch (ExecutionException e) {
+//            throw new RuntimeException("Ошибка при чтении вывода процесса", e);
+//        } catch (TimeoutException e) {
+//            future.cancel(true);
+//            throw new RuntimeException(
+//                    "Чтение вывода заняло слишком много времени", e);
+//        }
+//    }
+
+    private int executeSudoCommand(String... command) throws IOException {
+        boolean isWindows = System.getProperty("os.name")
+                .toLowerCase().startsWith("windows");
+        if (isWindows) {
+            return 0;
+        }
         if (sudoPassword == null) {
-            throw new InvalidPropertiesFormatException("не было авторизации!");
+            logger.info("не было авторизации!");
         }
         ProcessBuilder builder = new ProcessBuilder();
         builder.command("sudo", "-K");
@@ -78,29 +93,24 @@ public class LinuxCommandExecutor {
 
         try {
             int exitCode = process.waitFor();
-            future.get(10, TimeUnit.SECONDS);
+            future.get(20, TimeUnit.SECONDS);
             System.out.println("КОД завершения: " + exitCode);
             return exitCode;
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             future.cancel(true);
-            throw new RuntimeException("Выполнение команды прервано", e);
+            logger.warning("Выполнение команды прервано"+ e);
         } catch (ExecutionException e) {
-            throw new RuntimeException("Ошибка при чтении вывода процесса", e);
+            logger.warning("Ошибка при чтении вывода процесса"+ e);
         } catch (TimeoutException e) {
             future.cancel(true);
-            throw new RuntimeException(
-                    "Чтение вывода заняло слишком много времени", e);
+           logger.warning("Чтение вывода заняло слишком много времени"+ e);
         }
+        return -5;
     }
 
 
     public boolean authAsRoot(String password) throws IOException {
-//        boolean isWindows = System.getProperty("os.name")
-//                .toLowerCase().startsWith("windows");
-//        if (isWindows) {
-//            return true;
-//        }
         sudoUsername="ulyana";
         sudoPassword = "mermaid";
         return true;
@@ -111,6 +121,8 @@ public class LinuxCommandExecutor {
     public List<String> getLastInputText() {
         return StreamGobber.getInputText();
     }
+
+
 
     private static class StreamGobber implements Runnable {
         private final InputStream inputStream;
@@ -130,7 +142,7 @@ public class LinuxCommandExecutor {
 
         public static List<String> getInputText() {
             String[] defaultInput= new String[]{"[sudo]","password","for"};
-            List<String> input;
+            List<String> input = new LinkedList<>();
             input = Arrays.stream(inputText.split(" "))
                     .filter(x->!x.equals(defaultInput[0]))
                     .filter(x->!x.equals(defaultInput[1]))
@@ -151,7 +163,7 @@ public class LinuxCommandExecutor {
                 inputText = sb.toString();
                 setRootNameFromInput();
             } catch (IOException e) {
-                throw new RuntimeException("Ошибка чтения вывода", e);
+                System.out.println("Ошибка чтения вывода"+ e);
             }
         }
     }
