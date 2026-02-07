@@ -1,4 +1,4 @@
-package ru.selezneva.nftables.View.Panel;
+package ru.selezneva.nftables.View.Panel.enums;
 
 public enum PanelType {
     COMMON_BUILDER,

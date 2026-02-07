@@ -35,6 +35,7 @@ public class SpecialCriteriaPanel extends BasePanel implements NewRuleDataSuppli
 
 
     public SpecialCriteriaPanel() throws ParseException {
+        super();
         initView();
         initListeners();
     }
@@ -51,18 +52,25 @@ public class SpecialCriteriaPanel extends BasePanel implements NewRuleDataSuppli
 
         add(sourceMACCheckBox, new GridBagConstraints(0, 0, 1, 1, 1.0, 0.0,
                 GridBagConstraints.WEST, GridBagConstraints.NONE, new Insets(5, 1, 5, 1), 0, 0));
+        sourceMACCheckBox.setBackground(this.getBackground());
         sMAc.setColumns(20);
         add(sMAc, new GridBagConstraints(2, 0, 1, 1, 1.0, 0.0,
                 GridBagConstraints.WEST, GridBagConstraints.NONE, new Insets(5, 1, 5, 1), 0, 0));
+
         add(state, new GridBagConstraints(0, 1, 1, 1, 1.0, 0.0,
                 GridBagConstraints.WEST, GridBagConstraints.NONE, new Insets(5, 1, 5, 1), 0, 0));
+        state.setBackground(this.getBackground());
         add(statPanel, new GridBagConstraints(2, 1, 1, 1, 1.0, 0.0,
                 GridBagConstraints.WEST, GridBagConstraints.NONE, new Insets(5, 1, 5, 1), 0, 0));
+
         add(time, new GridBagConstraints(0, 2, 1, 1, 1.0, 0.0,
                 GridBagConstraints.WEST, GridBagConstraints.NONE, new Insets(5, 1, 5, 1), 0, 0));
+        time.setBackground(this.getBackground());
+
         add(TTL, new GridBagConstraints(2, 2, 1, 1, 1.0, 0.0,
                 GridBagConstraints.WEST, GridBagConstraints.NONE, new Insets(5, 1, 5, 1), 0, 0));
-        setBorder(BorderFactory.createTitledBorder("Явные критерии"));
+
+        setBorder(BorderFactory.createLoweredBevelBorder());
     }
 
     private void initListeners() {

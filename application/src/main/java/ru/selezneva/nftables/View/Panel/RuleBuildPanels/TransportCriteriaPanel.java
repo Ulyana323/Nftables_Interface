@@ -43,6 +43,7 @@ public class TransportCriteriaPanel extends BasePanel implements NewRuleDataSupp
     JPanel flagsPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 5));
 
     public TransportCriteriaPanel() {
+        super();
         initView();
         initListeners();
     }
@@ -73,6 +74,7 @@ public class TransportCriteriaPanel extends BasePanel implements NewRuleDataSupp
         for (int i = 0; i < 3; i++) {
             gbc.gridwidth = 1;
             gbc.gridx = i + 1;
+            protocolCheck.get(i).setBackground(this.getBackground());
             add(protocolCheck.get(i), gbc);
         }
         gbc.gridy = 1;
@@ -93,6 +95,7 @@ public class TransportCriteriaPanel extends BasePanel implements NewRuleDataSupp
         gbc.gridwidth = 1;
         gbc.anchor = GridBagConstraints.EAST;
         add(sourcePortCheckbox, gbc);
+        sourcePortCheckbox.setBackground(this.getBackground());
 
         gbc.gridx = 1;
         gbc.anchor = GridBagConstraints.WEST;
@@ -102,6 +105,7 @@ public class TransportCriteriaPanel extends BasePanel implements NewRuleDataSupp
         gbc.gridx = 2;
         gbc.anchor = GridBagConstraints.EAST;
         add(sourcePortRangeCheckbox, gbc);
+        sourcePortRangeCheckbox.setBackground(this.getBackground());
 
         gbc.gridx = 3;
         gbc.anchor = GridBagConstraints.WEST;
@@ -115,12 +119,14 @@ public class TransportCriteriaPanel extends BasePanel implements NewRuleDataSupp
         gbc.anchor = GridBagConstraints.WEST;
         add(sourceEndRangePort, gbc);
         PanelUtill.initCheckBoxlistener(sourcePortRangeCheckbox, Collections.singletonList(sourceEndRangePort));
+        sourcePortRangeCheckbox.setBackground(this.getBackground());
 
         // Порт назначения
         gbc.gridx = 0;
         gbc.gridy = 4;
         gbc.anchor = GridBagConstraints.EAST;
         add(destPortCheckbox, gbc);
+        destPortCheckbox.setBackground(this.getBackground());
 
         gbc.gridx = 1;
         gbc.anchor = GridBagConstraints.WEST;
@@ -130,11 +136,14 @@ public class TransportCriteriaPanel extends BasePanel implements NewRuleDataSupp
         gbc.gridx = 2;
         gbc.anchor = GridBagConstraints.EAST;
         add(destPortRangeCheckbox, gbc);
+        destPortRangeCheckbox.setBackground(this.getBackground());
+        destPortRangeCheckbox.setBackground(this.getBackground());
 
         gbc.gridx = 3;
         gbc.anchor = GridBagConstraints.WEST;
         add(destStartRangePort, gbc);
         PanelUtill.initCheckBoxlistener(destPortRangeCheckbox, Collections.singletonList(destStartRangePort));
+
 
         gbc.gridx = 4;
         gbc.anchor = GridBagConstraints.WEST;
@@ -150,6 +159,7 @@ public class TransportCriteriaPanel extends BasePanel implements NewRuleDataSupp
         gbc.gridy = 5;
         gbc.fill = GridBagConstraints.NONE;
         add(flagsCheckbox, gbc);
+        flagsCheckbox.setBackground(this.getBackground());
 
         gbc.gridx = 1;
         gbc.gridwidth = 3;
@@ -158,10 +168,12 @@ public class TransportCriteriaPanel extends BasePanel implements NewRuleDataSupp
 
         for (String flag : tcpFlags) {
             JCheckBox j = new JCheckBox(flag);
+            j.setBackground(this.getBackground());
             flagsCheck.add(j);
             flagsPanel.add(j);
         }
         add(flagsPanel, gbc);
+        flagsPanel.setBackground(this.getBackground());
         PanelUtill.initCheckBoxlistener(flagsCheckbox, flagsCheck);
 
         // Заголовок ICMP
@@ -176,6 +188,7 @@ public class TransportCriteriaPanel extends BasePanel implements NewRuleDataSupp
         gbc.gridy = 7;
         gbc.anchor = GridBagConstraints.EAST;
         add(ICMPTypeCheckbox, gbc);
+        ICMPTypeCheckbox.setBackground(this.getBackground());
 
         gbc.gridx = 1;
         gbc.gridwidth = 2;
@@ -185,7 +198,7 @@ public class TransportCriteriaPanel extends BasePanel implements NewRuleDataSupp
         PanelUtill.initCheckBoxlistener(ICMPTypeCheckbox, Collections.singletonList(ICMPTypes));
 
 
-        setBorder(BorderFactory.createTitledBorder("Транспортные протоколы"));
+        setBorder(BorderFactory.createLoweredBevelBorder());
     }
 
     private void initListeners() {

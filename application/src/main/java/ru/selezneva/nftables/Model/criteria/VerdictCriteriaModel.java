@@ -74,6 +74,10 @@ public class VerdictCriteriaModel implements NewRuleDataConsumer {
                     criteria.addParameter(ParametersVerdict.TARGET,"логировать");
                     break;
                 }
+                default:{
+                    criteria.addParameter(ParametersVerdict.TARGET,"в соответствии с политикой цепочки");
+                    break;
+                }
             }
             return this;
         }

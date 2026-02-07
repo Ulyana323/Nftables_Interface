@@ -2,6 +2,8 @@ package ru.selezneva.nftables.View.Panel.RuleBuildPanels;
 
 import com.google.common.collect.ImmutableList;
 import lombok.Getter;
+import ru.selezneva.nftables.View.Design.DesignComponentsFactory;
+import ru.selezneva.nftables.View.Design.enums.ButtonTypes;
 import ru.selezneva.nftables.Model.Chain;
 import ru.selezneva.nftables.Model.criteria.CommonCriteriaModel;
 import ru.selezneva.nftables.Model.criteria.VerdictCriteriaModel;
@@ -52,12 +54,12 @@ public class VerdictCriteriaPanel extends BasePanel implements NewRuleDataSuppli
     JCheckBox toChainCheckBox = new JCheckBox("Перейти к цепочке:");
     private String[] states = {"established", "new"};
     JComboBox<String> logLevelCheck = new JComboBox<>(states);
-    private String[] chains = {"chain1:base", "chain2:base", "chain3:regular"};
     JComboBox<String> chain;
-    JButton next = new JButton("Создать правило");
-    JButton back = new JButton("назад");
+    JButton next = DesignComponentsFactory.createDesignedButton("Cоздать", ButtonTypes.ENTER);
+    JButton back = new JButton("Отмена");
 
     public VerdictCriteriaPanel() throws IOException {
+        super();
         initChains();
         initView();
         initListeners();
@@ -90,18 +92,23 @@ public class VerdictCriteriaPanel extends BasePanel implements NewRuleDataSuppli
 
         radioPanel.add(acceptRudioButton);
         targetsList.add(acceptRudioButton);
+        acceptRudioButton.setBackground(this.getBackground());
 
         radioPanel.add(dropRudioButton);
         targetsList.add(dropRudioButton);
+        dropRudioButton.setBackground(this.getBackground());
 
         radioPanel.add(rejectRudioButton);
         targetsList.add(rejectRudioButton);
+        rejectRudioButton.setBackground(this.getBackground());
 
         radioPanel.add(logRudioButton);
         targetsList.add(logRudioButton);
+        logRudioButton.setBackground(this.getBackground());
 
         radioPanel.add(jumpRudioButton);
         targetsList.add(jumpRudioButton);
+        jumpRudioButton.setBackground(this.getBackground());
 
         btg.add(acceptRudioButton);
         btg.add(dropRudioButton);
@@ -110,6 +117,7 @@ public class VerdictCriteriaPanel extends BasePanel implements NewRuleDataSuppli
         btg.add(jumpRudioButton);
 
         add(radioPanel, constraints);
+        radioPanel.setBackground(this.getBackground());
         row++;
 
         // Перейти к цепочке
@@ -118,6 +126,7 @@ public class VerdictCriteriaPanel extends BasePanel implements NewRuleDataSuppli
         constraints.gridy = row;
         constraints.anchor = GridBagConstraints.EAST;
         add(toChainCheckBox, constraints);
+        toChainCheckBox.setBackground(this.getBackground());
 
         constraints.gridx = 1;
         constraints.gridwidth = 3;
@@ -133,6 +142,7 @@ public class VerdictCriteriaPanel extends BasePanel implements NewRuleDataSuppli
         constraints.gridy = row;
         constraints.anchor = GridBagConstraints.EAST;
         add(logPrefxCheckBox, constraints);
+        logPrefxCheckBox.setBackground(this.getBackground());
 
         constraints.gridx = 1;
         constraints.gridwidth = 3;
@@ -148,21 +158,19 @@ public class VerdictCriteriaPanel extends BasePanel implements NewRuleDataSuppli
         constraints.gridy = row;
         constraints.anchor = GridBagConstraints.EAST;
         add(logLevelCheckBox, constraints);
+        logLevelCheckBox.setBackground(this.getBackground());
 
         constraints.gridx = 1;
         constraints.gridwidth = 3;
         constraints.anchor = GridBagConstraints.WEST;
         logLevelCheck.setPreferredSize(new Dimension(150, 25));
         add(logLevelCheck, constraints);
-        row++;
 
-        add(new JSeparator(), new GridBagConstraints(0, row, 4, 1, 1.0, 0.0,
-                GridBagConstraints.LINE_END, GridBagConstraints.BOTH, new Insets(15, 1, 3, 1), 0, 0));
         row++;
-        add(next, new GridBagConstraints(2, row+1, 1, 1, 1.0, 0.0,
-                GridBagConstraints.EAST, GridBagConstraints.NONE, new Insets(20, 1, 0, 1), 0, 0));
+        add(next, new GridBagConstraints(3, row, 1, 1, 1.0, 0.0,
+                GridBagConstraints.EAST, GridBagConstraints.NONE, new Insets(10, 1, 10, 5), next.getWidth()+35, 0));
 
-        setBorder(BorderFactory.createTitledBorder("Вердикт"));
+        setBorder(BorderFactory.createLoweredBevelBorder());
     }
 
     private void initListeners() {

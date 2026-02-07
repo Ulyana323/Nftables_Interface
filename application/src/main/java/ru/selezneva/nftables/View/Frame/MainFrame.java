@@ -1,6 +1,6 @@
 package ru.selezneva.nftables.View.Frame;
 
-import ru.selezneva.nftables.Design.enums.AuthorizeStatus;
+import ru.selezneva.nftables.Controller.Auth.AuthorizeStatus;
 import ru.selezneva.nftables.Model.Root;
 import ru.selezneva.nftables.Controller.RuleCreateController;
 import ru.selezneva.nftables.View.Dialog.*;

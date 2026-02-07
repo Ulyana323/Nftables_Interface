@@ -1,9 +1,9 @@
 package ru.selezneva.nftables.View.Panel.AuthPanel;
 
 import ru.selezneva.nftables.Controller.Auth.AuthorizeService;
-import ru.selezneva.nftables.Design.DesignComponentsFactory;
-import ru.selezneva.nftables.Design.enums.ButtonTypes;
-import ru.selezneva.nftables.Design.enums.Fonts;
+import ru.selezneva.nftables.View.Design.DesignComponentsFactory;
+import ru.selezneva.nftables.View.Design.enums.ButtonTypes;
+import ru.selezneva.nftables.View.Design.enums.Fonts;
 import ru.selezneva.nftables.Model.Root;
 import ru.selezneva.nftables.View.Panel.BasePanel;
 import ru.selezneva.nftables.View.utill.StringUtill;
@@ -19,8 +19,8 @@ public class AuthorizationPanel extends BasePanel {
     private JLabel subtitleLabel = new JLabel("Введите пароль администратора");
     private JLabel passwordLabel = new JLabel("Пароль:");
     private JPasswordField passwordField = new JPasswordField(20);
-    private JButton exitButton = DesignComponentsFactory.createDesignedButton("выйти", ButtonTypes.EXIT);
-    private JButton enterButton = DesignComponentsFactory.createDesignedButton("войти", ButtonTypes.ENTER);
+    private JButton exitButton = DesignComponentsFactory.createDesignedButton("выйти".toUpperCase(), ButtonTypes.EXIT);
+    private JButton enterButton = DesignComponentsFactory.createDesignedButton("войти".toUpperCase(), ButtonTypes.ENTER);
 
     public AuthorizationPanel() {
         initUI();

@@ -4,6 +4,7 @@ import ru.selezneva.nftables.View.Panel.RuleBuildPanels.CommonCriteriaPanel;
 import ru.selezneva.nftables.View.Panel.RuleBuildPanels.SpecialCriteriaPanel;
 import ru.selezneva.nftables.View.Panel.RuleBuildPanels.TransportCriteriaPanel;
 import ru.selezneva.nftables.View.Panel.RuleBuildPanels.VerdictCriteriaPanel;
+import ru.selezneva.nftables.View.Panel.enums.PanelType;
 
 import java.io.IOException;
 import java.text.ParseException;

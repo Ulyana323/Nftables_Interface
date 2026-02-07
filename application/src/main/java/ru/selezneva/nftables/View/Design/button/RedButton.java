@@ -1,30 +1,33 @@
-package ru.selezneva.nftables.Design.button;
+package ru.selezneva.nftables.View.Design.button;
 
-import ru.selezneva.nftables.Design.DesignedComponent;
+import ru.selezneva.nftables.View.Design.DesignedComponent;
+import ru.selezneva.nftables.View.Design.enums.Colors;
 
 import javax.swing.*;
 import java.awt.*;
 
-public class GrayButton extends JButton implements DesignedComponent {
-    public GrayButton(String name) {
+public class RedButton extends JButton implements DesignedComponent {
+
+    public RedButton(String name) {
         super(name);
-        setForeground(new Color(105, 105, 105));
+        setPreferredSize(new Dimension(110,35));
+        setForeground(Colors.EXTI_BUTTON_NOT_PRESSED.getColor());
         setBackground(Color.WHITE);
         setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(new Color(105, 105, 105), 1),
+                BorderFactory.createLineBorder(Colors.EXTI_BUTTON_NOT_PRESSED.getColor(), 1),
                 BorderFactory.createEmptyBorder(10, 25, 10, 25)
         ));
         setFocusPainted(false);
         setCursor(new Cursor(Cursor.HAND_CURSOR));
         addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseEntered(java.awt.event.MouseEvent evt) {
-                setBackground(new Color(105, 105, 105));
+                setBackground(Colors.EXTI_BUTTON_PRESSED.getColor());
                 setForeground(Color.WHITE);
             }
 
             public void mouseExited(java.awt.event.MouseEvent evt) {
                 setBackground(Color.WHITE);
-                setForeground(new Color(105, 105, 105));
+                setForeground(Colors.EXTI_BUTTON_NOT_PRESSED.getColor());
             }
         });
     }

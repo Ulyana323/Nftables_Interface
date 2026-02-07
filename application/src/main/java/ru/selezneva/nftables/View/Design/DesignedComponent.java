@@ -1,4 +1,4 @@
-package ru.selezneva.nftables.Design;
+package ru.selezneva.nftables.View.Design;
 
 import javax.swing.*;
 

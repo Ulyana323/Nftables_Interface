@@ -1,6 +1,6 @@
 package ru.selezneva.nftables.Model;
 
-import ru.selezneva.nftables.Design.enums.AuthorizeStatus;
+import ru.selezneva.nftables.Controller.Auth.AuthorizeStatus;
 
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;

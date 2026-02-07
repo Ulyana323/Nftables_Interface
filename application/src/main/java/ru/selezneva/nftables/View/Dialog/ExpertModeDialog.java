@@ -1,9 +1,9 @@
 package ru.selezneva.nftables.View.Dialog;
 
 import ru.selezneva.nftables.Controller.ExpertMode.ExpertService;
-import ru.selezneva.nftables.Design.DesignComponentsFactory;
-import ru.selezneva.nftables.Design.enums.ButtonTypes;
-import ru.selezneva.nftables.Design.enums.Colors;
+import ru.selezneva.nftables.View.Design.DesignComponentsFactory;
+import ru.selezneva.nftables.View.Design.enums.ButtonTypes;
+import ru.selezneva.nftables.View.Design.enums.Colors;
 import ru.selezneva.nftables.View.KeyListen;
 
 import javax.swing.*;
@@ -34,14 +34,16 @@ public class ExpertModeDialog extends BaseDialog {
     }
 
     private void initView() {
-        getContentPane().setBackground(Colors.DIALOG_BACKGROUND.getColor());
         JScrollPane scrollPane = new JScrollPane(console);
         scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
 
-        JPanel buttonPanel = new JPanel();
-        buttonPanel.add(yes);
-        buttonPanel.add(check);
-        buttonPanel.add(no);
+        JPanel buttonPanel = new JPanel(new GridBagLayout());
+        buttonPanel.add(yes,new GridBagConstraints(0, 0, 1, 1, 1.0, 0.0,
+                GridBagConstraints.BASELINE, GridBagConstraints.HORIZONTAL, new Insets(3, 5, 3, 5), 0, 0));
+        buttonPanel.add(check,new GridBagConstraints(1, 0, 1, 1, 1.0, 0.0,
+                GridBagConstraints.BASELINE, GridBagConstraints.HORIZONTAL, new Insets(3, 5, 3, 5), 0, 0));
+        buttonPanel.add(no,new GridBagConstraints(2, 0, 1, 1, 1.0, 0.0,
+                GridBagConstraints.BASELINE, GridBagConstraints.HORIZONTAL, new Insets(3, 5, 3, 5), 0, 0));
         buttonPanel.setBackground(Colors.DIALOG_BACKGROUND.getColor());
 
         add(scrollPane, BorderLayout.CENTER);

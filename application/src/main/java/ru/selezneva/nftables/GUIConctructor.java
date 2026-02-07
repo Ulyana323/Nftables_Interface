@@ -12,7 +12,7 @@ public class GUIConctructor implements Runnable {
     @Override
     public void run() {
         try {
-            Font defaultFont = new Font("Bahnschrift", Font.PLAIN, 14);
+            Font defaultFont = new Font(Font.MONOSPACED, Font.PLAIN, 15);
             ImageIcon imageIcon=new ImageIcon("D:\\JAVA\\nftables_interface\\application\\src\\main\\resources\\icon.png");
             CommonGUIDesign.setCommonFont(defaultFont);
            // CommonGUIDesign.setOptionPaneIcon(imageIcon);

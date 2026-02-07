@@ -1,7 +1,7 @@
-package ru.selezneva.nftables.Design.button;
+package ru.selezneva.nftables.View.Design.button;
 
-import ru.selezneva.nftables.Design.DesignedComponent;
-import ru.selezneva.nftables.Design.enums.Colors;
+import ru.selezneva.nftables.View.Design.DesignedComponent;
+import ru.selezneva.nftables.View.Design.enums.Colors;
 
 import javax.swing.*;
 import java.awt.*;
@@ -9,6 +9,7 @@ import java.awt.*;
 public class GreenButton extends JButton implements DesignedComponent {
     public GreenButton(String name) {
         super(name);
+        setPreferredSize(new Dimension(110,35));
         setForeground(Colors.ACCEPT_BUTTON_NOT_PRESSED.getColor());
         setBackground(Color.WHITE);
         setBorder(BorderFactory.createCompoundBorder(
@@ -25,7 +26,7 @@ public class GreenButton extends JButton implements DesignedComponent {
 
             public void mouseExited(java.awt.event.MouseEvent evt) {
                 setBackground(Color.WHITE);
-                setForeground(Colors.EXTI_BUTTON_NOT_PRESSED.getColor());
+                setForeground(Colors.ACCEPT_BUTTON_NOT_PRESSED.getColor());
             }
         });
     }

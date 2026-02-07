@@ -40,6 +40,7 @@ public class CommonCriteriaPanel extends BasePanel implements NewRuleDataSupplie
 
 
     public CommonCriteriaPanel() throws IOException, ParseException {
+        super();
         initChains();
         initInterfaces();
         initView();
@@ -67,7 +68,7 @@ public class CommonCriteriaPanel extends BasePanel implements NewRuleDataSupplie
     private void initView() {
 
         setLayout(new GridBagLayout());
-        setBorder(BorderFactory.createTitledBorder("IPV4/IPV6"));
+        setBorder(BorderFactory.createLoweredBevelBorder());
 
         add(new JLabel("Таблица:"), new GridBagConstraints(0, 0, 1, 1, 1.0, 0.0,
                 GridBagConstraints.CENTER, GridBagConstraints.NONE, new Insets(3, 1, 3, 1), 0, 10));
@@ -83,33 +84,38 @@ public class CommonCriteriaPanel extends BasePanel implements NewRuleDataSupplie
 
         add(sourceIP, new GridBagConstraints(2, 0, 1, 1, 1.0, 0.0,
                 GridBagConstraints.WEST, GridBagConstraints.BOTH, new Insets(3, 12, 3, 1), 0, 0));
+        sourceIP.setBackground(this.getBackground());
 
         add(sIP, new GridBagConstraints(3, 0, 1, 1, 1.0, 0.0,
-                GridBagConstraints.WEST, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 0));
+                GridBagConstraints.WEST, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 5), 0, 0));
 
         add(destIPCheckbox, new GridBagConstraints(2, 1, 1, 1, 1.0, 0.0,
                 GridBagConstraints.WEST, GridBagConstraints.BOTH, new Insets(3, 12, 3, 1), 0, 0));
+        destIPCheckbox.setBackground(this.getBackground());
 
         add(dIP, new GridBagConstraints(3, 1, 1, 1, 1.0, 0.0,
-                GridBagConstraints.WEST, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 0));
+                GridBagConstraints.WEST, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 5), 0, 0));
 
         add(new JLabel("Дополнительно: "), new GridBagConstraints(0, 4, 4, 1, 0.0, 0.0,
                 GridBagConstraints.BASELINE, GridBagConstraints.BOTH, new Insets(3, 1, 3, 1), 3, 10));
 
         add(interfaceInCheckbox, new GridBagConstraints(1, 5, 1, 1, 0.0, 0.0,
                 GridBagConstraints.BASELINE, GridBagConstraints.BOTH, new Insets(3, 1, 3, 1), 0, 0));
+        interfaceInCheckbox.setBackground(this.getBackground());
 
         add(interfceIn, new GridBagConstraints(2, 5, 1, 1, 0.0, 0.0,
                 GridBagConstraints.BASELINE, GridBagConstraints.BOTH, new Insets(3, 1, 3, 1), 0, 0));
 
         add(interfaceOutCheckbox, new GridBagConstraints(1, 6, 1, 1, 0.0, 0.0,
                 GridBagConstraints.BASELINE, GridBagConstraints.BOTH, new Insets(3, 1, 3, 1), 0, 0));
+        interfaceOutCheckbox.setBackground(this.getBackground());
 
         add(interfaceOut, new GridBagConstraints(2, 6, 1, 1, 0.0, 0.0,
                 GridBagConstraints.BASELINE, GridBagConstraints.BOTH, new Insets(3, 1, 3, 1), 0, 0));
 
         add(fragmentsCheckbox, new GridBagConstraints(1, 7, 1, 1, 0.0, 0.0,
                 GridBagConstraints.BASELINE, GridBagConstraints.BOTH, new Insets(3, 1, 3, 1), 0, 0));
+        fragmentsCheckbox.setBackground(this.getBackground());
 
     }
 

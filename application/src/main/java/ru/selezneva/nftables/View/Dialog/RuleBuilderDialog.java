@@ -3,7 +3,7 @@ package ru.selezneva.nftables.View.Dialog;
 import lombok.Getter;
 import ru.selezneva.nftables.View.Panel.BasePanel;
 import ru.selezneva.nftables.View.Panel.PanelCreator;
-import ru.selezneva.nftables.View.Panel.PanelType;
+import ru.selezneva.nftables.View.Panel.enums.PanelType;
 import ru.selezneva.nftables.View.Panel.RuleBuildPanels.CommonCriteriaPanel;
 import ru.selezneva.nftables.View.Panel.RuleBuildPanels.SpecialCriteriaPanel;
 import ru.selezneva.nftables.View.Panel.RuleBuildPanels.TransportCriteriaPanel;

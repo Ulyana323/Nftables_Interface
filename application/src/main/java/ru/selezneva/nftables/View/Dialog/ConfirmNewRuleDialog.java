@@ -8,29 +8,34 @@ import ru.selezneva.nftables.Model.criteria.criteriaWithParameter.CommonCriteria
 import ru.selezneva.nftables.Model.criteria.criteriaWithParameter.SpecialCriteriaParameter;
 import ru.selezneva.nftables.Model.criteria.criteriaWithParameter.TransportCriteriaParameter;
 import ru.selezneva.nftables.Model.criteria.criteriaWithParameter.VerdictCriteriaParameter;
-import ru.selezneva.nftables.Controller.RuleCreateController;
+import ru.selezneva.nftables.View.Design.DesignComponentsFactory;
+import ru.selezneva.nftables.View.Design.enums.ButtonTypes;
+import ru.selezneva.nftables.View.Design.enums.Colors;
+import ru.selezneva.nftables.View.Panel.RuleBuildPanels.TransportCriteriaPanel;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 
 
 public class ConfirmNewRuleDialog extends BaseDialog {
-
-    RuleCreateController controller = RuleCreateController.get();
-
     private final CommonCriteriaParameter commonCriteriaParameter;
     private final TransportCriteriaParameter transportCriteriaParameter;
     private final SpecialCriteriaParameter specialCriteriaParameter;
     private final VerdictCriteriaParameter verdictCriteriaParameter;
 
+    private JPanel common;
+    private JPanel transport;
+    private JPanel special;
+    private JPanel verdict;
     public boolean next = false;
-
-    private final JButton yes = new JButton("Подтвердить создание");
-    private final JButton no = new JButton("Назад");
+    private final JButton yes = DesignComponentsFactory.createDesignedButton("Подтвердить", ButtonTypes.ENTER);
+    private final JButton no = DesignComponentsFactory.createDesignedButton("Назад", ButtonTypes.EXIT);
 
 
     public ConfirmNewRuleDialog(JFrame owner, CommonCriteriaParameter commonCriteriaParameter, TransportCriteriaParameter transportCriteriaParameter, SpecialCriteriaParameter specialCriteriaParameter, VerdictCriteriaParameter verdictCriteriaParameter) {
-        super("окно подтверждения нового правила", owner);
+        super("Oкно подтверждения нового правила", owner);
         this.commonCriteriaParameter = commonCriteriaParameter;
         this.transportCriteriaParameter = transportCriteriaParameter;
         this.specialCriteriaParameter = specialCriteriaParameter;
@@ -38,159 +43,192 @@ public class ConfirmNewRuleDialog extends BaseDialog {
 
         initLayot();
         initListeners();
-        setSize(new Dimension(1300, 590));
+        setSize(new Dimension(1300, 600));
         setVisible(true);
         setResizable(false);
         pack();
     }
 
 
-
     private void initListeners() {
-        no.addActionListener(e->{
+        no.addActionListener(e -> {
             this.dispose();
-            next=false;
+            next = false;
         });
-        yes.addActionListener(e->{
-            next=true;
+        yes.addActionListener(e -> {
+            next = true;
             setVisible(false);
-           //controller.addRule();
         });
+
+
     }
 
-    private void initLayot(){
+    private void initLayot() {
         JPanel main = new JPanel();
 
         main.setLayout(new GridBagLayout());
-
         JPanel buttonPanel = new JPanel();
+        buttonPanel.setBackground(Colors.FIELD_FOR_INPUT.getColor());
+        buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.X_AXIS));
         buttonPanel.add(no);
+        buttonPanel.add(Box.createRigidArea(new Dimension(20, 0)));
         buttonPanel.add(yes);
 
+        JPanel left = new JPanel();
+        JPanel right = new JPanel(new FlowLayout(FlowLayout.LEADING));
 
-        main.add(CommonCriteriaResults(),new GridBagConstraints(0, 0, 1, 1, 1.0, 0.0,
-                GridBagConstraints.BASELINE, GridBagConstraints.HORIZONTAL, new Insets(3, 5, 3, 5), 0, 10));
+        left.add(CommonCriteriaResults());
+        left.add(SpecialCriteriaResults());
 
-        main.add(TransportCriteriaResults(),new GridBagConstraints(1, 0, 1, 1, 1.0, 0.0,
-                GridBagConstraints.BASELINE, GridBagConstraints.HORIZONTAL, new Insets(3, 5, 3, 5), 0, 10));
+        right.add(TransportCriteriaResults());
+        right.add(VerdictCriteriaResults());
 
-        main.add(SpecialCriteriaResults(),new GridBagConstraints(0, 1, 1, 1, 1.0, 0.0,
-                GridBagConstraints.BASELINE, GridBagConstraints.HORIZONTAL, new Insets(3, 5, 3, 5), 0, 10));
 
-        main.add(VerdictCriteriaResults(),new GridBagConstraints(1, 1, 1, 1, 1.0, 0.0,
-                GridBagConstraints.BASELINE, GridBagConstraints.HORIZONTAL, new Insets(3, 5, 3, 5), 0, 10));
+        main.add(CommonCriteriaResults(), new GridBagConstraints(0, 0, 1, 1, 1.0, 0.0,
+                GridBagConstraints.BASELINE, GridBagConstraints.HORIZONTAL, new Insets(3, 5, 3, 5), 0, 0));
 
-        main.add(buttonPanel,new GridBagConstraints(0, 2, 2, 1, 1.0, 0.0,
-                GridBagConstraints.EAST, GridBagConstraints.NONE, new Insets(3, 5, 3, 5), 0, 10));
+        main.add(TransportCriteriaResults(), new GridBagConstraints(1, 0, 1, 1, 1.0, 0.0,
+                GridBagConstraints.BASELINE, GridBagConstraints.HORIZONTAL, new Insets(3, 5, 0, 5), 0, 32));
+
+        main.add(SpecialCriteriaResults(), new GridBagConstraints(0, 1, 1, 1, 1.0, 0.0,
+                GridBagConstraints.BASELINE, GridBagConstraints.HORIZONTAL, new Insets(3, 5, 0, 5), 0, 33));
+
+        main.add(VerdictCriteriaResults(), new GridBagConstraints(1, 1, 1, 1, 1.0, 0.0,
+                GridBagConstraints.BASELINE, GridBagConstraints.HORIZONTAL, new Insets(0, 5, 3, 5), 0, 0));
+
+        main.add(buttonPanel, new GridBagConstraints(0, 2, 3, 1, 0.0, 0.0,
+                GridBagConstraints.EAST, GridBagConstraints.NONE, new Insets(3, 5, 3, 5), 30, 0));
+
 
         this.getContentPane().add(main);
+        main.setBackground(Colors.FIELD_FOR_INPUT.getColor());
     }
 
-    private JPanel CommonCriteriaResults(){
-        JPanel panel= new JPanel();
-        panel.setLayout(new GridBagLayout());
-        panel.add(new JLabel("Таблица: "+commonCriteriaParameter.getParameterValue(ParametersCommon.TABLE)),new GridBagConstraints(0, 0, 1, 1, 1.0, 0.0,
+    private JPanel CommonCriteriaResults() {
+        common = new JPanel();
+        common.setLayout(new GridBagLayout());
+        common.setBackground(Colors.FIELD_FOR_INPUT.getColor());
+
+        common.setBorder(BorderFactory.createTitledBorder(BorderFactory.createRaisedBevelBorder(), "<html><strong>Общие критерии</strong>"));
+        common.add(new JLabel("Таблица: " + commonCriteriaParameter.getParameterValue(ParametersCommon.TABLE)), new GridBagConstraints(0, 0, 1, 1, 1.0, 0.0,
                 GridBagConstraints.LINE_START, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 10));
 
-        panel.add(new JLabel("Цепочка: "+commonCriteriaParameter.getParameterValue(ParametersCommon.CHAIN)),new GridBagConstraints(0, 1, 1, 1, 1.0, 0.0,
+        common.add(new JLabel("Цепочка: " + commonCriteriaParameter.getParameterValue(ParametersCommon.CHAIN)), new GridBagConstraints(0, 1, 1, 1, 1.0, 0.0,
                 GridBagConstraints.LINE_START, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 10));
 
-        panel.add(new JLabel("IP отправилтеля: "+commonCriteriaParameter.getParameterValue(ParametersCommon.SOURCE_IP)),new GridBagConstraints(0, 2, 1, 1, 1.0, 0.0,
+        common.add(new JLabel("IP отправилтеля: " + commonCriteriaParameter.getParameterValue(ParametersCommon.SOURCE_IP)), new GridBagConstraints(0, 2, 1, 1, 1.0, 0.0,
                 GridBagConstraints.LINE_START, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 10));
 
-        panel.add(new JLabel("IP получателя: "+commonCriteriaParameter.getParameterValue(ParametersCommon.DEST_IP)),new GridBagConstraints(0, 3, 1, 1, 1.0, 0.0,
+        common.add(new JLabel("IP получателя: " + commonCriteriaParameter.getParameterValue(ParametersCommon.DEST_IP)), new GridBagConstraints(0, 3, 1, 1, 1.0, 0.0,
                 GridBagConstraints.LINE_START, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 10));
 
-        panel.add(new JLabel("C интерфейса: "+commonCriteriaParameter.getParameterValue(ParametersCommon.OUT_INTERFACE)),new GridBagConstraints(0, 4, 1, 1
+        common.add(new JLabel("C интерфейса: " + commonCriteriaParameter.getParameterValue(ParametersCommon.OUT_INTERFACE)), new GridBagConstraints(0, 4, 1, 1
                 , 1.0, 0.0,
                 GridBagConstraints.LINE_START, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 10));
 
-        panel.add(new JLabel("На интерфейс: "+commonCriteriaParameter.getParameterValue(ParametersCommon.IN_INTERFACE)),new GridBagConstraints(0, 5, 1, 1, 1.0, 0.0,
+        common.add(new JLabel("На интерфейс: " + commonCriteriaParameter.getParameterValue(ParametersCommon.IN_INTERFACE)), new GridBagConstraints(0, 5, 1, 1, 1.0, 0.0,
                 GridBagConstraints.LINE_START, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 10));
 
-        panel.add(new JLabel("Фрагменты: "+commonCriteriaParameter.getParameterValue(ParametersCommon.FRAGMENT)),new GridBagConstraints(0, 6, 1, 1, 1.0, 0.0,
+        common.add(new JLabel("Фрагменты: " + commonCriteriaParameter.getParameterValue(ParametersCommon.FRAGMENT)), new GridBagConstraints(0, 6, 1, 1, 1.0, 0.0,
                 GridBagConstraints.LINE_START, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 10));
 
-        panel.setBorder(BorderFactory.createTitledBorder(BorderFactory.createRaisedBevelBorder(),"Общие критерии"));
 
-        return panel;
-   }
-
-    private JPanel TransportCriteriaResults(){
-        JPanel panel= new JPanel();
-        panel.setLayout(new GridBagLayout());
-//        panel.add(new JLabel("Протоколы: "+transportCriteriaParameter.getParameterValue(ParametersTransportProtocol.T)),new GridBagConstraints(0, 0, 1, 1, 1.0, 0.0,
-//                GridBagConstraints.LINE_START, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 10));
-
-        panel.add(new JLabel("Порт источника TCP: "+transportCriteriaParameter.getParameterValue(ParametersTransportProtocol.TCP_SOURCE_PORT)),new GridBagConstraints(0, 0, 1, 1, 1.0, 0.0,
-                GridBagConstraints.LINE_START, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 10));
-
-        panel.add(new JLabel("Порт назначения TCP: "+transportCriteriaParameter.getParameterValue(ParametersTransportProtocol.TCP_DEST_PORT)),new GridBagConstraints(1, 0, 1, 1, 1.0, 0.0,
-                GridBagConstraints.LINE_START, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 10));
-
-        panel.add(new JLabel("Порт источника UDP: "+transportCriteriaParameter.getParameterValue(ParametersTransportProtocol.UDP_SOURCE_PORT)),new GridBagConstraints(0, 1, 1, 1, 1.0, 0.0,
-                GridBagConstraints.LINE_START, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 10));
-
-        panel.add(new JLabel("Порт назначения UDP: "+transportCriteriaParameter.getParameterValue(ParametersTransportProtocol.UDP_DEST_PORT)),new GridBagConstraints(1, 1, 1, 1, 1.0, 0.0,
-                GridBagConstraints.LINE_START, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 10));
-
-        panel.add(new JLabel("Диапазон портов источника TCP: "+transportCriteriaParameter.getParameterValue(ParametersTransportProtocol.TCP_MULTUPORT_SP)),new GridBagConstraints(0, 2, 1, 1, 1.0, 0.0,
-                GridBagConstraints.LINE_START, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 10));
-
-        panel.add(new JLabel("Диапазон портов назначения TCP: "+transportCriteriaParameter.getParameterValue(ParametersTransportProtocol.TCP_MULTUPORT_DP)),new GridBagConstraints(1, 2, 1, 1, 1.0, 0.0,
-                GridBagConstraints.LINE_START, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 10));
-
-        panel.add(new JLabel("Диапазон портов источника UDP: "+transportCriteriaParameter.getParameterValue(ParametersTransportProtocol.UDP_MULTUPORT_SP)),new GridBagConstraints(0, 3, 1, 1, 1.0, 0.0,
-                GridBagConstraints.LINE_START, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 10));
-
-        panel.add(new JLabel("Диапазон портов назначения UDP: "+transportCriteriaParameter.getParameterValue(ParametersTransportProtocol.UDP_MULTUPORT_DP)),new GridBagConstraints(1, 3, 1, 1, 1.0, 0.0,
-                GridBagConstraints.LINE_START, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 10));
-
-        panel.add(new JLabel("Флаги TCP: "+transportCriteriaParameter.getParameterValue(ParametersTransportProtocol.TCP_FLAGS)),new GridBagConstraints(0, 4, 1, 1, 1.0, 0.0,
-                GridBagConstraints.LINE_START, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 10));
-
-        panel.add(new JLabel("Тип ICMP: "+transportCriteriaParameter.getParameterValue(ParametersTransportProtocol.ICMP_TYPE)),new GridBagConstraints(0, 5, 1, 1, 1.0, 0.0,
-                GridBagConstraints.LINE_START, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 10));
-
-        panel.setBorder(BorderFactory.createTitledBorder(BorderFactory.createRaisedBevelBorder(),"Критерии транспортных протоколов"));
-
-        return panel;
-    }
-    private JPanel SpecialCriteriaResults(){
-        JPanel panel= new JPanel();
-        panel.setLayout(new GridBagLayout());
-        panel.add(new JLabel("MAC источника: "+specialCriteriaParameter.getParameterValue(ParametersSpecial.MAC_SOURCE)),new GridBagConstraints(0, 0, 1, 1, 1.0, 0.0,
-                GridBagConstraints.LINE_START, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 10));
-
-        panel.add(new JLabel("Состояние соединения: "+specialCriteriaParameter.getParameterValue(ParametersSpecial.STATE)),new GridBagConstraints(0, 1, 1, 1, 1.0, 0.0,
-                GridBagConstraints.LINE_START, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 10));
-
-        panel.add(new JLabel("TTL: "+specialCriteriaParameter.getParameterValue(ParametersSpecial.TTL)),new GridBagConstraints(0, 2, 1, 1, 1.0, 0.0,
-                GridBagConstraints.LINE_START, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 10));
-
-        panel.setBorder(BorderFactory.createTitledBorder(BorderFactory.createRaisedBevelBorder(),"Дополнительные критерии"));
-
-        return panel;
+        return common;
     }
 
-    private JPanel VerdictCriteriaResults(){
-        JPanel panel= new JPanel();
-        panel.setLayout(new GridBagLayout());
-        panel.add(new JLabel("Действие: "+verdictCriteriaParameter.getParameterValue(ParametersVerdict.TARGET)),new GridBagConstraints(0, 0, 1, 1, 1.0, 0.0,
+    private JPanel TransportCriteriaResults() {
+        transport = new JPanel();
+        transport.setBackground(Colors.FIELD_FOR_INPUT.getColor());
+        transport.setBorder(BorderFactory.createTitledBorder(BorderFactory.createRaisedBevelBorder(), "<html><strong>Критерии транспортных протоколов</strong>"));
+        transport.setLayout(new GridBagLayout());
+
+        transport.add(new JLabel("Порт источника TCP: " + transportCriteriaParameter.getParameterValue(ParametersTransportProtocol.TCP_SOURCE_PORT)), new GridBagConstraints(0, 0, 1, 1, 1.0, 0.0,
                 GridBagConstraints.LINE_START, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 10));
 
-        panel.add(new JLabel("Переход к цепочке: "+verdictCriteriaParameter.getParameterValue(ParametersVerdict.JUMP_TO_CHAIN)),new GridBagConstraints(0, 1, 1, 1, 1.0, 0.0,
+        transport.add(new JLabel("Порт назначения TCP: " + transportCriteriaParameter.getParameterValue(ParametersTransportProtocol.TCP_DEST_PORT)), new GridBagConstraints(1, 0, 1, 1, 1.0, 0.0,
                 GridBagConstraints.LINE_START, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 10));
 
-        panel.add(new JLabel("Префикс лога: "+verdictCriteriaParameter.getParameterValue(ParametersVerdict.LOG_PREFIX)),new GridBagConstraints(0, 2, 1, 1, 1.0, 0.0,
+        transport.add(new JLabel("Порт источника UDP: " + transportCriteriaParameter.getParameterValue(ParametersTransportProtocol.UDP_SOURCE_PORT)), new GridBagConstraints(0, 1, 1, 1, 1.0, 0.0,
                 GridBagConstraints.LINE_START, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 10));
 
-        panel.add(new JLabel("Уровень логирования: "+verdictCriteriaParameter.getParameterValue(ParametersVerdict.LOG_LEVEL)),new GridBagConstraints(0, 3, 1, 1, 1.0, 0.0,
+        transport.add(new JLabel("Порт назначения UDP: " + transportCriteriaParameter.getParameterValue(ParametersTransportProtocol.UDP_DEST_PORT)), new GridBagConstraints(1, 1, 1, 1, 1.0, 0.0,
                 GridBagConstraints.LINE_START, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 10));
 
-        panel.setBorder(BorderFactory.createTitledBorder(BorderFactory.createRaisedBevelBorder(),"Вердикт"));
+        transport.add(new JLabel("Диапазон портов источника TCP: " + transportCriteriaParameter.getParameterValue(ParametersTransportProtocol.TCP_MULTUPORT_SP)), new GridBagConstraints(0, 2, 1, 1, 1.0, 0.0,
+                GridBagConstraints.LINE_START, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 10));
 
-        return panel;
+        transport.add(new JLabel("Диапазон портов назначения TCP: " + transportCriteriaParameter.getParameterValue(ParametersTransportProtocol.TCP_MULTUPORT_DP)), new GridBagConstraints(1, 2, 1, 1, 1.0, 0.0,
+                GridBagConstraints.LINE_START, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 10));
+
+        transport.add(new JLabel("Диапазон портов источника UDP: " + transportCriteriaParameter.getParameterValue(ParametersTransportProtocol.UDP_MULTUPORT_SP)), new GridBagConstraints(0, 3, 1, 1, 1.0, 0.0,
+                GridBagConstraints.LINE_START, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 10));
+
+        transport.add(new JLabel("Диапазон портов назначения UDP: " + transportCriteriaParameter.getParameterValue(ParametersTransportProtocol.UDP_MULTUPORT_DP)), new GridBagConstraints(1, 3, 1, 1, 1.0, 0.0,
+                GridBagConstraints.LINE_START, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 10));
+
+        transport.add(new JLabel("Флаги TCP: " + transportCriteriaParameter.getParameterValue(ParametersTransportProtocol.TCP_FLAGS)), new GridBagConstraints(0, 4, 1, 1, 1.0, 0.0,
+                GridBagConstraints.LINE_START, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 10));
+
+        transport.add(new JLabel("Тип ICMP: " + transportCriteriaParameter.getParameterValue(ParametersTransportProtocol.ICMP_TYPE)), new GridBagConstraints(0, 5, 1, 1, 1.0, 0.0,
+                GridBagConstraints.LINE_START, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 10));
+
+
+        return transport;
     }
 
+    private JPanel SpecialCriteriaResults() {
+        special = new JPanel();
+        special.setBackground(Colors.FIELD_FOR_INPUT.getColor());
+        special.setBorder(BorderFactory.createTitledBorder(BorderFactory.createRaisedBevelBorder(), "<html><strong>Дополнительные критерии</strong>"));
+        special.setLayout(new GridBagLayout());
+        special.add(new JLabel("MAC источника: " + specialCriteriaParameter.getParameterValue(ParametersSpecial.MAC_SOURCE)), new GridBagConstraints(0, 0, 1, 1, 1.0, 0.0,
+                GridBagConstraints.LINE_START, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 10));
+
+        special.add(new JLabel("Состояние соединения: " + specialCriteriaParameter.getParameterValue(ParametersSpecial.STATE)), new GridBagConstraints(0, 1, 1, 1, 1.0, 0.0,
+                GridBagConstraints.LINE_START, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 10));
+
+        special.add(new JLabel("TTL: " + specialCriteriaParameter.getParameterValue(ParametersSpecial.TTL)), new GridBagConstraints(0, 2, 1, 1, 1.0, 0.0,
+                GridBagConstraints.LINE_START, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 10));
+
+
+        return special;
+    }
+
+    private JPanel VerdictCriteriaResults() {
+        verdict = new JPanel();
+        verdict.setBackground(Colors.FIELD_FOR_INPUT.getColor());
+        verdict.setBorder(BorderFactory.createTitledBorder(BorderFactory.createRaisedSoftBevelBorder(), "<html><strong>Вердикт</strong>"));
+        verdict.setLayout(new GridBagLayout());
+
+        verdict.add(new JLabel("Действие: " + verdictCriteriaParameter.getParameterValue(ParametersVerdict.TARGET)), new GridBagConstraints(0, 0, 1, 1, 1.0, 0.0,
+                GridBagConstraints.LINE_START, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 10));
+
+        verdict.add(new JLabel("Переход к цепочке: " + verdictCriteriaParameter.getParameterValue(ParametersVerdict.JUMP_TO_CHAIN)), new GridBagConstraints(0, 1, 1, 1, 1.0, 0.0,
+                GridBagConstraints.LINE_START, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 10));
+
+        verdict.add(new JLabel("Префикс лога: " + verdictCriteriaParameter.getParameterValue(ParametersVerdict.LOG_PREFIX)), new GridBagConstraints(0, 2, 1, 1, 1.0, 0.0,
+                GridBagConstraints.LINE_START, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 10));
+
+        verdict.add(new JLabel("Уровень логирования: " + verdictCriteriaParameter.getParameterValue(ParametersVerdict.LOG_LEVEL)), new GridBagConstraints(0, 3, 1, 1, 1.0, 0.0,
+                GridBagConstraints.LINE_START, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 10));
+
+
+        return verdict;
+    }
+
+    private void addPanelBorderListener(JPanel panel, String title) {
+        panel.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseEntered(MouseEvent e) {
+                super.mouseEntered(e);
+                panel.setBorder((BorderFactory.createTitledBorder(BorderFactory.createRaisedBevelBorder(), title)));
+            }
+
+            @Override
+            public void mouseExited(MouseEvent e) {
+                super.mouseExited(e);
+                panel.setBorder((BorderFactory.createTitledBorder(BorderFactory.createLoweredBevelBorder(), title)));
+            }
+        });
+    }
 }
