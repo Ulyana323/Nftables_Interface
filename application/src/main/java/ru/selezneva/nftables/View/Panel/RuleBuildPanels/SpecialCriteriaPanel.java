@@ -2,8 +2,8 @@ package ru.selezneva.nftables.View.Panel.RuleBuildPanels;
 
 import lombok.Getter;
 import ru.selezneva.nftables.Model.criteria.SpecialCriteriaModel;
-import ru.selezneva.nftables.Model.criteria.interfaces.NewRuleDataConsumer;
-import ru.selezneva.nftables.Model.criteria.interfaces.NewRuleDataSupplier;
+import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataConsumer;
+import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataSupplier;
 import ru.selezneva.nftables.View.Panel.BasePanel;
 import ru.selezneva.nftables.View.utill.PanelUtill;
 
@@ -15,7 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Collections;
 
-public class SpecialCriteriaPanel extends BasePanel implements NewRuleDataSupplier {
+public class SpecialCriteriaPanel extends BasePanel implements UserChoiceDataSupplier {
 
     @Getter
     private SpecialCriteriaModel model = SpecialCriteriaModel.Builder().build();
@@ -90,7 +90,7 @@ public class SpecialCriteriaPanel extends BasePanel implements NewRuleDataSuppli
     }
 
     @Override
-    public NewRuleDataConsumer gatherDataOfNewRule() {
+    public UserChoiceDataConsumer gatherData() {
         this.model = SpecialCriteriaModel.Builder()
                 .sMac(PanelUtill.getSelectedCriteriaFieldValue(sourceMACCheckBox, sMAc))
                 .TTL(PanelUtill.getSelectedCriteriaNumberFromSpinner(time, TTL))

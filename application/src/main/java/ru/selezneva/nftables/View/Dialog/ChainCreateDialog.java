@@ -1,120 +1,77 @@
 package ru.selezneva.nftables.View.Dialog;
 
+import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataConsumer;
+import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataSupplier;
+import ru.selezneva.nftables.View.Design.DesignComponentsFactory;
+import ru.selezneva.nftables.View.Design.enums.ButtonTypes;
+
 import javax.swing.*;
 import java.awt.*;
 
-public class ChainCreateDialog extends BaseDialog {
-    JFormattedTextField tableName = new JFormattedTextField("Название");
-    JButton yes = new JButton("Создать");
-    JButton no = new JButton("Отмена");
-    JRadioButton base = new JRadioButton("Базовая");
-    JRadioButton custom = new JRadioButton("Пользовательская");
-    private final JSpinner priority = new JSpinner(new SpinnerNumberModel(0, 0, 10, 1));
-    private final JComboBox<String> hook = new JComboBox<>();
-    private final JComboBox<String> politics = new JComboBox<>();
+public class ChainCreateDialog extends BaseDialog implements UserChoiceDataSupplier {
 
+    private final String[] policyNames = {"ACCEPT","DROP","REJECT","LOG"};
+
+    private final String[] tableNames = {"FILTER", "NAT", "MANGLE"};
+    JFormattedTextField chainName = new JFormattedTextField("Название");
+    private final JButton yes = DesignComponentsFactory.createDesignedButton("Создать", ButtonTypes.ENTER);
+    private final JButton no = DesignComponentsFactory.createDesignedButton("Отмена", ButtonTypes.EXIT);
+
+    private final JCheckBox policy = new JCheckBox("Политика по умолчанию");
+    private final JComboBox<String> tables = new JComboBox<>(tableNames);
+    private final JComboBox<String> politics = new JComboBox<>(policyNames);
 
     public ChainCreateDialog(JFrame owner) {
         super("Создание новой цепочки: ", owner);
-        setResizable(false);
-        JPanel createTablePanel = new JPanel();
-        createTablePanel.setLayout(new GridBagLayout());
-        GridBagConstraints gbc = new GridBagConstraints();
-        gbc.insets = new Insets(5, 5, 5, 5);
-        gbc.gridx = 0;
-        gbc.gridy = 0;
-        gbc.fill = GridBagConstraints.HORIZONTAL;
-        gbc.weightx = 0.5;
-        gbc.gridwidth = 2;
-        createTablePanel.add(new JLabel("Название новой цепочки"), gbc);
-        gbc.gridx = 2;
-        gbc.gridwidth = 2;
-        createTablePanel.add(tableName, gbc);
-        gbc.gridx = 0;
-        gbc.gridy = 1;
-        gbc.gridwidth = 2;
-        createTablePanel.add(new JLabel("Тип цепочки"), gbc);
-
-        ButtonGroup buttonGroup = new ButtonGroup();
-        buttonGroup.add(base);
-        buttonGroup.add(custom);
-
-        gbc.gridx = 2;
-        gbc.gridy = 1;
-        gbc.gridwidth = 1;
-        createTablePanel.add(base, gbc);
-        gbc.gridx = 3;
-        createTablePanel.add(custom, gbc);
-        gbc.gridx = 2;
-        gbc.gridy = 2;
-        gbc.gridwidth = 1;
-        createTablePanel.add(no, gbc);
-        gbc.gridx = 3;
-        gbc.gridwidth = 1;
-        createTablePanel.add(yes, gbc);
-        no.addActionListener(e -> {
-            if (e.getSource().equals(no)) {
-                this.setVisible(false);
-            }
-        });
-
-        gbc.gridy = 3;
-        gbc.gridx = 0;
-        gbc.anchor = GridBagConstraints.EAST;
-        createTablePanel.add(new JLabel("Хук:"), gbc);
-
-        gbc.gridx = 2;
-        gbc.gridwidth = 2;
-        gbc.anchor = GridBagConstraints.WEST;
-        createTablePanel.add(hook, gbc);
-
-        // Приоритет
-        gbc.gridy = 4;
-        gbc.gridx = 0;
-        gbc.anchor = GridBagConstraints.EAST;
-        createTablePanel.add(new JLabel("Приоритет:"), gbc);
-
-        gbc.gridx = 2;
-        gbc.gridwidth = 2;
-        gbc.anchor = GridBagConstraints.WEST;
-        createTablePanel.add(priority, gbc);
-
-        gbc.gridy = 5;
-        gbc.gridx = 0;
-        gbc.anchor = GridBagConstraints.EAST;
-        createTablePanel.add(new JLabel("Политика по умолчанию:"), gbc);
-
-        gbc.gridx = 2;
-        gbc.gridwidth = 2;
-        gbc.anchor = GridBagConstraints.WEST;
-        createTablePanel.add(politics, gbc);
-
-        gbc.gridx = 2;
-        gbc.gridy += 1;
-        gbc.gridwidth = 1;
-        createTablePanel.add(no, gbc);
-        gbc.gridx = 3;
-        gbc.gridwidth = 1;
-        createTablePanel.add(yes, gbc);
-        no.addActionListener(e -> {
-            if (e.getSource().equals(no)) {
-                this.setVisible(false);
-            }
-        });
+        initView();
         initListeners();
-        getContentPane().add(createTablePanel);
-        setSize(450, 250);
-        setResizable(false);
     }
 
-    private void initListeners(){
-        custom.addActionListener(e->{
-            hook.setEnabled(!custom.isSelected());
-            priority.setEnabled(!custom.isSelected());
+    private void initListeners() {
+        no.addActionListener(e -> {
+            if (e.getSource().equals(no)) {
+                this.setVisible(false);
+            }
         });
-        base.addActionListener(e->{
-            hook.setEnabled(base.isSelected());
-            priority.setEnabled(base.isSelected());
-        });
+    }
+
+    private void initView() {
+        JPanel createTablePanel = new JPanel();
+        createTablePanel.setLayout(new GridBagLayout());
+
+        JPanel buttonPanel = new JPanel();
+        buttonPanel.add(no);
+        buttonPanel.add(yes);
+
+        createTablePanel.add(new JLabel("Таблица"), new GridBagConstraints(0, 0, 1, 1, 1.0, 0.0,
+                GridBagConstraints.BASELINE, GridBagConstraints.HORIZONTAL, new Insets(3, 5, 3, 5), 0, 0));
+
+        createTablePanel.add(tables, new GridBagConstraints(1, 0, 1, 1, 1.0, 0.0,
+                GridBagConstraints.BASELINE, GridBagConstraints.HORIZONTAL, new Insets(3, 5, 3, 5), 0, 0));
+
+        createTablePanel.add(new JLabel("Название новой цепочки"), new GridBagConstraints(0, 1, 1, 1, 1.0, 0.0,
+                GridBagConstraints.BASELINE, GridBagConstraints.HORIZONTAL, new Insets(3, 5, 3, 5), 0, 0));
+
+        createTablePanel.add(chainName, new GridBagConstraints(1, 1, 1, 1, 1.0, 0.0,
+                GridBagConstraints.BASELINE, GridBagConstraints.HORIZONTAL, new Insets(3, 5, 3, 5), 0, 0));
+
+        createTablePanel.add(policy, new GridBagConstraints(0, 2, 1, 1, 1.0, 0.0,
+                GridBagConstraints.BASELINE, GridBagConstraints.HORIZONTAL, new Insets(3, 5, 3, 5), 0, 0));
+        policy.setToolTipText("Определяет действие, применяемое к пакетам не попавшим под действие ни одного из правил в цепочке");
+
+        createTablePanel.add(politics, new GridBagConstraints(1, 2, 1, 1, 1.0, 0.0,
+                GridBagConstraints.BASELINE, GridBagConstraints.HORIZONTAL, new Insets(3, 5, 3, 5), 0, 0));
+
+        createTablePanel.add(buttonPanel, new GridBagConstraints(1, 3, 1, 1, 1.0, 0.0,
+                GridBagConstraints.BASELINE, GridBagConstraints.HORIZONTAL, new Insets(3, 5, 3, 5), 0, 0));
+
+        add(createTablePanel);
+        pack();
+        revalidate();
+    }
+
+    @Override
+    public UserChoiceDataConsumer gatherData() {
+        return null;
     }
 }

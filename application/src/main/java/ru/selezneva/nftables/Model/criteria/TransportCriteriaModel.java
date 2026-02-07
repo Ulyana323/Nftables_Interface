@@ -3,16 +3,16 @@ package ru.selezneva.nftables.Model.criteria;
 import lombok.Getter;
 import ru.selezneva.nftables.Controller.Operations.enums.ParametersTransportProtocol;
 import ru.selezneva.nftables.Controller.Operations.enums.TransportProtocol;
-import ru.selezneva.nftables.Model.criteria.interfaces.NewRuleDataConsumer;
 import ru.selezneva.nftables.Model.Criteria;
 import ru.selezneva.nftables.Model.criteria.criteriaWithParameter.TransportCriteriaParameter;
+import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataConsumer;
 
 import javax.swing.*;
 import java.util.LinkedList;
 import java.util.List;
 
 @Getter
-public class TransportCriteriaModel implements NewRuleDataConsumer {
+public class TransportCriteriaModel implements UserChoiceDataConsumer {
     private List<TransportProtocol> protocols;
     private final String sourcePort;
     private final String destPort;

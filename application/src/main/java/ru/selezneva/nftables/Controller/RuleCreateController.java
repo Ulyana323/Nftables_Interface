@@ -6,7 +6,7 @@ import ru.selezneva.nftables.Controller.Parsing.ChainsParser;
 import ru.selezneva.nftables.Controller.Parsing.InterfacesParcer;
 import ru.selezneva.nftables.Controller.Parsing.Parser;
 import ru.selezneva.nftables.Model.IptableNode;
-import ru.selezneva.nftables.Model.criteria.interfaces.NewRuleDataSupplier;
+import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataSupplier;
 import ru.selezneva.nftables.View.Panel.RuleBuildPanels.CommonCriteriaPanel;
 import ru.selezneva.nftables.View.Panel.RuleBuildPanels.SpecialCriteriaPanel;
 import ru.selezneva.nftables.View.Panel.RuleBuildPanels.TransportCriteriaPanel;
@@ -83,7 +83,7 @@ public class RuleCreateController implements PropertyChangeListener {
             initRuleOperation(commonCriteriaPanel,transportCriteriaPanel,specialCriteriaPanel,verdictCriteriaPanel);
         }
     }
-    private void initRuleOperation(NewRuleDataSupplier ...newRuleDataSupplier) {
+    private void initRuleOperation(UserChoiceDataSupplier...newRuleDataSupplier) {
         addRuleOperation = new AddRuleOperation(newRuleDataSupplier);
     }
 

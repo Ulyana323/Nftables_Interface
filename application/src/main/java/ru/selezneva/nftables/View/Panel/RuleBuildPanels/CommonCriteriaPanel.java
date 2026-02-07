@@ -5,8 +5,8 @@ import ru.selezneva.nftables.Model.Chain;
 import ru.selezneva.nftables.Model.Interface;
 import ru.selezneva.nftables.Model.Root;
 import ru.selezneva.nftables.Model.criteria.CommonCriteriaModel;
-import ru.selezneva.nftables.Model.criteria.interfaces.NewRuleDataConsumer;
-import ru.selezneva.nftables.Model.criteria.interfaces.NewRuleDataSupplier;
+import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataConsumer;
+import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataSupplier;
 import ru.selezneva.nftables.View.Panel.BasePanel;
 import ru.selezneva.nftables.View.utill.PanelUtill;
 
@@ -19,11 +19,11 @@ import java.util.Collections;
 
 import static ru.selezneva.nftables.View.utill.PanelUtill.initCheckBoxlistener;
 
-public class CommonCriteriaPanel extends BasePanel implements NewRuleDataSupplier {
+public class CommonCriteriaPanel extends BasePanel implements UserChoiceDataSupplier {
     @Getter
     private CommonCriteriaModel criteriaModel = CommonCriteriaModel.Builder().build();
     Root root = Root.get();
-    private String[] tables = {"filter", "nat", "mangle"};
+    private String[] tables = {"FILTER", "NAT", "MANGLE"};
     JComboBox<String> table = new JComboBox<>(tables);
     JComboBox<String> chain;
     JTextField sIP = new JFormattedTextField(new MaskFormatter("###.###.#.#"));
@@ -130,7 +130,7 @@ public class CommonCriteriaPanel extends BasePanel implements NewRuleDataSupplie
     }
 
     @Override
-    public NewRuleDataConsumer gatherDataOfNewRule() {
+    public UserChoiceDataConsumer gatherData() {
         this.criteriaModel = CommonCriteriaModel.Builder().sourceIP(PanelUtill.getSelectedCriteriaFieldValue(sourceIP, sIP))
                 .destIP(PanelUtill.getSelectedCriteriaFieldValue(destIPCheckbox, dIP))
                 .fromInterface((String) PanelUtill.getSelectedCriteriaComboBoxValue(interfaceInCheckbox, interfceIn))

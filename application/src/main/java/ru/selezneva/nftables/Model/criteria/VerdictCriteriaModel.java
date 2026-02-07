@@ -4,11 +4,11 @@ import lombok.Getter;
 import ru.selezneva.nftables.Controller.Operations.enums.ParametersVerdict;
 import ru.selezneva.nftables.Model.Criteria;
 import ru.selezneva.nftables.Model.criteria.criteriaWithParameter.VerdictCriteriaParameter;
-import ru.selezneva.nftables.Model.criteria.interfaces.NewRuleDataConsumer;
+import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataConsumer;
 
 
 @Getter
-public class VerdictCriteriaModel implements NewRuleDataConsumer {
+public class VerdictCriteriaModel implements UserChoiceDataConsumer {
     private final String target;
     private final String toChain;
     private final String log_prefix;

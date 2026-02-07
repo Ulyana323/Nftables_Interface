@@ -2,19 +2,18 @@ package ru.selezneva.nftables.Model.criteria;
 
 import lombok.Getter;
 import ru.selezneva.nftables.Controller.Operations.enums.ParametersCommon;
-import ru.selezneva.nftables.Model.criteria.interfaces.NewRuleDataConsumer;
 import ru.selezneva.nftables.Model.criteria.criteriaWithParameter.CommonCriteriaParameter;
 import ru.selezneva.nftables.Model.Criteria;
 import ru.selezneva.nftables.Model.IptableNode;
 import ru.selezneva.nftables.Controller.RuleCreateController;
+import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataConsumer;
 
 import java.io.IOException;
 import java.util.List;
 
 @Getter
-public class CommonCriteriaModel implements NewRuleDataConsumer {
+public class CommonCriteriaModel implements UserChoiceDataConsumer {
     private final String table;
-    private List<IptableNode> chains;
     private final String sourceIP;
     private final String destIP;
     private final String fromInterface;
@@ -38,7 +37,7 @@ public class CommonCriteriaModel implements NewRuleDataConsumer {
         this.criteria=b.criteria;
     }
 
-    public List<IptableNode> getChains() throws IOException {
+    public List<IptableNode> getChains() {
         return RuleCreateController.get().getChains();
     }
     public List<IptableNode> getInterfaces() throws IOException {

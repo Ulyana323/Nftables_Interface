@@ -3,11 +3,11 @@ package ru.selezneva.nftables.Model.criteria;
 import lombok.Getter;
 import ru.selezneva.nftables.Controller.Operations.enums.ParametersSpecial;
 import ru.selezneva.nftables.Model.Criteria;
-import ru.selezneva.nftables.Model.criteria.interfaces.NewRuleDataConsumer;
 import ru.selezneva.nftables.Model.criteria.criteriaWithParameter.SpecialCriteriaParameter;
+import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataConsumer;
 
 @Getter
-public class SpecialCriteriaModel implements NewRuleDataConsumer {
+public class SpecialCriteriaModel implements UserChoiceDataConsumer {
     private final String sMAc ;
     private final String state;
     private final String TTL;
