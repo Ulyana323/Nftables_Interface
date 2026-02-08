@@ -2,11 +2,14 @@ package ru.selezneva.nftables.Controller;
 
 import lombok.Getter;
 import ru.selezneva.nftables.Controller.Operations.addRule.AddRuleOperation;
+import ru.selezneva.nftables.Controller.Operations.chain.ChainOperation;
+import ru.selezneva.nftables.Controller.Operations.enums.OperationType;
 import ru.selezneva.nftables.Controller.Parsing.ChainsParser;
 import ru.selezneva.nftables.Controller.Parsing.InterfacesParcer;
 import ru.selezneva.nftables.Controller.Parsing.Parser;
 import ru.selezneva.nftables.Model.IptableNode;
 import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataSupplier;
+import ru.selezneva.nftables.View.Dialog.ChainCreateDialog;
 import ru.selezneva.nftables.View.Panel.RuleBuildPanels.CommonCriteriaPanel;
 import ru.selezneva.nftables.View.Panel.RuleBuildPanels.SpecialCriteriaPanel;
 import ru.selezneva.nftables.View.Panel.RuleBuildPanels.TransportCriteriaPanel;
@@ -17,8 +20,9 @@ import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 import java.io.IOException;
 import java.util.List;
+
 @Getter
-public class RuleCreateController implements PropertyChangeListener {
+public class MainController implements PropertyChangeListener {
     PropertyChangeSupport pcs = new PropertyChangeSupport(this);
 
     private CommonCriteriaPanel commonCriteriaPanel;
@@ -29,66 +33,111 @@ public class RuleCreateController implements PropertyChangeListener {
     @Getter
     private List<IptableNode> chains;
     @Getter
+    private List<IptableNode> filterChains;
+    @Getter
+    private List<IptableNode> natChains;
+    @Getter
+    private List<IptableNode> mangleChains;
+
+    @Getter
     private List<IptableNode> interfaces;
 
     private AddRuleOperation addRuleOperation;
+    private ChainOperation chainOperation;
 
-    private RuleCreateController() {
+    private MainController() {
     }
 
     public void addPropertyChangeListener(PropertyChangeListener pcl) {
         pcs.addPropertyChangeListener(pcl);
     }
 
-    private void parseChain() throws IOException {
+    private void parseAllChains() throws IOException {
         Parser parseChains = new ChainsParser();
         this.chains = parseChains.parse();
     }
+    private void parseTableChains() throws IOException {
+        Parser parseChains = new ChainsParser();
+        this.filterChains = parseChains.parse("filter");
+        this.mangleChains = parseChains.parse("mangle");
+        this.natChains = parseChains.parse("nat");
+    }
+
+
     private void parseInterfaces() throws IOException {
         Parser parseInterfaces = new InterfacesParcer();
         this.interfaces = parseInterfaces.parse();
     }
 
-    public static RuleCreateController get() {
-        return Holder.ruleController;
+    public static MainController get() {
+        return Holder.controller;
     }
 
     @Override
     public void propertyChange(PropertyChangeEvent evt) {
         if (evt.getPropertyName().equals("commonCriteria")) {
             this.commonCriteriaPanel = (CommonCriteriaPanel) evt.getNewValue();
+            return;
         }
         if (evt.getPropertyName().equals("specialCriteria")) {
             this.specialCriteriaPanel = (SpecialCriteriaPanel) evt.getNewValue();
+            return;
         }
         if (evt.getPropertyName().equals("transportCriteria")) {
             this.transportCriteriaPanel = (TransportCriteriaPanel) evt.getNewValue();
+            return;
         }
         if (evt.getPropertyName().equals("verdictCriteria")) {
             this.verdictCriteriaPanel = (VerdictCriteriaPanel) evt.getNewValue();
+            return;
         }
         if (evt.getPropertyName().equals("AddRule")) {
-            initRuleOperation(commonCriteriaPanel,transportCriteriaPanel,specialCriteriaPanel,verdictCriteriaPanel);
-            addRuleOperation.doOperation();
+            initRuleOperation(commonCriteriaPanel, transportCriteriaPanel, specialCriteriaPanel, verdictCriteriaPanel);
+            addRuleOperation.doOperation(OperationType.ADD_RULE);
+            return;
         }
-        if (evt.getPropertyName().equals("newRuleAction")) {
+        if (evt.getPropertyName().equals("AddChain")) {
+            chainOperation.doOperation(OperationType.ADD_CHAIN);
+            return;
+        }
+
+        if (evt.getPropertyName().equals("parse")) {
             try {
-                parseChain();
+                parseAllChains();
                 parseInterfaces();
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
+            return;
+        }
+        if (evt.getPropertyName().equals("parseTableChains")) {
+            try {
+              parseTableChains();
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+            return;
         }
         if (evt.getPropertyName().equals("allRulesCriteriaInit")) {
-            initRuleOperation(commonCriteriaPanel,transportCriteriaPanel,specialCriteriaPanel,verdictCriteriaPanel);
+            initRuleOperation(commonCriteriaPanel, transportCriteriaPanel, specialCriteriaPanel, verdictCriteriaPanel);
+            return;
+        }
+        if (evt.getPropertyName().equals("allChainCriteriaInit")) {
+            initChainOperation((ChainCreateDialog) evt.getNewValue());
+            return;
         }
     }
-    private void initRuleOperation(UserChoiceDataSupplier...newRuleDataSupplier) {
+
+    private void initRuleOperation(UserChoiceDataSupplier... newRuleDataSupplier) {
         addRuleOperation = new AddRuleOperation(newRuleDataSupplier);
     }
 
+    private void initChainOperation(UserChoiceDataSupplier newRuleDataSupplier) {
+        chainOperation = new ChainOperation(newRuleDataSupplier);
+    }
+
     public static class Holder {
-        static final RuleCreateController ruleController = new RuleCreateController();
+        static final MainController controller = new MainController();
 
     }
 

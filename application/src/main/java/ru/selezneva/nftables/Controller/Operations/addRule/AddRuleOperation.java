@@ -2,6 +2,8 @@ package ru.selezneva.nftables.Controller.Operations.addRule;
 
 import ru.selezneva.nftables.Controller.DoOperation;
 import ru.selezneva.nftables.Controller.LinuxCommandExecutor;
+import ru.selezneva.nftables.Controller.Operations.CommandBuilder;
+import ru.selezneva.nftables.Controller.Operations.enums.OperationType;
 import ru.selezneva.nftables.Model.Criteria;
 import ru.selezneva.nftables.Model.ModelString;
 import ru.selezneva.nftables.Model.criteria.criteriaWithParameter.CommonCriteriaParameter;
@@ -31,7 +33,7 @@ public class AddRuleOperation implements DoOperation {
     }
 
     @Override
-    public void doOperation() {
+    public void doOperation(OperationType operationType) {
         analyzeDataAndMakeConfirm();
         CommonCriteriaParameter common = (CommonCriteriaParameter) criterias.stream().filter(x -> x.toString().equals((ModelString.COMMON.toString()))).collect(Collectors.toList()).get(0);
         TransportCriteriaParameter transport = (TransportCriteriaParameter) criterias.stream().filter(x -> x.toString().equals(ModelString.TRANSPORT.toString())).collect(Collectors.toList()).get(0);

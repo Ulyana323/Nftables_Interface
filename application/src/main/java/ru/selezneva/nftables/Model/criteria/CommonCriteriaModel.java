@@ -5,7 +5,7 @@ import ru.selezneva.nftables.Controller.Operations.enums.ParametersCommon;
 import ru.selezneva.nftables.Model.criteria.criteriaWithParameter.CommonCriteriaParameter;
 import ru.selezneva.nftables.Model.Criteria;
 import ru.selezneva.nftables.Model.IptableNode;
-import ru.selezneva.nftables.Controller.RuleCreateController;
+import ru.selezneva.nftables.Controller.MainController;
 import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataConsumer;
 
 import java.io.IOException;
@@ -38,10 +38,10 @@ public class CommonCriteriaModel implements UserChoiceDataConsumer {
     }
 
     public List<IptableNode> getChains() {
-        return RuleCreateController.get().getChains();
+        return MainController.get().getChains();
     }
     public List<IptableNode> getInterfaces() throws IOException {
-        return RuleCreateController.get().getInterfaces();
+        return MainController.get().getInterfaces();
     }
 
     @Override

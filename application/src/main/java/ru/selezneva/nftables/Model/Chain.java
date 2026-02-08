@@ -1,22 +1,25 @@
 package ru.selezneva.nftables.Model;
 
 import lombok.Getter;
-import ru.selezneva.nftables.Controller.Operations.enums.TableName;
+import lombok.Setter;
 import ru.selezneva.nftables.Controller.Operations.enums.ParametersVerdict;
+import ru.selezneva.nftables.Controller.Operations.enums.TableName;
 
 import java.util.Map;
+
 @Getter
+@Setter
 public class Chain implements IptableNode {
     private final String chainName;
     private Map<Integer, Rule> ruleList;
-    private TableName tableName;
+    private final TableName tableName;
     private final ParametersVerdict politics;
 
 
-    public Chain(String chainName, ParametersVerdict politics) {
+    public Chain(String chainName, ParametersVerdict politics, TableName tableName) {
         this.chainName = chainName;
+        this.tableName = tableName;
         // this.ruleList = ruleList;
-        //  this.tableName = tableName;
         this.politics = politics;
     }
 

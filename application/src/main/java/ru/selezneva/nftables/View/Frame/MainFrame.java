@@ -2,7 +2,7 @@ package ru.selezneva.nftables.View.Frame;
 
 import ru.selezneva.nftables.Controller.Auth.AuthorizeStatus;
 import ru.selezneva.nftables.Model.Root;
-import ru.selezneva.nftables.Controller.RuleCreateController;
+import ru.selezneva.nftables.Controller.MainController;
 import ru.selezneva.nftables.View.Dialog.*;
 import ru.selezneva.nftables.View.Panel.PanelSwitcher;
 import ru.selezneva.nftables.View.Panel.ShowPanel.ShowPanel;
@@ -21,7 +21,7 @@ public class MainFrame extends BaseFrame implements PropertyChangeListener {
     private final PanelSwitcher panelSwitcher = PanelSwitcher.get();
     private final Switcher frameSwitcher = Switcher.get();
 
-    private final RuleCreateController ruleCreateController= RuleCreateController.get();
+    private final MainController controller = MainController.get();
 
     JPanel showPanel = new ShowPanel();
     RuleBuilderDialog buildRulesDialog;
@@ -61,9 +61,9 @@ public class MainFrame extends BaseFrame implements PropertyChangeListener {
       //  buildRulesDialog = new RuleBuilderDialog(this);
         authFrame = new AuthorizationFrame();
         tableCreateDialog = new TableCreateDialog(this);
-        chainCreateDialog = new ChainCreateDialog(this);
+
         tableListDialog = new TableListDialog(this);
-        chainListDialog = new СhainListDialog(this);
+      //  chainListDialog = new СhainListDialog(this);
         monitoringFrame = new MonitoringFrame();
 
 
@@ -71,10 +71,10 @@ public class MainFrame extends BaseFrame implements PropertyChangeListener {
 
         frameSwitcher.addWhatToSwitch(authFrame, "auth");
         frameSwitcher.addWhatToSwitch(tableCreateDialog, "newTable");
-        frameSwitcher.addWhatToSwitch(chainCreateDialog, "newChain");
+
         frameSwitcher.addWhatToSwitch(expertModeDialog, "expert");
         frameSwitcher.addWhatToSwitch(tableListDialog, "tableList");
-        frameSwitcher.addWhatToSwitch(chainListDialog, "chainList");
+      //  frameSwitcher.addWhatToSwitch(chainListDialog, "chainList");
         frameSwitcher.addWhatToSwitch(monitoringFrame, "monitor");
         add(panelSwitcher, BorderLayout.CENTER);
         //   frameSwitcher.switchIt("monitor");
@@ -115,7 +115,7 @@ public class MainFrame extends BaseFrame implements PropertyChangeListener {
         JMenuItem addRule = new JMenuItem("Создать");
         addRule.addActionListener((ActionEvent e) -> {
             if (e.getSource().equals(addRule)) {
-                pcs.firePropertyChange("newRuleAction",0,1);
+                pcs.firePropertyChange("parse",0,1);
                 initRuleBuilder();
                 pcs.firePropertyChange("allRulesCriteriaInit",0,buildRulesDialog.getTransportCriteriaPanel());
                 frameSwitcher.switchIt("builder");
@@ -138,6 +138,9 @@ public class MainFrame extends BaseFrame implements PropertyChangeListener {
         JMenuItem addChain = new JMenuItem("Создать");
         addChain.addActionListener((ActionEvent e) -> {
             if (e.getSource().equals(addChain)) {
+                chainCreateDialog = new ChainCreateDialog(this);
+                frameSwitcher.addWhatToSwitch(chainCreateDialog, "newChain");
+                pcs.firePropertyChange("allChainCriteriaInit",0,chainCreateDialog);
                 frameSwitcher.switchIt("newChain");
             }
         });
@@ -157,6 +160,9 @@ public class MainFrame extends BaseFrame implements PropertyChangeListener {
         JMenuItem editChain = new JMenuItem("Редактировать");
         editChain.addActionListener((ActionEvent e) -> {
             if (e.getSource().equals(editChain)) {
+                pcs.firePropertyChange("parseTableChains",0,1);
+                chainListDialog = new СhainListDialog(this);
+                frameSwitcher.addWhatToSwitch(chainListDialog, "chainList");
                 frameSwitcher.switchIt("chainList");
             }
         });
@@ -222,6 +228,6 @@ public class MainFrame extends BaseFrame implements PropertyChangeListener {
     private void initListeners(){
         Root root = Root.get();
         root.addPropertyChangeListener(this);
-        addPropertyChangeListener(ruleCreateController);
+        addPropertyChangeListener(controller);
     }
 }

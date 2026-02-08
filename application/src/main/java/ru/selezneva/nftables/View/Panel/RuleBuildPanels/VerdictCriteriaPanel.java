@@ -9,7 +9,7 @@ import ru.selezneva.nftables.View.Design.enums.ButtonTypes;
 import ru.selezneva.nftables.Model.Chain;
 import ru.selezneva.nftables.Model.criteria.CommonCriteriaModel;
 import ru.selezneva.nftables.Model.criteria.VerdictCriteriaModel;
-import ru.selezneva.nftables.Controller.RuleCreateController;
+import ru.selezneva.nftables.Controller.MainController;
 import ru.selezneva.nftables.View.Panel.BasePanel;
 import ru.selezneva.nftables.View.utill.PanelUtill;
 
@@ -179,7 +179,7 @@ public class VerdictCriteriaPanel extends BasePanel implements UserChoiceDataSup
         PanelUtill.initCheckBoxlistener(toChainCheckBox, Collections.singletonList(chain));
         PanelUtill.initRadioButtonlistener(logRudioButton, ImmutableList.of(logLevelCheckBox,logPrefxCheckBox));
         PanelUtill.initRadioButtonlistener(jumpRudioButton, ImmutableList.of(toChainCheckBox, chain));
-        addPropertyChangeListener(RuleCreateController.get());
+        addPropertyChangeListener(MainController.get());
         jumpRudioButton.addActionListener(e->{
             if(jumpRudioButton.isSelected()){
                 logLevelCheckBox.setSelected(false);

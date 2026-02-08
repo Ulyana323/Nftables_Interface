@@ -2,13 +2,14 @@ package ru.selezneva.nftables.Model.criteria.criteriaWithParameter;
 
 import ru.selezneva.nftables.Controller.Operations.enums.ParametersCommon;
 import ru.selezneva.nftables.Model.Criteria;
+import ru.selezneva.nftables.Model.Rule;
 
 import java.util.EnumMap;
 
-public class ChainCriteriaWithPatameter extends Criteria {
+public class ChainCriteriaWithParameter extends Criteria {
 
-    public ChainCriteriaWithPatameter(){
-        super(null);
+    public ChainCriteriaWithParameter(Rule owner){
+        super(owner);
         this.paramerers= new EnumMap<>(ParametersCommon.class);
     }
 
