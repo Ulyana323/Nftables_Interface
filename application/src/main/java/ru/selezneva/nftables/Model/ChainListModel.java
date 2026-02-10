@@ -30,20 +30,20 @@ public class ChainListModel extends DefaultTableModel {
             Chain c = (Chain) chain;
             chains.add(c);
         }
-        for (IptableNode chain : MainController.get().getNatChains()) {
-            Chain c = (Chain) chain;
-            chains.add(c);
-        }
-        for (IptableNode chain : MainController.get().getMangleChains()) {
-            Chain c = (Chain) chain;
-            chains.add(c);
-        }
+//        for (IptableNode chain : MainController.get().getNatChains()) {
+//            Chain c = (Chain) chain;
+//            chains.add(c);
+//        }
+//        for (IptableNode chain : MainController.get().getMangleChains()) {
+//            Chain c = (Chain) chain;
+//            chains.add(c);
+//        }
         for (Chain chain : chains) {
             Vector<String> v = new Vector<>();
             v.add(chain.getChainName());
             v.add(chain.getTableName().name());
             v.add(chain.getPolitics().name());
-            v.add("0");
+            v.add(String.valueOf(chain.getRuleList().size()));
             dataVector.add(v);
         }
     }

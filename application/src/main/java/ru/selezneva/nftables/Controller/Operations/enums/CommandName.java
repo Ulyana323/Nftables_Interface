@@ -5,7 +5,7 @@ public enum CommandName {
     DELETE("-D"),
     REPLACE("-R"),
     INSERT("-I"),
-    LIST(" -L "),
+    LIST("-L"),
     FLUSH("-F"),
     ZERO("-Z"),
     NEW_CHAIN("-N"),

@@ -136,7 +136,7 @@ public class CommonCriteriaPanel extends BasePanel implements UserChoiceDataSupp
                 .fromInterface((String) PanelUtill.getSelectedCriteriaComboBoxValue(interfaceInCheckbox, interfceIn))
                 .toInterface((String) PanelUtill.getSelectedCriteriaComboBoxValue(interfaceOutCheckbox, interfaceOut))
                 .fragments(fragmentsCheckbox.isSelected())
-                .table(table.getSelectedItem().toString())
+                .table(table.getSelectedItem().toString().toLowerCase())
                 .chain(chain.getSelectedItem().toString())
                 .build();
         return this.criteriaModel;

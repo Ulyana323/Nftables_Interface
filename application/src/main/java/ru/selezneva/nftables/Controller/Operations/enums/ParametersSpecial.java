@@ -4,7 +4,7 @@ public enum ParametersSpecial {
     LIMIT(" -m --limit "),
     LIMIT_BURST(" -m --limit-burst "),
     MAC_SOURCE(" -m mac --mac-source "),
-    STATE( "-m state --state "),
+    STATE( " -m state --state "),
     TOS(" -m tos --tos "),
     TTL(" -m ttl --ttl ");
 

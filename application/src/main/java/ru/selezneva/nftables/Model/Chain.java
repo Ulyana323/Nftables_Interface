@@ -5,13 +5,16 @@ import lombok.Setter;
 import ru.selezneva.nftables.Controller.Operations.enums.ParametersVerdict;
 import ru.selezneva.nftables.Controller.Operations.enums.TableName;
 
-import java.util.Map;
+import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.List;
 
 @Getter
 @Setter
 public class Chain implements IptableNode {
     private final String chainName;
-    private Map<Integer, Rule> ruleList;
+
+    private final List<Rule> ruleList = new ArrayList<>();
     private final TableName tableName;
     private final ParametersVerdict politics;
 
@@ -19,8 +22,11 @@ public class Chain implements IptableNode {
     public Chain(String chainName, ParametersVerdict politics, TableName tableName) {
         this.chainName = chainName;
         this.tableName = tableName;
-        // this.ruleList = ruleList;
         this.politics = politics;
+    }
+
+    public void addSimpleRule(Rule rule) {
+        ruleList.add(rule);
     }
 
     @Override

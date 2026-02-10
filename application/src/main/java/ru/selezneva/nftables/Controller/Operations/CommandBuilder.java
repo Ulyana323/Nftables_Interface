@@ -65,5 +65,16 @@ public class CommandBuilder {
         return String.valueOf(endRuleDefinition);
 
     }
+
+    public static String buildDeleteChain(ChainCriteriaWithParameter criteria) {
+        EnumMap<ParametersCommon, String> parameters = criteria.getParamerers();
+
+        StringBuilder endRuleDefinition = new StringBuilder();
+        endRuleDefinition.append("iptables -X ");
+        endRuleDefinition.append(parameters.get(ParametersCommon.CHAIN));
+
+        return String.valueOf(endRuleDefinition);
+
+    }
 }
 

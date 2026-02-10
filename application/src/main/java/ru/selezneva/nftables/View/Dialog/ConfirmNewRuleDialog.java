@@ -116,7 +116,7 @@ public class ConfirmNewRuleDialog extends BaseDialog {
         common.add(new JLabel("Цепочка: " + commonCriteriaParameter.getParameterValue(ParametersCommon.CHAIN)), new GridBagConstraints(0, 1, 1, 1, 1.0, 0.0,
                 GridBagConstraints.LINE_START, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 10));
 
-        common.add(new JLabel("IP отправилтеля: " + commonCriteriaParameter.getParameterValue(ParametersCommon.SOURCE_IP)), new GridBagConstraints(0, 2, 1, 1, 1.0, 0.0,
+        common.add(new JLabel("IP отправителя: " + commonCriteriaParameter.getParameterValue(ParametersCommon.SOURCE_IP)), new GridBagConstraints(0, 2, 1, 1, 1.0, 0.0,
                 GridBagConstraints.LINE_START, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 10));
 
         common.add(new JLabel("IP получателя: " + commonCriteriaParameter.getParameterValue(ParametersCommon.DEST_IP)), new GridBagConstraints(0, 3, 1, 1, 1.0, 0.0,

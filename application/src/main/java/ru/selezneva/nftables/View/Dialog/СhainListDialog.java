@@ -1,25 +1,32 @@
 package ru.selezneva.nftables.View.Dialog;
 
 import ru.selezneva.nftables.Controller.MainController;
-import ru.selezneva.nftables.Controller.Operations.enums.TableName;
-import ru.selezneva.nftables.Model.Chain;
 import ru.selezneva.nftables.Model.ChainListModel;
-import ru.selezneva.nftables.Model.IptableNode;
+import ru.selezneva.nftables.Model.Criteria;
+import ru.selezneva.nftables.Model.criteria.ChainCriteriaModel;
+import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataConsumer;
+import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataSupplier;
 import ru.selezneva.nftables.View.Frame.Switcher;
 
 import javax.swing.*;
-import javax.swing.table.DefaultTableModel;
 import java.awt.*;
-import java.util.Vector;
+import java.beans.PropertyChangeSupport;
 
-public class СhainListDialog extends BaseDialog {
+public class СhainListDialog extends BaseDialog implements UserChoiceDataSupplier {
+    public PropertyChangeSupport pcs = new PropertyChangeSupport(this);
 
     private final Switcher frameSwitcher = Switcher.get();
 
+    private final ChainListModel chainListModel = new ChainListModel();
+
+    private ChainCriteriaModel model = ChainCriteriaModel.Builder().build();
+
     JButton delete = new JButton("Удалить");
     JButton exit = new JButton("Назад");
-    JTextField selectedTable = new JTextField(15);
+    JTextField selectedChain = new JTextField(15);
     JButton create = new JButton("Новая цепочка");
+
+    private String selectedChainTable;
 
     JTable rulesList = new JTable();
 
@@ -37,7 +44,7 @@ public class СhainListDialog extends BaseDialog {
     private JPanel сreateCenterPanel() {
 
         rulesList.setSelectionBackground(Color.GREEN);
-        rulesList.setModel(new ChainListModel());
+        rulesList.setModel(chainListModel);
         rulesList.getTableHeader().setReorderingAllowed(false);
 
         rulesList.getColumnModel().getColumn(0).setPreferredWidth(100); // Имя
@@ -62,7 +69,7 @@ public class СhainListDialog extends BaseDialog {
     }
 
     private JPanel createNorthPanel() {
-        selectedTable.setEditable(false);
+        selectedChain.setEditable(false);
 
         JPanel north = new JPanel();
         north.setLayout(new GridBagLayout());
@@ -74,7 +81,7 @@ public class СhainListDialog extends BaseDialog {
         north.add(new JLabel("Цепочка: "), gbc);
         gbc.gridx = 1;
         gbc.gridwidth = 2;
-        north.add(selectedTable, gbc);
+        north.add(selectedChain, gbc);
         gbc.gridx = 3;
         gbc.gridwidth = 5;
         gbc.weightx = 1.0;
@@ -88,11 +95,14 @@ public class СhainListDialog extends BaseDialog {
     }
 
     private void initListeners() {
+        pcs.addPropertyChangeListener(MainController.get());
+
         exit.addActionListener(e -> {
             if (e.getSource().equals(exit)) {
                 this.setVisible(false);
             }
         });
+
 
         delete.addActionListener(e -> {
             if (e.getSource().equals(delete)) {
@@ -108,14 +118,16 @@ public class СhainListDialog extends BaseDialog {
                 );
 
                 if (confirm == JOptionPane.YES_OPTION) {
-                    ((DefaultTableModel) rulesList.getModel()).removeRow(rulesList.getSelectedRow());
+                    pcs.firePropertyChange("DelChain",0,this);
 
-                    JOptionPane.showMessageDialog(
-                            this,
-                            "Цепочка '" + tableName + "' удалена",
-                            "Удаление",
-                            JOptionPane.INFORMATION_MESSAGE
-                    );
+//                    ((DefaultTableModel) rulesList.getModel()).removeRow(rulesList.getSelectedRow());
+//
+//                    JOptionPane.showMessageDialog(
+//                            this,
+//                            "Цепочка '" + tableName + "' удалена",
+//                            "Удаление",
+//                            JOptionPane.INFORMATION_MESSAGE
+//                    );
                 }
             } else {
                 JOptionPane.showMessageDialog(
@@ -130,7 +142,8 @@ public class СhainListDialog extends BaseDialog {
         rulesList.getSelectionModel().addListSelectionListener((e) -> {
             if (!e.getValueIsAdjusting()) {
                 int row = rulesList.getSelectedRow();
-                selectedTable.setText(rulesList.getValueAt(row, 0).toString());
+                selectedChain.setText(rulesList.getValueAt(row, 0).toString());
+                selectedChainTable=rulesList.getValueAt(row, 1).toString();
             }
         });
 
@@ -140,5 +153,13 @@ public class СhainListDialog extends BaseDialog {
             }
         });
 
+    }
+    @Override
+    public UserChoiceDataConsumer gatherData() {
+        model = ChainCriteriaModel.Builder()
+                .chain(selectedChain.getText())
+                .table(selectedChainTable)
+                .build();
+        return model;
     }
 }

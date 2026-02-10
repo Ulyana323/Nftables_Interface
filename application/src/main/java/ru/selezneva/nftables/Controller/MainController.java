@@ -14,6 +14,7 @@ import ru.selezneva.nftables.View.Panel.RuleBuildPanels.CommonCriteriaPanel;
 import ru.selezneva.nftables.View.Panel.RuleBuildPanels.SpecialCriteriaPanel;
 import ru.selezneva.nftables.View.Panel.RuleBuildPanels.TransportCriteriaPanel;
 import ru.selezneva.nftables.View.Panel.RuleBuildPanels.VerdictCriteriaPanel;
+import ru.selezneva.nftables.View.Dialog.СhainListDialog;
 
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
@@ -56,11 +57,17 @@ public class MainController implements PropertyChangeListener {
         Parser parseChains = new ChainsParser();
         this.chains = parseChains.parse();
     }
-    private void parseTableChains() throws IOException {
+
+    private void initTableChains() throws IOException {
         Parser parseChains = new ChainsParser();
-        this.filterChains = parseChains.parse("filter");
-        this.mangleChains = parseChains.parse("mangle");
-        this.natChains = parseChains.parse("nat");
+        filterChains = parseTableChain("filter");
+//        mangleChains = parseTableChain("mangle");
+//        natChains = parseTableChain("nat");
+    }
+
+    private List<IptableNode> parseTableChain(String table) throws IOException {
+        Parser parseChains = new ChainsParser();
+        return parseChains.parse(table);
     }
 
 
@@ -100,6 +107,11 @@ public class MainController implements PropertyChangeListener {
             chainOperation.doOperation(OperationType.ADD_CHAIN);
             return;
         }
+        if (evt.getPropertyName().equals("DelChain")) {
+            initChainOperation((СhainListDialog) evt.getNewValue());
+            chainOperation.doOperation(OperationType.DELETE_CHAIN);
+            return;
+        }
 
         if (evt.getPropertyName().equals("parse")) {
             try {
@@ -112,7 +124,7 @@ public class MainController implements PropertyChangeListener {
         }
         if (evt.getPropertyName().equals("parseTableChains")) {
             try {
-              parseTableChains();
+                initTableChains();
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }

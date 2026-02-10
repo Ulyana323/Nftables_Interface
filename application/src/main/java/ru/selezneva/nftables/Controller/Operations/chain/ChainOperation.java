@@ -34,6 +34,7 @@ public class ChainOperation implements DoOperation {
                 break;
             }
             case DELETE_CHAIN: {
+                commandResult=CommandBuilder.buildDeleteChain((ChainCriteriaWithParameter) criteria);
                 break;
             }
             case RENAME_CHAIN: {
@@ -43,8 +44,8 @@ public class ChainOperation implements DoOperation {
                 return;
         }
         int result = inputCommand();
-        if (result == 0) {
-            JOptionPane.showMessageDialog((ChainCreateDialog)supplier,
+        if (result == 0) {//todo тут разобраться с диалогом для какого диалога!!!!!!!!!!!!!!
+            JOptionPane.showMessageDialog(/*(ChainCreateDialog)supplier*/null,
                     "<html> <h3>Успешное создание цепочки!</h3> <br> <h4>Созданная команда:</h4> " + commandResult + " </br> </html>", "Результат создания правила",
                     JOptionPane.INFORMATION_MESSAGE);
         } else {
@@ -52,7 +53,7 @@ public class ChainOperation implements DoOperation {
             LinuxCommandExecutor.getInstance().getLastInputText().stream().forEach(x -> {
                 errorMessage.append(x).append(" ");
             });
-            JOptionPane.showMessageDialog((ChainCreateDialog)supplier,
+            JOptionPane.showMessageDialog(null,
                     "<html> <h3>Ошибка при создании цепочки!</h3> <br> <h4>Созданная команда:</h4> " + commandResult + " </br>" +
                             " <h4> Вывод ошибки: </h4> " + errorMessage, "Результат создания правила",
                     JOptionPane.ERROR_MESSAGE);

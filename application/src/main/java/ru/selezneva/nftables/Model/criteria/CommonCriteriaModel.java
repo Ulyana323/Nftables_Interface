@@ -92,7 +92,7 @@ public class CommonCriteriaModel implements UserChoiceDataConsumer {
         public  Builder fragments(boolean fragments) {
             this.fragments = fragments;
             if(fragments) {
-                this.criteria.addParameter(ParametersCommon.FRAGMENT, " ");
+                this.criteria.addParameter(ParametersCommon.FRAGMENT, "");
             }else{
                 this.criteria.addParameter(ParametersCommon.FRAGMENT, "не учитывать");
             }
