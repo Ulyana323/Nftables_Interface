@@ -2,7 +2,6 @@ package ru.selezneva.nftables.View.Dialog;
 
 import ru.selezneva.nftables.Controller.MainController;
 import ru.selezneva.nftables.Model.ChainListModel;
-import ru.selezneva.nftables.Model.Criteria;
 import ru.selezneva.nftables.Model.criteria.ChainCriteriaModel;
 import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataConsumer;
 import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataSupplier;
@@ -11,14 +10,11 @@ import ru.selezneva.nftables.View.Frame.Switcher;
 import javax.swing.*;
 import java.awt.*;
 import java.beans.PropertyChangeSupport;
+import java.io.IOException;
 
 public class СhainListDialog extends BaseDialog implements UserChoiceDataSupplier {
     public PropertyChangeSupport pcs = new PropertyChangeSupport(this);
-
     private final Switcher frameSwitcher = Switcher.get();
-
-    private final ChainListModel chainListModel = new ChainListModel();
-
     private ChainCriteriaModel model = ChainCriteriaModel.Builder().build();
 
     JButton delete = new JButton("Удалить");
@@ -44,7 +40,7 @@ public class СhainListDialog extends BaseDialog implements UserChoiceDataSuppli
     private JPanel сreateCenterPanel() {
 
         rulesList.setSelectionBackground(Color.GREEN);
-        rulesList.setModel(chainListModel);
+        rulesList.setModel(new ChainListModel());
         rulesList.getTableHeader().setReorderingAllowed(false);
 
         rulesList.getColumnModel().getColumn(0).setPreferredWidth(100); // Имя
@@ -118,16 +114,14 @@ public class СhainListDialog extends BaseDialog implements UserChoiceDataSuppli
                 );
 
                 if (confirm == JOptionPane.YES_OPTION) {
-                    pcs.firePropertyChange("DelChain",0,this);
+                    pcs.firePropertyChange("DelChain", 0, this);
 
-//                    ((DefaultTableModel) rulesList.getModel()).removeRow(rulesList.getSelectedRow());
-//
-//                    JOptionPane.showMessageDialog(
-//                            this,
-//                            "Цепочка '" + tableName + "' удалена",
-//                            "Удаление",
-//                            JOptionPane.INFORMATION_MESSAGE
-//                    );
+                    rulesList.clearSelection();
+                    selectedChain.setText("");
+                    selectedChainTable = "";
+
+                    rulesList.setModel(new ChainListModel());
+                    rulesList.repaint();
                 }
             } else {
                 JOptionPane.showMessageDialog(
@@ -142,8 +136,10 @@ public class СhainListDialog extends BaseDialog implements UserChoiceDataSuppli
         rulesList.getSelectionModel().addListSelectionListener((e) -> {
             if (!e.getValueIsAdjusting()) {
                 int row = rulesList.getSelectedRow();
-                selectedChain.setText(rulesList.getValueAt(row, 0).toString());
-                selectedChainTable=rulesList.getValueAt(row, 1).toString();
+                if (row != -1) {
+                    selectedChain.setText(rulesList.getValueAt(row, 0).toString());
+                    selectedChainTable = rulesList.getValueAt(row, 1).toString();
+                }
             }
         });
 
@@ -154,6 +150,7 @@ public class СhainListDialog extends BaseDialog implements UserChoiceDataSuppli
         });
 
     }
+
     @Override
     public UserChoiceDataConsumer gatherData() {
         model = ChainCriteriaModel.Builder()

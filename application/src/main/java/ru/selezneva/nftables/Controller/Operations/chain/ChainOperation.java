@@ -8,7 +8,6 @@ import ru.selezneva.nftables.Model.Criteria;
 import ru.selezneva.nftables.Model.criteria.criteriaWithParameter.ChainCriteriaWithParameter;
 import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataConsumer;
 import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataSupplier;
-import ru.selezneva.nftables.View.Dialog.ChainCreateDialog;
 
 import javax.swing.*;
 import java.io.IOException;
@@ -20,6 +19,8 @@ public class ChainOperation implements DoOperation {
     private Criteria criteria;
 
     private String commandResult;
+    private String titleResult;
+    private String titleErrorResult;
 
     public ChainOperation(UserChoiceDataSupplier supplier) {
         this.supplier = supplier;
@@ -31,10 +32,14 @@ public class ChainOperation implements DoOperation {
         switch (operationType) {
             case ADD_CHAIN: {
                 commandResult = CommandBuilder.buildNewChain((ChainCriteriaWithParameter) criteria);
+                titleResult = "Успешное создание цепочки!";
+                titleErrorResult = "Ошибка при создании цепочки!";
                 break;
             }
             case DELETE_CHAIN: {
-                commandResult=CommandBuilder.buildDeleteChain((ChainCriteriaWithParameter) criteria);
+                commandResult = CommandBuilder.buildDeleteChain((ChainCriteriaWithParameter) criteria);
+                titleResult = "Успешное удаление цепочки!";
+                titleErrorResult = "Ошибка при удалении цепочки!";
                 break;
             }
             case RENAME_CHAIN: {
@@ -44,9 +49,9 @@ public class ChainOperation implements DoOperation {
                 return;
         }
         int result = inputCommand();
-        if (result == 0) {//todo тут разобраться с диалогом для какого диалога!!!!!!!!!!!!!!
+        if (result == 0) {
             JOptionPane.showMessageDialog(/*(ChainCreateDialog)supplier*/null,
-                    "<html> <h3>Успешное создание цепочки!</h3> <br> <h4>Созданная команда:</h4> " + commandResult + " </br> </html>", "Результат создания правила",
+                    "<html> <h3>" + titleResult + "</h3> <br> <h4>Созданная команда:</h4> " + commandResult + " </br> </html>", "Результат",
                     JOptionPane.INFORMATION_MESSAGE);
         } else {
             StringBuilder errorMessage = new StringBuilder();
@@ -54,7 +59,7 @@ public class ChainOperation implements DoOperation {
                 errorMessage.append(x).append(" ");
             });
             JOptionPane.showMessageDialog(null,
-                    "<html> <h3>Ошибка при создании цепочки!</h3> <br> <h4>Созданная команда:</h4> " + commandResult + " </br>" +
+                    "<html> <h3>" + titleErrorResult + "</h3> <br> <h4>Созданная команда:</h4> " + commandResult + " </br>" +
                             " <h4> Вывод ошибки: </h4> " + errorMessage, "Результат создания правила",
                     JOptionPane.ERROR_MESSAGE);
         }

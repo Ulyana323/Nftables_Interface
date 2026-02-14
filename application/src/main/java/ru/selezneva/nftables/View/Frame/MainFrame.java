@@ -63,10 +63,11 @@ public class MainFrame extends BaseFrame implements PropertyChangeListener {
         tableCreateDialog = new TableCreateDialog(this);
 
         tableListDialog = new TableListDialog(this);
-      //  chainListDialog = new СhainListDialog(this);
+        //chainListDialog = new СhainListDialog(this);
         monitoringFrame = new MonitoringFrame();
 
 
+      //  frameSwitcher.addWhatToSwitch(chainCreateDialog, "newChain");
         panelSwitcher.addWhatToSwitch(showPanel, "show");
 
         frameSwitcher.addWhatToSwitch(authFrame, "auth");

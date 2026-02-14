@@ -1,9 +1,9 @@
 package ru.selezneva.nftables.Model;
 
 import ru.selezneva.nftables.Controller.MainController;
-import ru.selezneva.nftables.Controller.Operations.enums.TableName;
 
 import javax.swing.table.DefaultTableModel;
+import java.io.IOException;
 import java.util.Vector;
 
 public class ChainListModel extends DefaultTableModel {
@@ -14,17 +14,30 @@ public class ChainListModel extends DefaultTableModel {
 
     Vector<Vector<String>> dataVector = new Vector<>();
 
+
+    @Override
+    public void removeRow(int row) {
+        super.removeRow(row);
+    }
+
     public ChainListModel() {
         super();
         initChains();
-        super.setDataVector(dataVector,columnNames);
+        super.setDataVector(dataVector, columnNames);
     }
+
 
     private void initChains() {
         columnNames.add("Имя");
         columnNames.add("Таблица");
         columnNames.add("Политика");
         columnNames.add("Правил");
+
+        try {
+            MainController.get().initTableChains();
+        }catch (IOException e){
+            System.out.println("initChains in ChainListModel");
+        }
 
         for (IptableNode chain : MainController.get().getFilterChains()) {
             Chain c = (Chain) chain;

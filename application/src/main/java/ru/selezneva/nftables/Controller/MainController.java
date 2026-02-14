@@ -58,7 +58,7 @@ public class MainController implements PropertyChangeListener {
         this.chains = parseChains.parse();
     }
 
-    private void initTableChains() throws IOException {
+    public void initTableChains() throws IOException {
         Parser parseChains = new ChainsParser();
         filterChains = parseTableChain("filter");
 //        mangleChains = parseTableChain("mangle");
