@@ -8,7 +8,7 @@ import java.awt.*;
 public class GrayButton extends JButton implements DesignedComponent {
     public GrayButton(String name) {
         super(name);
-        setPreferredSize(new Dimension(110,35));
+        setPreferredSize(new Dimension((int) (super.getPreferredSize().width + (super.getPreferredSize().width * 0.4)), 30));
         setForeground(new Color(105, 105, 105));
         setBackground(Color.WHITE);
         setBorder(BorderFactory.createCompoundBorder(

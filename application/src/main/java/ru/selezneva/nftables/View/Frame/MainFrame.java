@@ -2,7 +2,7 @@ package ru.selezneva.nftables.View.Frame;
 
 import ru.selezneva.nftables.Controller.Auth.AuthorizeStatus;
 import ru.selezneva.nftables.Model.Root;
-import ru.selezneva.nftables.Controller.RuleCreateController;
+import ru.selezneva.nftables.Controller.MainController;
 import ru.selezneva.nftables.View.Dialog.*;
 import ru.selezneva.nftables.View.Panel.PanelSwitcher;
 import ru.selezneva.nftables.View.Panel.ShowPanel.ShowPanel;
@@ -21,16 +21,14 @@ public class MainFrame extends BaseFrame implements PropertyChangeListener {
     private final PanelSwitcher panelSwitcher = PanelSwitcher.get();
     private final Switcher frameSwitcher = Switcher.get();
 
-    private final RuleCreateController ruleCreateController= RuleCreateController.get();
+    private final MainController controller = MainController.get();
 
     JPanel showPanel = new ShowPanel();
     RuleBuilderDialog buildRulesDialog;
     JFrame authFrame;
-    JDialog tableCreateDialog;
     JDialog chainCreateDialog;
     JDialog expertModeDialog;
     JDialog chainListDialog;
-    JDialog tableListDialog;
 
     JFrame monitoringFrame;
 
@@ -58,33 +56,16 @@ public class MainFrame extends BaseFrame implements PropertyChangeListener {
 
         setLayout(new BorderLayout());
         expertModeDialog = new ExpertModeDialog(this);
-      //  buildRulesDialog = new RuleBuilderDialog(this);
         authFrame = new AuthorizationFrame();
-        tableCreateDialog = new TableCreateDialog(this);
-        chainCreateDialog = new ChainCreateDialog(this);
-        tableListDialog = new TableListDialog(this);
-        chainListDialog = new СhainListDialog(this);
         monitoringFrame = new MonitoringFrame();
 
 
         panelSwitcher.addWhatToSwitch(showPanel, "show");
-
         frameSwitcher.addWhatToSwitch(authFrame, "auth");
-        frameSwitcher.addWhatToSwitch(tableCreateDialog, "newTable");
-        frameSwitcher.addWhatToSwitch(chainCreateDialog, "newChain");
         frameSwitcher.addWhatToSwitch(expertModeDialog, "expert");
-        frameSwitcher.addWhatToSwitch(tableListDialog, "tableList");
-        frameSwitcher.addWhatToSwitch(chainListDialog, "chainList");
         frameSwitcher.addWhatToSwitch(monitoringFrame, "monitor");
+
         add(panelSwitcher, BorderLayout.CENTER);
-        //   frameSwitcher.switchIt("monitor");
-
-
-        //  frameSwitcher.switchIt("builder");
-        //   frameSwitcher.switchIt("expert");
-//        frameSwitcher.switchIt("newTable");
-//        frameSwitcher.switchIt("newChain");
-
 
         initListeners();
         setSize(new Dimension(700, 300));
@@ -111,11 +92,11 @@ public class MainFrame extends BaseFrame implements PropertyChangeListener {
 
     private JMenuBar createUpMenu() {
         JMenuBar jMenu = new JMenuBar();
-        JMenu filе = new JMenu("Файл");
+
         JMenuItem addRule = new JMenuItem("Создать");
         addRule.addActionListener((ActionEvent e) -> {
             if (e.getSource().equals(addRule)) {
-                pcs.firePropertyChange("newRuleAction",0,1);
+                pcs.firePropertyChange("parse",0,1);
                 initRuleBuilder();
                 pcs.firePropertyChange("allRulesCriteriaInit",0,buildRulesDialog.getTransportCriteriaPanel());
                 frameSwitcher.switchIt("builder");
@@ -129,15 +110,12 @@ public class MainFrame extends BaseFrame implements PropertyChangeListener {
                 frameSwitcher.switchIt("newTable");
             }
         });
-        JMenuItem editTable = new JMenuItem("Редактировать");
-        editTable.addActionListener((ActionEvent e) -> {
-            if (e.getSource().equals(editTable)) {
-                frameSwitcher.switchIt("tableList");
-            }
-        });
         JMenuItem addChain = new JMenuItem("Создать");
         addChain.addActionListener((ActionEvent e) -> {
             if (e.getSource().equals(addChain)) {
+                chainCreateDialog = new ChainCreateDialog(this);
+                frameSwitcher.addWhatToSwitch(chainCreateDialog, "newChain");
+                pcs.firePropertyChange("allChainCriteriaInit",0,chainCreateDialog);
                 frameSwitcher.switchIt("newChain");
             }
         });
@@ -157,19 +135,19 @@ public class MainFrame extends BaseFrame implements PropertyChangeListener {
         JMenuItem editChain = new JMenuItem("Редактировать");
         editChain.addActionListener((ActionEvent e) -> {
             if (e.getSource().equals(editChain)) {
+                pcs.firePropertyChange("parseTableChains",0,1);
+                chainListDialog = new СhainListDialog(this);
+                frameSwitcher.addWhatToSwitch(chainListDialog, "chainList");
                 frameSwitcher.switchIt("chainList");
             }
         });
         JMenu rules = new JMenu("Правила");
-        JMenu tables = new JMenu("Таблицы");
         JMenu chains = new JMenu("Цепочки");
         JMenu expert = new JMenu("Эксперт");
         JMenu config = new JMenu("Настройки");
         JMenu help = new JMenu("Мониторинг");
 
-        jMenu.add(filе);
         jMenu.add(rules);
-        jMenu.add(tables);
         jMenu.add(chains);
         jMenu.add(expert);
         jMenu.add(config);
@@ -178,9 +156,6 @@ public class MainFrame extends BaseFrame implements PropertyChangeListener {
         rules.add(addRule);
         rules.add(deleteRule);
         rules.add(editRule);
-
-        tables.add(addTable);
-        tables.add(editTable);
 
         chains.add(addChain);
         chains.add(editChain);
@@ -222,6 +197,6 @@ public class MainFrame extends BaseFrame implements PropertyChangeListener {
     private void initListeners(){
         Root root = Root.get();
         root.addPropertyChangeListener(this);
-        addPropertyChangeListener(ruleCreateController);
+        addPropertyChangeListener(controller);
     }
 }

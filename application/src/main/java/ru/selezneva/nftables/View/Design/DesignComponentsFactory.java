@@ -20,5 +20,11 @@ public class DesignComponentsFactory {
         }
     }
 
+    public static JFormattedTextField createDesignedTextField(String text, boolean isText) {
+        if (isText) {
+            return new LoweredGrayTextField(text);
+        } else return new LoweredGrayTextField();
+    }
+
     // public abstract JComponent createDesignedComponent(DesignedComponent);
 }

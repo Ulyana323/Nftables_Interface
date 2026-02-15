@@ -2,14 +2,16 @@ package ru.selezneva.nftables.Controller.Operations.addRule;
 
 import ru.selezneva.nftables.Controller.DoOperation;
 import ru.selezneva.nftables.Controller.LinuxCommandExecutor;
+import ru.selezneva.nftables.Controller.Operations.CommandBuilder;
+import ru.selezneva.nftables.Controller.Operations.enums.OperationType;
 import ru.selezneva.nftables.Model.Criteria;
 import ru.selezneva.nftables.Model.ModelString;
 import ru.selezneva.nftables.Model.criteria.criteriaWithParameter.CommonCriteriaParameter;
 import ru.selezneva.nftables.Model.criteria.criteriaWithParameter.SpecialCriteriaParameter;
 import ru.selezneva.nftables.Model.criteria.criteriaWithParameter.TransportCriteriaParameter;
 import ru.selezneva.nftables.Model.criteria.criteriaWithParameter.VerdictCriteriaParameter;
-import ru.selezneva.nftables.Model.criteria.interfaces.NewRuleDataConsumer;
-import ru.selezneva.nftables.Model.criteria.interfaces.NewRuleDataSupplier;
+import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataConsumer;
+import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataSupplier;
 import ru.selezneva.nftables.View.Dialog.ConfirmNewRuleDialog;
 
 import javax.swing.*;
@@ -20,18 +22,18 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class AddRuleOperation implements DoOperation {
-    private List<NewRuleDataConsumer> consumers = new LinkedList<>();
-    private final List<NewRuleDataSupplier> suppliers = new LinkedList<>();
+    private List<UserChoiceDataConsumer> consumers = new LinkedList<>();
+    private final List<UserChoiceDataSupplier> suppliers = new LinkedList<>();
     private List<Criteria> criterias = new LinkedList<>();
 
     private String commandResult;
 
-    public AddRuleOperation(NewRuleDataSupplier... newRuleDataSuppliers) {
+    public AddRuleOperation(UserChoiceDataSupplier... newRuleDataSuppliers) {
         this.suppliers.addAll(Arrays.asList(newRuleDataSuppliers));
     }
 
     @Override
-    public void doOperation() {
+    public void doOperation(OperationType operationType) {
         analyzeDataAndMakeConfirm();
         CommonCriteriaParameter common = (CommonCriteriaParameter) criterias.stream().filter(x -> x.toString().equals((ModelString.COMMON.toString()))).collect(Collectors.toList()).get(0);
         TransportCriteriaParameter transport = (TransportCriteriaParameter) criterias.stream().filter(x -> x.toString().equals(ModelString.TRANSPORT.toString())).collect(Collectors.toList()).get(0);
@@ -72,10 +74,10 @@ public class AddRuleOperation implements DoOperation {
     }
 
     private void analyzeDataAndMakeConfirm() {
-        for (NewRuleDataSupplier supplier : suppliers) {
-            this.consumers.add(supplier.gatherDataOfNewRule());
+        for (UserChoiceDataSupplier supplier : suppliers) {
+            this.consumers.add(supplier.gatherData());
         }
-        for (NewRuleDataConsumer consumer : consumers) {
+        for (UserChoiceDataConsumer consumer : consumers) {
             this.criterias.add(consumer.createCriteria());
         }
     }

@@ -2,14 +2,14 @@ package ru.selezneva.nftables.View.Panel.RuleBuildPanels;
 
 import com.google.common.collect.ImmutableList;
 import lombok.Getter;
+import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataConsumer;
+import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataSupplier;
 import ru.selezneva.nftables.View.Design.DesignComponentsFactory;
 import ru.selezneva.nftables.View.Design.enums.ButtonTypes;
 import ru.selezneva.nftables.Model.Chain;
 import ru.selezneva.nftables.Model.criteria.CommonCriteriaModel;
 import ru.selezneva.nftables.Model.criteria.VerdictCriteriaModel;
-import ru.selezneva.nftables.Model.criteria.interfaces.NewRuleDataConsumer;
-import ru.selezneva.nftables.Model.criteria.interfaces.NewRuleDataSupplier;
-import ru.selezneva.nftables.Controller.RuleCreateController;
+import ru.selezneva.nftables.Controller.MainController;
 import ru.selezneva.nftables.View.Panel.BasePanel;
 import ru.selezneva.nftables.View.utill.PanelUtill;
 
@@ -23,7 +23,7 @@ import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 
-public class VerdictCriteriaPanel extends BasePanel implements NewRuleDataSupplier {
+public class VerdictCriteriaPanel extends BasePanel implements UserChoiceDataSupplier {
 
     public PropertyChangeSupport pcs = new PropertyChangeSupport(this);
 
@@ -168,7 +168,7 @@ public class VerdictCriteriaPanel extends BasePanel implements NewRuleDataSuppli
 
         row++;
         add(next, new GridBagConstraints(3, row, 1, 1, 1.0, 0.0,
-                GridBagConstraints.EAST, GridBagConstraints.NONE, new Insets(10, 1, 10, 5), next.getWidth()+35, 0));
+                GridBagConstraints.EAST, GridBagConstraints.NONE, new Insets(10, 1, 10, 5), 0, 0));
 
         setBorder(BorderFactory.createLoweredBevelBorder());
     }
@@ -179,7 +179,7 @@ public class VerdictCriteriaPanel extends BasePanel implements NewRuleDataSuppli
         PanelUtill.initCheckBoxlistener(toChainCheckBox, Collections.singletonList(chain));
         PanelUtill.initRadioButtonlistener(logRudioButton, ImmutableList.of(logLevelCheckBox,logPrefxCheckBox));
         PanelUtill.initRadioButtonlistener(jumpRudioButton, ImmutableList.of(toChainCheckBox, chain));
-        addPropertyChangeListener(RuleCreateController.get());
+        addPropertyChangeListener(MainController.get());
         jumpRudioButton.addActionListener(e->{
             if(jumpRudioButton.isSelected()){
                 logLevelCheckBox.setSelected(false);
@@ -220,7 +220,7 @@ public class VerdictCriteriaPanel extends BasePanel implements NewRuleDataSuppli
     }
 
     @Override
-    public NewRuleDataConsumer gatherDataOfNewRule() {
+    public UserChoiceDataConsumer gatherData() {
         this.model = VerdictCriteriaModel.Builder()
                .toChain((String) PanelUtill.getSelectedCriteriaComboBoxValue(toChainCheckBox, chain))
                 .log_prefix(PanelUtill.getSelectedCriteriaFieldValue(logPrefxCheckBox,prefixField))

@@ -27,8 +27,6 @@ public class CommonCriteriaParameter extends Criteria implements IptableNode {
     public String toString() {
         return ModelString.COMMON.toString();
     }
-
-
     @Override
     public String render() {
         return null;

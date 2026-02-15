@@ -3,6 +3,7 @@ package ru.selezneva.nftables.View.Panel.AuthPanel;
 import ru.selezneva.nftables.Controller.Auth.AuthorizeService;
 import ru.selezneva.nftables.View.Design.DesignComponentsFactory;
 import ru.selezneva.nftables.View.Design.enums.ButtonTypes;
+import ru.selezneva.nftables.View.Design.enums.Colors;
 import ru.selezneva.nftables.View.Design.enums.Fonts;
 import ru.selezneva.nftables.Model.Root;
 import ru.selezneva.nftables.View.Panel.BasePanel;
@@ -28,31 +29,35 @@ public class AuthorizationPanel extends BasePanel {
     }
 
     private void initUI() {
-        setLayout(new BorderLayout());
-        setBackground(new Color(245, 245, 245));
 
-        // Контейнер с отступами
+        setBackground(Colors.DIALOG_BACKGROUND.getColor());
+
+        JPanel mainPanel = new JPanel(new BorderLayout());
+        mainPanel.setBorder(new EmptyBorder(40, 40, 40, 40));
+        mainPanel.setBackground(Colors.DIALOG_BACKGROUND.getColor());
+
         JPanel mainContainer = new JPanel(new BorderLayout());
-        mainContainer.setBackground(new Color(245, 245, 245));
-        mainContainer.setBorder(new EmptyBorder(40, 40, 40, 40));
+        mainContainer.setBorder(BorderFactory.createLoweredBevelBorder());
+        mainContainer.setBackground(Colors.FIELD_FOR_INPUT.getColor());
 
-        // Панель формы
+
         JPanel formPanel = createFormPanel();
 
-        // Заголовок
         JPanel headerPanel = createHeaderPanel();
 
         mainContainer.add(headerPanel, BorderLayout.NORTH);
         mainContainer.add(formPanel, BorderLayout.CENTER);
 
-        add(mainContainer, BorderLayout.CENTER);
+        mainPanel.add(mainContainer,BorderLayout.CENTER);
+
+        add(mainPanel);
     }
 
     private JPanel createHeaderPanel() {
         JPanel headerPanel = new JPanel();
         headerPanel.setLayout(new BoxLayout(headerPanel, BoxLayout.Y_AXIS));
-        headerPanel.setBackground(new Color(245, 245, 245));
-        headerPanel.setBorder(new EmptyBorder(0, 0, 30, 0));
+        headerPanel.setBackground(Colors.FIELD_FOR_INPUT.getColor());
+        headerPanel.setBorder(new EmptyBorder(20, 10, 30, 10));
 
         titleLabel.setFont(Fonts.H1_LABEL.getFont());
         titleLabel.setForeground(Color.BLACK);
@@ -71,14 +76,12 @@ public class AuthorizationPanel extends BasePanel {
     private JPanel createFormPanel() {
         JPanel formPanel = new JPanel();
         formPanel.setLayout(new BoxLayout(formPanel, BoxLayout.Y_AXIS));
-        formPanel.setBackground(Color.WHITE);
-        formPanel.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(new Color(220, 220, 220), 1),
-                BorderFactory.createEmptyBorder(30, 30, 30, 30)
-        ));
+        formPanel.setBackground(Colors.FIELD_FOR_INPUT.getColor());
+        formPanel.setBorder(new EmptyBorder(0, 10, 20, 10));
+
 
         JPanel passwordPanel = new JPanel(new GridBagLayout());
-        passwordPanel.setBackground(Color.WHITE);
+        passwordPanel.setBackground(Colors.FIELD_FOR_INPUT.getColor());
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.insets = new Insets(5, 5, 5, 5);
         gbc.fill = GridBagConstraints.HORIZONTAL;
@@ -94,7 +97,8 @@ public class AuthorizationPanel extends BasePanel {
                 BorderFactory.createLineBorder(new Color(200, 200, 200), 1),
                 BorderFactory.createEmptyBorder(10, 10, 10, 10)
         ));
-        passwordField.setBackground(new Color(250, 250, 250));
+        passwordField.setBackground(Color.LIGHT_GRAY);
+        passwordField.setBorder(BorderFactory.createLoweredBevelBorder());
         passwordField.setEchoChar('•');
 
         gbc.gridx = 1;
@@ -114,7 +118,7 @@ public class AuthorizationPanel extends BasePanel {
 
     private JPanel createButtonPanel() {
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 20, 0));
-        buttonPanel.setBackground(Color.WHITE);
+        buttonPanel.setBackground(Colors.FIELD_FOR_INPUT.getColor());
         buttonPanel.setBorder(new EmptyBorder(10, 0, 0, 0));
 
         buttonPanel.add(exitButton);

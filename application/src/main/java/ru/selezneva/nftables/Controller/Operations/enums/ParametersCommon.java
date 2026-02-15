@@ -3,6 +3,7 @@ package ru.selezneva.nftables.Controller.Operations.enums;
 public enum ParametersCommon {
     PROTOCOL(" -P "),
     CHAIN(" -A "),
+    POLICY(" --policy "),
 
     TABLE(" -t "),
     SOURCE_IP(" --src "),

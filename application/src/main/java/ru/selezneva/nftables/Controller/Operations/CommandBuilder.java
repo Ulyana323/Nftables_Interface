@@ -1,13 +1,10 @@
-package ru.selezneva.nftables.Controller.Operations.addRule;
+package ru.selezneva.nftables.Controller.Operations;
 
 import ru.selezneva.nftables.Controller.Operations.enums.ParametersCommon;
 import ru.selezneva.nftables.Controller.Operations.enums.ParametersSpecial;
 import ru.selezneva.nftables.Controller.Operations.enums.ParametersTransportProtocol;
 import ru.selezneva.nftables.Controller.Operations.enums.ParametersVerdict;
-import ru.selezneva.nftables.Model.criteria.criteriaWithParameter.CommonCriteriaParameter;
-import ru.selezneva.nftables.Model.criteria.criteriaWithParameter.SpecialCriteriaParameter;
-import ru.selezneva.nftables.Model.criteria.criteriaWithParameter.TransportCriteriaParameter;
-import ru.selezneva.nftables.Model.criteria.criteriaWithParameter.VerdictCriteriaParameter;
+import ru.selezneva.nftables.Model.criteria.criteriaWithParameter.*;
 
 import java.util.Arrays;
 import java.util.EnumMap;
@@ -54,6 +51,30 @@ public class CommandBuilder {
         }
         System.out.println(String.valueOf(endRuleDefinition));
         return String.valueOf(endRuleDefinition);
+    }
+
+    public static String buildNewChain(ChainCriteriaWithParameter criteria) {
+        EnumMap<ParametersCommon, String> parameters = criteria.getParamerers();
+
+        StringBuilder endRuleDefinition = new StringBuilder();
+        endRuleDefinition.append("iptables -t ");
+        endRuleDefinition.append(parameters.get(ParametersCommon.TABLE));
+        endRuleDefinition.append(" -N ");
+        endRuleDefinition.append(parameters.get(ParametersCommon.CHAIN));
+
+        return String.valueOf(endRuleDefinition);
+
+    }
+
+    public static String buildDeleteChain(ChainCriteriaWithParameter criteria) {
+        EnumMap<ParametersCommon, String> parameters = criteria.getParamerers();
+
+        StringBuilder endRuleDefinition = new StringBuilder();
+        endRuleDefinition.append("iptables -X ");
+        endRuleDefinition.append(parameters.get(ParametersCommon.CHAIN));
+
+        return String.valueOf(endRuleDefinition);
+
     }
 }
 

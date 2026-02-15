@@ -1,0 +1,24 @@
+package ru.selezneva.nftables.Model.criteria.criteriaWithParameter;
+
+import ru.selezneva.nftables.Controller.Operations.enums.ParametersCommon;
+import ru.selezneva.nftables.Model.Criteria;
+import ru.selezneva.nftables.Model.Rule;
+
+import java.util.EnumMap;
+
+public class ChainCriteriaWithParameter extends Criteria {
+
+    public ChainCriteriaWithParameter(Rule owner){
+        super(owner);
+        this.paramerers= new EnumMap<>(ParametersCommon.class);
+    }
+
+    @Override
+    public void addParameter(Enum criteria, String value) {
+        try {
+            this.paramerers.put(criteria, value);
+        }catch (NullPointerException e){
+            System.out.println("ChainAddParamFail");
+        }
+    }
+}

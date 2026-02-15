@@ -10,7 +10,7 @@ public class RedButton extends JButton implements DesignedComponent {
 
     public RedButton(String name) {
         super(name);
-        setPreferredSize(new Dimension(110,35));
+        setPreferredSize(new Dimension((int) (super.getPreferredSize().width + (super.getPreferredSize().width * 0.4)), 30));
         setForeground(Colors.EXTI_BUTTON_NOT_PRESSED.getColor());
         setBackground(Color.WHITE);
         setBorder(BorderFactory.createCompoundBorder(

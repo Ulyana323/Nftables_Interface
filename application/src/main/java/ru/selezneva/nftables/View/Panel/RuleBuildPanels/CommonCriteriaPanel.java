@@ -5,12 +5,14 @@ import ru.selezneva.nftables.Model.Chain;
 import ru.selezneva.nftables.Model.Interface;
 import ru.selezneva.nftables.Model.Root;
 import ru.selezneva.nftables.Model.criteria.CommonCriteriaModel;
-import ru.selezneva.nftables.Model.criteria.interfaces.NewRuleDataConsumer;
-import ru.selezneva.nftables.Model.criteria.interfaces.NewRuleDataSupplier;
+import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataConsumer;
+import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataSupplier;
+import ru.selezneva.nftables.View.Design.enums.Colors;
 import ru.selezneva.nftables.View.Panel.BasePanel;
 import ru.selezneva.nftables.View.utill.PanelUtill;
 
 import javax.swing.*;
+import javax.swing.border.BevelBorder;
 import javax.swing.text.MaskFormatter;
 import java.awt.*;
 import java.io.IOException;
@@ -19,11 +21,11 @@ import java.util.Collections;
 
 import static ru.selezneva.nftables.View.utill.PanelUtill.initCheckBoxlistener;
 
-public class CommonCriteriaPanel extends BasePanel implements NewRuleDataSupplier {
+public class CommonCriteriaPanel extends BasePanel implements UserChoiceDataSupplier {
     @Getter
     private CommonCriteriaModel criteriaModel = CommonCriteriaModel.Builder().build();
     Root root = Root.get();
-    private String[] tables = {"filter", "nat", "mangle"};
+    private String[] tables = {"FILTER", "NAT", "MANGLE"};
     JComboBox<String> table = new JComboBox<>(tables);
     JComboBox<String> chain;
     JTextField sIP = new JFormattedTextField(new MaskFormatter("###.###.#.#"));
@@ -47,7 +49,7 @@ public class CommonCriteriaPanel extends BasePanel implements NewRuleDataSupplie
         initListeners();
     }
 
-    private void initChains() throws IOException {
+    private void initChains() {
         String[] chains = new String[criteriaModel.getChains().size()];
         for (int i = 0; i < chains.length; i++) {
             Chain curChain = (Chain) criteriaModel.getChains().get(i);
@@ -130,13 +132,13 @@ public class CommonCriteriaPanel extends BasePanel implements NewRuleDataSupplie
     }
 
     @Override
-    public NewRuleDataConsumer gatherDataOfNewRule() {
+    public UserChoiceDataConsumer gatherData() {
         this.criteriaModel = CommonCriteriaModel.Builder().sourceIP(PanelUtill.getSelectedCriteriaFieldValue(sourceIP, sIP))
                 .destIP(PanelUtill.getSelectedCriteriaFieldValue(destIPCheckbox, dIP))
                 .fromInterface((String) PanelUtill.getSelectedCriteriaComboBoxValue(interfaceInCheckbox, interfceIn))
                 .toInterface((String) PanelUtill.getSelectedCriteriaComboBoxValue(interfaceOutCheckbox, interfaceOut))
                 .fragments(fragmentsCheckbox.isSelected())
-                .table(table.getSelectedItem().toString())
+                .table(table.getSelectedItem().toString().toLowerCase())
                 .chain(chain.getSelectedItem().toString())
                 .build();
         return this.criteriaModel;
