@@ -10,17 +10,18 @@ import ru.selezneva.nftables.Controller.Parsing.Parser;
 import ru.selezneva.nftables.Model.IptableNode;
 import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataSupplier;
 import ru.selezneva.nftables.View.Dialog.ChainCreateDialog;
+import ru.selezneva.nftables.View.Dialog.СhainListDialog;
 import ru.selezneva.nftables.View.Panel.RuleBuildPanels.CommonCriteriaPanel;
 import ru.selezneva.nftables.View.Panel.RuleBuildPanels.SpecialCriteriaPanel;
 import ru.selezneva.nftables.View.Panel.RuleBuildPanels.TransportCriteriaPanel;
 import ru.selezneva.nftables.View.Panel.RuleBuildPanels.VerdictCriteriaPanel;
-import ru.selezneva.nftables.View.Dialog.СhainListDialog;
 
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 import java.io.IOException;
 import java.util.List;
+import java.util.concurrent.*;
 
 @Getter
 public class MainController implements PropertyChangeListener {
@@ -58,11 +59,18 @@ public class MainController implements PropertyChangeListener {
         this.chains = parseChains.parse();
     }
 
-    public void initTableChains() throws IOException {
-        Parser parseChains = new ChainsParser();
-        filterChains = parseTableChain("filter");
-//        mangleChains = parseTableChain("mangle");
-//        natChains = parseTableChain("nat");
+    public void initTableChains() throws IOException, ExecutionException, InterruptedException {
+        ExecutorService executor = Executors.newFixedThreadPool(3);
+
+        Future<List<IptableNode>> filterFuture = executor.submit(() -> parseTableChain("filter"));
+        Future<List<IptableNode>> mangleFuture = executor.submit(() -> parseTableChain("mangle"));
+        Future<List<IptableNode>> natFuture = executor.submit(() -> parseTableChain("nat"));
+
+        filterChains = filterFuture.get();
+        mangleChains = mangleFuture.get();
+        natChains = natFuture.get();
+
+        executor.shutdown();
     }
 
     private List<IptableNode> parseTableChain(String table) throws IOException {
@@ -125,7 +133,7 @@ public class MainController implements PropertyChangeListener {
         if (evt.getPropertyName().equals("parseTableChains")) {
             try {
                 initTableChains();
-            } catch (IOException e) {
+            } catch (IOException | ExecutionException | InterruptedException e) {
                 throw new RuntimeException(e);
             }
             return;

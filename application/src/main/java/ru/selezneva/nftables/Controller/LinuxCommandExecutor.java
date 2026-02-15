@@ -37,34 +37,6 @@ public class LinuxCommandExecutor implements CommandExecutor{
         return executeSudoCommand(command);
     }
 
-//    public void executeCommand(String... command) throws IOException {
-//        if (sudoPassword != null) {
-//            authAsRoot(sudoPassword);
-//        }
-//        ProcessBuilder builder = new ProcessBuilder(command);
-//        builder.redirectErrorStream(true);
-//        Process process = builder.start();
-//
-//        StreamGobber streamGobber = new StreamGobber(process.getInputStream(), System.out::println);
-//        Future<?> future = executor.submit(streamGobber);
-//
-//        try {
-//            int exitCode = process.waitFor();
-//            future.get(10, TimeUnit.SECONDS);
-//            System.out.println("Код завершения: " + exitCode);
-//        } catch (InterruptedException e) {
-//            Thread.currentThread().interrupt();
-//            future.cancel(true);
-//            throw new RuntimeException("Выполнение команды прервано", e);
-//        } catch (ExecutionException e) {
-//            throw new RuntimeException("Ошибка при чтении вывода процесса", e);
-//        } catch (TimeoutException e) {
-//            future.cancel(true);
-//            throw new RuntimeException(
-//                    "Чтение вывода заняло слишком много времени", e);
-//        }
-//    }
-
     private int executeSudoCommand(String... command) throws IOException {
         boolean isWindows = System.getProperty("os.name")
                 .toLowerCase().startsWith("windows");

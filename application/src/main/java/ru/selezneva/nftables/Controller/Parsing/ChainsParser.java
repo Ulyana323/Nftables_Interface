@@ -58,9 +58,6 @@ public class ChainsParser implements Parser {
                 }
             }
             System.out.println(sb);
-//            for (IptableNode chain : chains) {
-//                System.out.println(chain.render());
-//            }
 
         } catch (IOException e) {
             throw new RuntimeException(e.getMessage());

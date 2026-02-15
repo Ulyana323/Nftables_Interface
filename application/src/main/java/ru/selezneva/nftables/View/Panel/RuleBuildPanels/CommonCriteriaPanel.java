@@ -7,10 +7,12 @@ import ru.selezneva.nftables.Model.Root;
 import ru.selezneva.nftables.Model.criteria.CommonCriteriaModel;
 import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataConsumer;
 import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataSupplier;
+import ru.selezneva.nftables.View.Design.enums.Colors;
 import ru.selezneva.nftables.View.Panel.BasePanel;
 import ru.selezneva.nftables.View.utill.PanelUtill;
 
 import javax.swing.*;
+import javax.swing.border.BevelBorder;
 import javax.swing.text.MaskFormatter;
 import java.awt.*;
 import java.io.IOException;
@@ -47,7 +49,7 @@ public class CommonCriteriaPanel extends BasePanel implements UserChoiceDataSupp
         initListeners();
     }
 
-    private void initChains() throws IOException {
+    private void initChains() {
         String[] chains = new String[criteriaModel.getChains().size()];
         for (int i = 0; i < chains.length; i++) {
             Chain curChain = (Chain) criteriaModel.getChains().get(i);

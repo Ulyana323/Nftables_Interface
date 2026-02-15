@@ -9,7 +9,7 @@ import java.awt.*;
 public class GreenButton extends JButton implements DesignedComponent {
     public GreenButton(String name) {
         super(name);
-        setPreferredSize(new Dimension(110,35));
+        setPreferredSize(new Dimension((int) (super.getPreferredSize().width + (super.getPreferredSize().width * 0.4)), 30));
         setForeground(Colors.ACCEPT_BUTTON_NOT_PRESSED.getColor());
         setBackground(Color.WHITE);
         setBorder(BorderFactory.createCompoundBorder(

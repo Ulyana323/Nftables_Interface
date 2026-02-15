@@ -69,9 +69,8 @@ public class ConfirmNewRuleDialog extends BaseDialog {
         main.setLayout(new GridBagLayout());
         JPanel buttonPanel = new JPanel();
         buttonPanel.setBackground(Colors.FIELD_FOR_INPUT.getColor());
-        buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.X_AXIS));
+        buttonPanel.setLayout(new FlowLayout());
         buttonPanel.add(no);
-        buttonPanel.add(Box.createRigidArea(new Dimension(20, 0)));
         buttonPanel.add(yes);
 
         JPanel left = new JPanel();
@@ -96,8 +95,8 @@ public class ConfirmNewRuleDialog extends BaseDialog {
         main.add(VerdictCriteriaResults(), new GridBagConstraints(1, 1, 1, 1, 1.0, 0.0,
                 GridBagConstraints.BASELINE, GridBagConstraints.HORIZONTAL, new Insets(0, 5, 3, 5), 0, 0));
 
-        main.add(buttonPanel, new GridBagConstraints(0, 2, 3, 1, 0.0, 0.0,
-                GridBagConstraints.EAST, GridBagConstraints.NONE, new Insets(3, 5, 3, 5), 30, 0));
+        main.add(buttonPanel, new GridBagConstraints(0, 2, 3, 1, 1.0, 0.0,
+                GridBagConstraints.EAST, GridBagConstraints.NONE, new Insets(3, 5, 3, 5), 0, 0));
 
 
         this.getContentPane().add(main);

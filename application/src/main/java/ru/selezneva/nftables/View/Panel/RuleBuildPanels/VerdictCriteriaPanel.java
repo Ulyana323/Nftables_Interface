@@ -168,7 +168,7 @@ public class VerdictCriteriaPanel extends BasePanel implements UserChoiceDataSup
 
         row++;
         add(next, new GridBagConstraints(3, row, 1, 1, 1.0, 0.0,
-                GridBagConstraints.EAST, GridBagConstraints.NONE, new Insets(10, 1, 10, 5), next.getWidth()+35, 0));
+                GridBagConstraints.EAST, GridBagConstraints.NONE, new Insets(10, 1, 10, 5), 0, 0));
 
         setBorder(BorderFactory.createLoweredBevelBorder());
     }

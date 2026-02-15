@@ -52,6 +52,7 @@ public class ExpertModeDialog extends BaseDialog {
         console.setLineWrap(true);
         console.setWrapStyleWord(true);
         console.setBackground(Colors.FIELD_FOR_INPUT.getColor());
+        console.setBorder(BorderFactory.createLoweredBevelBorder());
 
         console.setFont(consoleFont);
 

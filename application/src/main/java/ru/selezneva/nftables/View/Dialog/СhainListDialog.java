@@ -5,6 +5,9 @@ import ru.selezneva.nftables.Model.ChainListModel;
 import ru.selezneva.nftables.Model.criteria.ChainCriteriaModel;
 import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataConsumer;
 import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataSupplier;
+import ru.selezneva.nftables.View.Design.DesignComponentsFactory;
+import ru.selezneva.nftables.View.Design.enums.ButtonTypes;
+import ru.selezneva.nftables.View.Design.enums.Colors;
 import ru.selezneva.nftables.View.Frame.Switcher;
 
 import javax.swing.*;
@@ -17,10 +20,10 @@ public class СhainListDialog extends BaseDialog implements UserChoiceDataSuppli
     private final Switcher frameSwitcher = Switcher.get();
     private ChainCriteriaModel model = ChainCriteriaModel.Builder().build();
 
-    JButton delete = new JButton("Удалить");
-    JButton exit = new JButton("Назад");
+    JButton delete = DesignComponentsFactory.createDesignedButton("Удалить", ButtonTypes.DEFAULT);
+    JButton exit = DesignComponentsFactory.createDesignedButton("Назад", ButtonTypes.EXIT);
     JTextField selectedChain = new JTextField(15);
-    JButton create = new JButton("Новая цепочка");
+    JButton create = DesignComponentsFactory.createDesignedButton("Новая цепочка", ButtonTypes.ENTER);
 
     private String selectedChainTable;
 
@@ -30,10 +33,14 @@ public class СhainListDialog extends BaseDialog implements UserChoiceDataSuppli
         super("управление цепочками", owner);
         setSize(600, 400);
 
+        initLayout();
+        initListeners();
+    }
+
+    private void initLayout(){
         getContentPane().add(createNorthPanel(), BorderLayout.NORTH);
         getContentPane().add(сreateCenterPanel(), BorderLayout.CENTER);
         getContentPane().add(сreateBottomPanel(), BorderLayout.SOUTH);
-        initListeners();
     }
 
 
@@ -52,15 +59,24 @@ public class СhainListDialog extends BaseDialog implements UserChoiceDataSuppli
         center.setLayout(new BorderLayout());
         JScrollPane scroll = new JScrollPane(rulesList);
         center.add(scroll);
+        center.setBorder(BorderFactory.createLoweredBevelBorder());
 
         return center;
     }
 
     private JPanel сreateBottomPanel() {
         JPanel bottom = new JPanel();
-        bottom.add(create);
-        bottom.add(exit);
+        bottom.setLayout(new GridBagLayout());
+        JPanel panel= new JPanel();
+        panel.setBackground(Colors.FIELD_FOR_INPUT.getColor());
+        bottom.add(panel, new GridBagConstraints(0, 0, 1, 1, 1.0, 0.0,
+                GridBagConstraints.EAST, GridBagConstraints.HORIZONTAL, new Insets(3, 0, 3, 3), 60, 0));
+        bottom.add(create, new GridBagConstraints(1, 0, 1, 1, 0.0, 0.0,
+                GridBagConstraints.EAST, GridBagConstraints.NONE, new Insets(3, 0, 3, 3), 0, 0));
+        bottom.add(exit, new GridBagConstraints(2, 0, 1, 1, 0.0, 0.0,
+                GridBagConstraints.EAST, GridBagConstraints.NONE, new Insets(3, 0, 3, 3), 0, 0));
 
+        bottom.setBackground(Colors.FIELD_FOR_INPUT.getColor());
         return bottom;
     }
 
@@ -70,22 +86,26 @@ public class СhainListDialog extends BaseDialog implements UserChoiceDataSuppli
         JPanel north = new JPanel();
         north.setLayout(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
-        gbc.fill = GridBagConstraints.BOTH;
-        gbc.insets = new Insets(10, 5, 5, 10);
-        gbc.gridx = 0;
-        gbc.gridy = 0;
-        north.add(new JLabel("Цепочка: "), gbc);
-        gbc.gridx = 1;
-        gbc.gridwidth = 2;
-        north.add(selectedChain, gbc);
-        gbc.gridx = 3;
-        gbc.gridwidth = 5;
-        gbc.weightx = 1.0;
-        north.add(new JPanel(), gbc);
-        gbc.gridx = 8;
-        gbc.gridwidth = 1;
-        gbc.weightx = 0.0;
-        north.add(delete, gbc);
+        JLabel label =  new JLabel("Цепочка: ");
+        label.setBackground(Colors.FIELD_FOR_INPUT.getColor());
+
+        JPanel panel= new JPanel();
+        panel.add(label);
+        panel.add(selectedChain);
+        selectedChain.setBackground(Color.LIGHT_GRAY);
+        selectedChain.setBorder(BorderFactory.createLoweredBevelBorder());
+
+        panel.setBackground(Colors.FIELD_FOR_INPUT.getColor());
+       north.add(panel, new GridBagConstraints(0, 0, 1, 1, 1.0, 0.0,
+                GridBagConstraints.WEST, GridBagConstraints.NONE, new Insets(3, 1, 3, 1), 0, 0));
+
+        JPanel buttonPanel = new JPanel();
+        buttonPanel.add(delete);
+        buttonPanel.setBackground(Colors.FIELD_FOR_INPUT.getColor());
+        north.add(buttonPanel, new GridBagConstraints(3, 0, 1, 1, 0.0, 0.0,
+                GridBagConstraints.EAST, GridBagConstraints.HORIZONTAL, new Insets(3, 1, 3, 1), 0, 0));
+
+        north.setBackground(Colors.FIELD_FOR_INPUT.getColor());
 
         return north;
     }
