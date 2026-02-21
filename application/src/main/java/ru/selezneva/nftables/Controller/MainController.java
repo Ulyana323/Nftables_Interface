@@ -1,13 +1,15 @@
 package ru.selezneva.nftables.Controller;
 
 import lombok.Getter;
-import ru.selezneva.nftables.Controller.Operations.addRule.AddRuleOperation;
+import ru.selezneva.nftables.Controller.Operations.rule.AddRuleOperation;
 import ru.selezneva.nftables.Controller.Operations.chain.ChainOperation;
 import ru.selezneva.nftables.Controller.Operations.enums.OperationType;
+import ru.selezneva.nftables.Controller.Operations.rule.ListRuleOperation;
 import ru.selezneva.nftables.Controller.Parsing.ChainsParser;
 import ru.selezneva.nftables.Controller.Parsing.InterfacesParcer;
 import ru.selezneva.nftables.Controller.Parsing.Parser;
 import ru.selezneva.nftables.Model.IptableNode;
+import ru.selezneva.nftables.Model.RuleListModel;
 import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataSupplier;
 import ru.selezneva.nftables.View.Dialog.ChainCreateDialog;
 import ru.selezneva.nftables.View.Dialog.СhainListDialog;
@@ -40,12 +42,15 @@ public class MainController implements PropertyChangeListener {
     private List<IptableNode> natChains;
     @Getter
     private List<IptableNode> mangleChains;
+    @Getter
+    private List<IptableNode> currentChoiceChains;
 
     @Getter
     private List<IptableNode> interfaces;
 
     private AddRuleOperation addRuleOperation;
     private ChainOperation chainOperation;
+    private ListRuleOperation listRuleOperation;
 
     private MainController() {
     }
@@ -77,6 +82,11 @@ public class MainController implements PropertyChangeListener {
         Parser parseChains = new ChainsParser();
         return parseChains.parse(table);
     }
+    private void parseTableChainRule(String table, String chain) throws IOException {
+        Parser parseChains = new ChainsParser();
+        this.currentChoiceChains =  parseChains.parse(table,chain);
+    }
+
 
 
     private void parseInterfaces() throws IOException {
@@ -146,6 +156,31 @@ public class MainController implements PropertyChangeListener {
             initChainOperation((ChainCreateDialog) evt.getNewValue());
             return;
         }
+        if (evt.getPropertyName().equals("InitRules")) {
+            try {
+                parseAllChains();
+                parseTableChainRule("filter","INPUT");
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+            return;
+        }
+        if (evt.getPropertyName().equals("updateRulesTable")) {
+            try {
+                parseTableChainRule(evt.getNewValue().toString(),"INPUT");
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+            return;
+        }
+        if (evt.getPropertyName().equals("updateRulesChain")) {
+            try {
+                parseTableChainRule("filter",evt.getNewValue().toString());
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+            return;
+        }
     }
 
     private void initRuleOperation(UserChoiceDataSupplier... newRuleDataSupplier) {
@@ -154,6 +189,9 @@ public class MainController implements PropertyChangeListener {
 
     private void initChainOperation(UserChoiceDataSupplier newRuleDataSupplier) {
         chainOperation = new ChainOperation(newRuleDataSupplier);
+    }
+    private void initRuleOperation(UserChoiceDataSupplier newRuleDataSupplier) {
+        listRuleOperation = new ListRuleOperation(newRuleDataSupplier);
     }
 
     public static class Holder {

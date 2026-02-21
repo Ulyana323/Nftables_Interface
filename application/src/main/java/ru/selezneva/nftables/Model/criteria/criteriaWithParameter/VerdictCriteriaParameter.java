@@ -3,12 +3,12 @@ package ru.selezneva.nftables.Model.criteria.criteriaWithParameter;
 import ru.selezneva.nftables.Controller.Operations.enums.ParametersVerdict;
 import ru.selezneva.nftables.Model.Criteria;
 import ru.selezneva.nftables.Model.ModelString;
-import ru.selezneva.nftables.Model.Rule;
+import ru.selezneva.nftables.Model.criteria.RuleCriteriaModel;
 
 import java.util.EnumMap;
 
 public class VerdictCriteriaParameter extends Criteria {
-    public VerdictCriteriaParameter(Rule owner) {
+    public VerdictCriteriaParameter(RuleCriteriaModel owner) {
         super(owner);
         this.paramerers = new EnumMap(ParametersVerdict.class);
     }

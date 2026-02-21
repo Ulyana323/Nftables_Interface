@@ -53,7 +53,7 @@ public class CommandBuilder {
         return String.valueOf(endRuleDefinition);
     }
 
-    public static String buildNewChain(ChainCriteriaWithParameter criteria) {
+    public static String buildNewChain(ChainCriteriaParameter criteria) {
         EnumMap<ParametersCommon, String> parameters = criteria.getParamerers();
 
         StringBuilder endRuleDefinition = new StringBuilder();
@@ -66,7 +66,7 @@ public class CommandBuilder {
 
     }
 
-    public static String buildDeleteChain(ChainCriteriaWithParameter criteria) {
+    public static String buildDeleteChain(ChainCriteriaParameter criteria) {
         EnumMap<ParametersCommon, String> parameters = criteria.getParamerers();
 
         StringBuilder endRuleDefinition = new StringBuilder();

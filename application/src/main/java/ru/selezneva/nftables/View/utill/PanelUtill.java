@@ -1,5 +1,7 @@
 package ru.selezneva.nftables.View.utill;
 
+import ru.selezneva.nftables.View.Design.enums.Colors;
+
 import javax.swing.*;
 import java.util.List;
 
@@ -14,6 +16,7 @@ public class PanelUtill {
             }
         });
     }
+
 
     public static String getTargetFromRadioButtons(List<JRadioButton> childs) {
         for (JRadioButton j : childs) {

@@ -1,5 +1,6 @@
 package ru.selezneva.nftables.View.Panel.ShowPanel;
 
+import ru.selezneva.nftables.View.Design.enums.Colors;
 import ru.selezneva.nftables.View.Panel.BasePanel;
 
 import javax.swing.*;
@@ -7,7 +8,7 @@ import java.awt.*;
 
 public class ShowPanel extends BasePanel {
     RightShowPanel rightShowPanel = new RightShowPanel();
-    LeftShowPanel leftShowPanel = new LeftShowPanel();
+    LeftShowPanel leftShowPanel = new LeftShowPanel(this);
 
     public ShowPanel() {
         setLayout(new BorderLayout());
@@ -17,9 +18,20 @@ public class ShowPanel extends BasePanel {
                 leftShowPanel,
                 rightShowPanel
         );
-        splitPane.setDividerLocation(100); // Начальная позиция разделителя
-        splitPane.setOneTouchExpandable(true); // Кнопки для быстрого расширения
 
+        splitPane.setDividerLocation(200);
+        splitPane.setOneTouchExpandable(true);
         add(splitPane, BorderLayout.CENTER);
+
+        setSize(new Dimension(600, 600));
+
+        setBackground(Colors.FIELD_FOR_INPUT.getColor());
+
+    }
+
+
+
+    public void updateRules() {
+        rightShowPanel.updateTable();
     }
 }

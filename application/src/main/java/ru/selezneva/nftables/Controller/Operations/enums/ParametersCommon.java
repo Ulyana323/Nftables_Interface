@@ -13,7 +13,8 @@ public enum ParametersCommon {
     //Задает имя выходного интерфейса
     OUT_INTERFACE(" --out-interface "),
     FRAGMENT(" --fragment "),
-    GOTO_CHAIN(" -g ");
+    GOTO_CHAIN(" -g "),
+    RULE_NUM(" ");
 
     public String getCriterion() {
         return criterion;

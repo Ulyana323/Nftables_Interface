@@ -1,38 +1,43 @@
 package ru.selezneva.nftables.View.Panel.ShowPanel;
 
+import ru.selezneva.nftables.Model.ChainListModel;
+import ru.selezneva.nftables.Model.RuleListModel;
+import ru.selezneva.nftables.View.Design.enums.Colors;
+
 import javax.swing.*;
 import java.awt.*;
 
 public class RightShowPanel extends JPanel {
     JPanel rulesPanel;
-    Object[] columns = new Object[]{"номер", "цепочка", "критерии", "действия"};
-    Object[][] data = {
-            {1, "INPUT", "tcp dport 80", "ACCEPT"},
-            {2, "INPUT", "tcp dport 22", "ACCEPT"},
-            {3, "FORWARD", "ip saddr 192.168.1.0/24", "DROP"},
-            {4, "OUTPUT", "udp dport 53", "ACCEPT"},
-            {5, "PREROUTING", "tcp dport 443", "DNAT"}
-    };
     JTable rulesTable;
 
     public RightShowPanel() {
-        JLabel headerLabel = new JLabel("Список правил", SwingConstants.CENTER);
-
-        createRulesPanel();
-        setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
-        add(headerLabel);
-        add(rulesPanel);
+       initLayout();
     }
 
+    private void initLayout(){
+        createRulesPanel();
+        setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+        add(rulesPanel);
+
+        setBackground(Colors.FIELD_FOR_INPUT.getColor());
+        setBorder(BorderFactory.createLoweredBevelBorder());
+    }
 
     private void createRulesPanel() {
         rulesPanel = new JPanel(new BorderLayout());
-        rulesTable = new JTable(data, columns);
+        rulesTable = new JTable(new RuleListModel());
         rulesTable.setRowHeight(20);
         JScrollPane scrollPane = new JScrollPane(rulesTable);
         scrollPane.setPreferredSize(new Dimension(700, 300));
         rulesPanel.add(scrollPane, BorderLayout.CENTER);
 
+    }
+    public void updateTable(){
+        rulesTable.clearSelection();
+
+        rulesTable.setModel(new RuleListModel());
+        rulesTable.repaint();
     }
 
 }

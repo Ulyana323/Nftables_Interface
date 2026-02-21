@@ -19,7 +19,7 @@ public class AuthorizationPanel extends BasePanel {
     private JLabel titleLabel = new JLabel("АВТОРИЗАЦИЯ");
     private JLabel subtitleLabel = new JLabel("Введите пароль администратора");
     private JLabel passwordLabel = new JLabel("Пароль:");
-    private JPasswordField passwordField = new JPasswordField(20);
+    private JPasswordField passwordField = new JPasswordField(17);
     private JButton exitButton = DesignComponentsFactory.createDesignedButton("выйти".toUpperCase(), ButtonTypes.EXIT);
     private JButton enterButton = DesignComponentsFactory.createDesignedButton("войти".toUpperCase(), ButtonTypes.ENTER);
 
@@ -87,11 +87,9 @@ public class AuthorizationPanel extends BasePanel {
         gbc.fill = GridBagConstraints.HORIZONTAL;
 
         passwordLabel.setForeground(new Color(52, 73, 94));
-        passwordLabel.setHorizontalAlignment(SwingConstants.RIGHT);
-        gbc.gridx = 0;
-        gbc.gridy = 0;
-        gbc.weightx = 0.3;
-        passwordPanel.add(passwordLabel, gbc);
+
+        passwordPanel.add(passwordLabel, new GridBagConstraints(0, 0, 1, 1, 0.0, 0.0,
+                GridBagConstraints.EAST, GridBagConstraints.BOTH, new Insets(3, 1, 3, 1), 0, 0));
 
         passwordField.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(new Color(200, 200, 200), 1),
@@ -101,11 +99,9 @@ public class AuthorizationPanel extends BasePanel {
         passwordField.setBorder(BorderFactory.createLoweredBevelBorder());
         passwordField.setEchoChar('•');
 
-        gbc.gridx = 1;
-        gbc.gridy = 0;
-        gbc.weightx = 0.7;
-        gbc.ipadx = 150;
-        passwordPanel.add(passwordField, gbc);
+        passwordPanel.add(passwordField, new GridBagConstraints(1, 0, 1, 1, 0.0, 0.0,
+                GridBagConstraints.EAST, GridBagConstraints.BOTH, new Insets(3, 1, 3, 1), 130, 0));
+
 
         JPanel buttonPanel = createButtonPanel();
 

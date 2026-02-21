@@ -40,7 +40,7 @@ public class CommonCriteriaModel implements UserChoiceDataConsumer {
     public List<IptableNode> getChains() {
         return MainController.get().getChains();
     }
-    public List<IptableNode> getInterfaces() throws IOException {
+    public List<IptableNode> getInterfaces() {
         return MainController.get().getInterfaces();
     }
 

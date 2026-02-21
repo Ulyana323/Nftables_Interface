@@ -4,17 +4,16 @@ import lombok.Getter;
 import lombok.Setter;
 import ru.selezneva.nftables.Controller.Operations.enums.ParametersVerdict;
 import ru.selezneva.nftables.Controller.Operations.enums.TableName;
+import ru.selezneva.nftables.Model.criteria.RuleCriteriaModel;
 
 import java.util.ArrayList;
-import java.util.LinkedList;
 import java.util.List;
 
 @Getter
 @Setter
 public class Chain implements IptableNode {
     private final String chainName;
-
-    private final List<Rule> ruleList = new ArrayList<>();
+    private final List<RuleCriteriaModel> ruleList = new ArrayList<>();
     private final TableName tableName;
     private final ParametersVerdict politics;
 
@@ -25,7 +24,7 @@ public class Chain implements IptableNode {
         this.politics = politics;
     }
 
-    public void addSimpleRule(Rule rule) {
+    public void addSimpleRule(RuleCriteriaModel rule) {
         ruleList.add(rule);
     }
 

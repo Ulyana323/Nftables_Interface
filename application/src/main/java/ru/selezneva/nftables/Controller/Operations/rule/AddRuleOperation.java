@@ -1,4 +1,4 @@
-package ru.selezneva.nftables.Controller.Operations.addRule;
+package ru.selezneva.nftables.Controller.Operations.rule;
 
 import ru.selezneva.nftables.Controller.DoOperation;
 import ru.selezneva.nftables.Controller.LinuxCommandExecutor;

@@ -5,6 +5,7 @@ import lombok.Getter;
 import ru.selezneva.nftables.Model.criteria.TransportCriteriaModel;
 import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataConsumer;
 import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataSupplier;
+import ru.selezneva.nftables.View.Design.DesignUtill;
 import ru.selezneva.nftables.View.Panel.BasePanel;
 import ru.selezneva.nftables.View.utill.PanelUtill;
 
@@ -49,6 +50,9 @@ public class TransportCriteriaPanel extends BasePanel implements UserChoiceDataS
     }
 
     private void initView() {
+        DesignUtill.setDefaultInputDesign(ICMPTypes,sourceEndRangePort.getEditor(),sourceStartRangePort.getEditor(),sP.getEditor(),dP.getEditor(),
+                destStartRangePort,destEndRangePort);
+
         setLayout(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.fill = GridBagConstraints.HORIZONTAL;

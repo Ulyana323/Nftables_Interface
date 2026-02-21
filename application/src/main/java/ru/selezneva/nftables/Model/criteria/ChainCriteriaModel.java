@@ -2,7 +2,7 @@ package ru.selezneva.nftables.Model.criteria;
 
 import ru.selezneva.nftables.Controller.Operations.enums.ParametersCommon;
 import ru.selezneva.nftables.Model.Criteria;
-import ru.selezneva.nftables.Model.criteria.criteriaWithParameter.ChainCriteriaWithParameter;
+import ru.selezneva.nftables.Model.criteria.criteriaWithParameter.ChainCriteriaParameter;
 import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataConsumer;
 
 public class ChainCriteriaModel implements UserChoiceDataConsumer {
@@ -10,7 +10,7 @@ public class ChainCriteriaModel implements UserChoiceDataConsumer {
     private final String table;
     private final String policy;
     private final String chain;
-    private final ChainCriteriaWithParameter criteria;
+    private final ChainCriteriaParameter criteria;
 
     private ChainCriteriaModel(Builder b) {
         this.table = b.table;
@@ -29,7 +29,7 @@ public class ChainCriteriaModel implements UserChoiceDataConsumer {
         private String policy;
         private String chain;
 
-        ChainCriteriaWithParameter params = new ChainCriteriaWithParameter(null);
+        ChainCriteriaParameter params = new ChainCriteriaParameter(null);
 
         public ChainCriteriaModel build() {
             return new ChainCriteriaModel(this);
