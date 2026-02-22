@@ -1,59 +1,88 @@
 package ru.selezneva.nftables.View.Panel.ShowPanel;
 
+import lombok.Getter;
+import ru.selezneva.nftables.Controller.MainController;
+import ru.selezneva.nftables.Model.Chain;
+import ru.selezneva.nftables.Model.criteria.RuleCriteriaModel;
+import ru.selezneva.nftables.View.Design.DesignUtill;
+import ru.selezneva.nftables.View.Design.enums.Colors;
+import ru.selezneva.nftables.View.utill.PanelUtill;
+
 import javax.swing.*;
 import java.awt.*;
+import java.beans.PropertyChangeSupport;
+import java.util.Objects;
 
 public class LeftShowPanel extends JPanel {
+    PropertyChangeSupport pcs = new PropertyChangeSupport(this);
     JPanel choicePanel;
-    JPanel statusPanel;
+    private final ShowPanel owner;
 
-    private String[] families = {"ipv4", "ipv6", "arp", "inet", "bridge", "netdev"};
-    private String[] tables = {"table1", "table2", "table3"};
-    private String[] chains = {"chain1:base", "chain2:base", "chain3:regular"};
-    private String[] hooks = {"prerouting", "input", "forward", "output", "postrouting"};
+    @Getter
+    private String selectedChain = "INPUT";
+    @Getter
+    private String selectedTable= "filter";
 
-    public LeftShowPanel() {
+
+    @Getter
+    private RuleCriteriaModel model = RuleCriteriaModel.builder().build();
+    private String[] tableNames = {"filter", "mangle", "nat"};
+    JComboBox<String> chains;
+    JComboBox<String> tables = new JComboBox<>(tableNames);
+
+
+    public LeftShowPanel(ShowPanel owner) {
+        this.owner = owner;
+        initChains();
+        initLayout();
+        initListeners();
+
+    }
+
+    private void initLayout() {
         createChoicePanel();
-        createStatusPanel();
         setLayout(new BorderLayout());
         add(choicePanel, BorderLayout.NORTH);
-        add(statusPanel, BorderLayout.SOUTH);
+        setBackground(Colors.DIALOG_BACKGROUND.getColor());
+        setBorder(BorderFactory.createLoweredBevelBorder());
+    }
+
+    private void initListeners() {
+        pcs.addPropertyChangeListener(MainController.get());
+        tables.addActionListener(e -> {
+            pcs.firePropertyChange("updateRulesTable", 0, tables.getSelectedItem());
+            selectedTable = Objects.requireNonNull(tables.getSelectedItem()).toString();
+            owner.updateRules();
+        });
+        chains.addActionListener(e -> {
+            pcs.firePropertyChange("updateRulesChain", 0, chains.getSelectedItem());
+            selectedChain = Objects.requireNonNull(chains.getSelectedItem()).toString();
+            owner.updateRules();
+        });
     }
 
     private void createChoicePanel() {
-        JComboBox<String> fam = new JComboBox<>(families);
-        JComboBox<String> ch = new JComboBox<>(chains);
-        JComboBox<String> th = new JComboBox<>(tables);
-        JComboBox<String> hk = new JComboBox<>(hooks);
-
         JPanel choice = new JPanel();
-        GridLayout gridLayout = new GridLayout(4, 1, 20, 5);
+        choice.setBackground(Colors.DIALOG_BACKGROUND.getColor());
+        GridLayout gridLayout = new GridLayout(2, 1, 20, 0);
         choice.setLayout(gridLayout);
 
-        choice.add(fam);
-        choice.add(th);
-        choice.add(ch);
-        choice.add(hk);
+        choice.add(tables);
+        choice.add(chains);
+
+        DesignUtill.setDefaultInputDesign(tables,chains);
 
         choice.setAlignmentX(Component.LEFT_ALIGNMENT);
         choicePanel = choice;
     }
 
-    private void createStatusPanel() {
-        ButtonGroup status = new ButtonGroup();
-        JRadioButton active = new JRadioButton("активна");
-        JRadioButton nonactive = new JRadioButton("неактивна");
-        status.add(active);
-        status.add(nonactive);
-
-        JPanel bottomLeft = new JPanel();
-        GridLayout gridLayout = new GridLayout(2, 1, 5, 5);
-        bottomLeft.setLayout(gridLayout);
-
-        bottomLeft.add(active);
-        bottomLeft.add(nonactive);
-
-        statusPanel = bottomLeft;
-
+    private void initChains() {
+        String[] chains = new String[model.getChains().size()];
+        for (int i = 0; i < chains.length; i++) {
+            Chain curChain = (Chain) model.getChains().get(i);
+            chains[i] = curChain.getChainName();
+        }
+        this.chains = new JComboBox<>(chains);
     }
+
 }

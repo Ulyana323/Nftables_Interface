@@ -1,6 +1,7 @@
 package ru.selezneva.nftables.View.Frame;
 
 import javax.swing.*;
+import java.awt.*;
 
 public abstract class BaseFrame extends JFrame {
 
@@ -10,6 +11,7 @@ public abstract class BaseFrame extends JFrame {
         setDefaultLookAndFeelDecorated(true);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setIconImage(imageIcon.getImage());
+
 
     }
 }

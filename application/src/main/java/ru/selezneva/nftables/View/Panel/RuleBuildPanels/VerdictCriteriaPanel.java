@@ -5,6 +5,7 @@ import lombok.Getter;
 import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataConsumer;
 import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataSupplier;
 import ru.selezneva.nftables.View.Design.DesignComponentsFactory;
+import ru.selezneva.nftables.View.Design.DesignUtill;
 import ru.selezneva.nftables.View.Design.enums.ButtonTypes;
 import ru.selezneva.nftables.Model.Chain;
 import ru.selezneva.nftables.Model.criteria.CommonCriteriaModel;
@@ -56,7 +57,6 @@ public class VerdictCriteriaPanel extends BasePanel implements UserChoiceDataSup
     JComboBox<String> logLevelCheck = new JComboBox<>(states);
     JComboBox<String> chain;
     JButton next = DesignComponentsFactory.createDesignedButton("Cоздать", ButtonTypes.ENTER);
-    JButton back = new JButton("Отмена");
 
     public VerdictCriteriaPanel() throws IOException {
         super();
@@ -75,6 +75,8 @@ public class VerdictCriteriaPanel extends BasePanel implements UserChoiceDataSup
     }
 
     private void initView() {
+        DesignUtill.setDefaultInputDesign(prefixField,logLevelCheck,chain);
+
         setLayout(new GridBagLayout());
         GridBagConstraints constraints = new GridBagConstraints();
         constraints.fill = GridBagConstraints.HORIZONTAL;
@@ -82,6 +84,8 @@ public class VerdictCriteriaPanel extends BasePanel implements UserChoiceDataSup
         constraints.weightx = 1.0;
 
         int row = 0;
+
+
 
         // Радиокнопки вердикта
         constraints.gridx = 0;

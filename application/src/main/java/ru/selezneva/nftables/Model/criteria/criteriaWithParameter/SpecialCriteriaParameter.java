@@ -3,13 +3,13 @@ package ru.selezneva.nftables.Model.criteria.criteriaWithParameter;
 import ru.selezneva.nftables.Controller.Operations.enums.ParametersSpecial;
 import ru.selezneva.nftables.Model.Criteria;
 import ru.selezneva.nftables.Model.ModelString;
-import ru.selezneva.nftables.Model.Rule;
+import ru.selezneva.nftables.Model.criteria.RuleCriteriaModel;
 
 import java.util.EnumMap;
 
 public class SpecialCriteriaParameter extends Criteria {
 
-    public SpecialCriteriaParameter(Rule owner){
+    public SpecialCriteriaParameter(RuleCriteriaModel owner){
         super(owner);
         this.paramerers= new EnumMap<>(ParametersSpecial.class);
 

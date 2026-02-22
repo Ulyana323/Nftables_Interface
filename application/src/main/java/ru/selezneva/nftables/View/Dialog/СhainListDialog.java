@@ -6,6 +6,7 @@ import ru.selezneva.nftables.Model.criteria.ChainCriteriaModel;
 import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataConsumer;
 import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataSupplier;
 import ru.selezneva.nftables.View.Design.DesignComponentsFactory;
+import ru.selezneva.nftables.View.Design.DesignUtill;
 import ru.selezneva.nftables.View.Design.enums.ButtonTypes;
 import ru.selezneva.nftables.View.Design.enums.Colors;
 import ru.selezneva.nftables.View.Frame.Switcher;
@@ -13,7 +14,6 @@ import ru.selezneva.nftables.View.Frame.Switcher;
 import javax.swing.*;
 import java.awt.*;
 import java.beans.PropertyChangeSupport;
-import java.io.IOException;
 
 public class СhainListDialog extends BaseDialog implements UserChoiceDataSupplier {
     public PropertyChangeSupport pcs = new PropertyChangeSupport(this);
@@ -27,7 +27,7 @@ public class СhainListDialog extends BaseDialog implements UserChoiceDataSuppli
 
     private String selectedChainTable;
 
-    JTable rulesList = new JTable();
+    JTable chainList = new JTable();
 
     public СhainListDialog(JFrame owner) {
         super("управление цепочками", owner);
@@ -46,18 +46,17 @@ public class СhainListDialog extends BaseDialog implements UserChoiceDataSuppli
 
     private JPanel сreateCenterPanel() {
 
-        rulesList.setSelectionBackground(Color.GREEN);
-        rulesList.setModel(new ChainListModel());
-        rulesList.getTableHeader().setReorderingAllowed(false);
+        chainList.setModel(new ChainListModel());
+        DesignUtill.setDefaultTable(chainList);
 
-        rulesList.getColumnModel().getColumn(0).setPreferredWidth(100); // Имя
-        rulesList.getColumnModel().getColumn(1).setPreferredWidth(80);  // Т
-        rulesList.getColumnModel().getColumn(2).setPreferredWidth(80);  // Политика
-        rulesList.getColumnModel().getColumn(3).setPreferredWidth(80);  // Правил
+        chainList.getColumnModel().getColumn(0).setPreferredWidth(100);
+        chainList.getColumnModel().getColumn(1).setPreferredWidth(80);
+        chainList.getColumnModel().getColumn(2).setPreferredWidth(80);
+        chainList.getColumnModel().getColumn(3).setPreferredWidth(80);
 
         JPanel center = new JPanel();
         center.setLayout(new BorderLayout());
-        JScrollPane scroll = new JScrollPane(rulesList);
+        JScrollPane scroll = new JScrollPane(chainList);
         center.add(scroll);
         center.setBorder(BorderFactory.createLoweredBevelBorder());
 
@@ -123,7 +122,7 @@ public class СhainListDialog extends BaseDialog implements UserChoiceDataSuppli
         delete.addActionListener(e -> {
             if (e.getSource().equals(delete)) {
                 // int modelRow = rulesList.convertRowIndexToModel(rulesList.getSelectedRow());
-                String tableName = (String) rulesList.getModel().getValueAt(rulesList.getSelectedRow(), 0);
+                String tableName = (String) chainList.getModel().getValueAt(chainList.getSelectedRow(), 0);
 
                 int confirm = JOptionPane.showConfirmDialog(
                         this,
@@ -136,12 +135,12 @@ public class СhainListDialog extends BaseDialog implements UserChoiceDataSuppli
                 if (confirm == JOptionPane.YES_OPTION) {
                     pcs.firePropertyChange("DelChain", 0, this);
 
-                    rulesList.clearSelection();
+                    chainList.clearSelection();
                     selectedChain.setText("");
                     selectedChainTable = "";
 
-                    rulesList.setModel(new ChainListModel());
-                    rulesList.repaint();
+                    chainList.setModel(new ChainListModel());
+                    chainList.repaint();
                 }
             } else {
                 JOptionPane.showMessageDialog(
@@ -153,12 +152,12 @@ public class СhainListDialog extends BaseDialog implements UserChoiceDataSuppli
             }
         });
 
-        rulesList.getSelectionModel().addListSelectionListener((e) -> {
+        chainList.getSelectionModel().addListSelectionListener((e) -> {
             if (!e.getValueIsAdjusting()) {
-                int row = rulesList.getSelectedRow();
+                int row = chainList.getSelectedRow();
                 if (row != -1) {
-                    selectedChain.setText(rulesList.getValueAt(row, 0).toString());
-                    selectedChainTable = rulesList.getValueAt(row, 1).toString();
+                    selectedChain.setText(chainList.getValueAt(row, 0).toString());
+                    selectedChainTable = chainList.getValueAt(row, 1).toString();
                 }
             }
         });

@@ -1,9 +1,10 @@
 package ru.selezneva.nftables.Controller;
 
 import lombok.Getter;
-import ru.selezneva.nftables.Controller.Operations.addRule.AddRuleOperation;
 import ru.selezneva.nftables.Controller.Operations.chain.ChainOperation;
 import ru.selezneva.nftables.Controller.Operations.enums.OperationType;
+import ru.selezneva.nftables.Controller.Operations.rule.AddRuleOperation;
+import ru.selezneva.nftables.Controller.Operations.rule.ListRuleOperation;
 import ru.selezneva.nftables.Controller.Parsing.ChainsParser;
 import ru.selezneva.nftables.Controller.Parsing.InterfacesParcer;
 import ru.selezneva.nftables.Controller.Parsing.Parser;
@@ -15,13 +16,17 @@ import ru.selezneva.nftables.View.Panel.RuleBuildPanels.CommonCriteriaPanel;
 import ru.selezneva.nftables.View.Panel.RuleBuildPanels.SpecialCriteriaPanel;
 import ru.selezneva.nftables.View.Panel.RuleBuildPanels.TransportCriteriaPanel;
 import ru.selezneva.nftables.View.Panel.RuleBuildPanels.VerdictCriteriaPanel;
+import ru.selezneva.nftables.View.Panel.ShowPanel.ShowPanel;
 
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 import java.io.IOException;
 import java.util.List;
-import java.util.concurrent.*;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 
 @Getter
 public class MainController implements PropertyChangeListener {
@@ -40,12 +45,15 @@ public class MainController implements PropertyChangeListener {
     private List<IptableNode> natChains;
     @Getter
     private List<IptableNode> mangleChains;
+    @Getter
+    private List<IptableNode> currentChoiceChains;
 
     @Getter
     private List<IptableNode> interfaces;
 
     private AddRuleOperation addRuleOperation;
     private ChainOperation chainOperation;
+    private ListRuleOperation listRuleOperation;
 
     private MainController() {
     }
@@ -76,6 +84,11 @@ public class MainController implements PropertyChangeListener {
     private List<IptableNode> parseTableChain(String table) throws IOException {
         Parser parseChains = new ChainsParser();
         return parseChains.parse(table);
+    }
+
+    private void parseTableChainRule(String table, String chain) throws IOException {
+        Parser parseChains = new ChainsParser();
+        this.currentChoiceChains = parseChains.parse(table, chain);
     }
 
 
@@ -146,6 +159,45 @@ public class MainController implements PropertyChangeListener {
             initChainOperation((ChainCreateDialog) evt.getNewValue());
             return;
         }
+        if (evt.getPropertyName().equals("InitRules")) {
+            try {
+                parseAllChains();
+                parseTableChainRule("filter", "INPUT");
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+            return;
+        }
+        if (evt.getPropertyName().equals("updateRulesTable")) {
+            try {
+                parseTableChainRule(evt.getNewValue().toString(), "INPUT");
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+            return;
+        }
+        if (evt.getPropertyName().equals("updateRulesChain")) {
+            try {
+                parseTableChainRule("filter", evt.getNewValue().toString());
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+            return;
+        }
+        if (evt.getPropertyName().equals("DeleteRule")) {
+            initRuleOperation();
+            listRuleOperation.setRulesShowPanel(((ShowPanel) evt.getNewValue()).getRightShowPanel());
+            listRuleOperation.doOperation(OperationType.DELETE_RULE);
+            try {
+                String chain = ((ShowPanel) evt.getNewValue()).getLeftShowPanel().getSelectedChain();
+                String table = ((ShowPanel) evt.getNewValue()).getLeftShowPanel().getSelectedTable();
+                parseTableChainRule(table, chain);
+                ((ShowPanel) evt.getNewValue()).getRightShowPanel().updateTable();
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+            return;
+        }
     }
 
     private void initRuleOperation(UserChoiceDataSupplier... newRuleDataSupplier) {
@@ -154,6 +206,10 @@ public class MainController implements PropertyChangeListener {
 
     private void initChainOperation(UserChoiceDataSupplier newRuleDataSupplier) {
         chainOperation = new ChainOperation(newRuleDataSupplier);
+    }
+
+    private void initRuleOperation() {
+        listRuleOperation = new ListRuleOperation();
     }
 
     public static class Holder {

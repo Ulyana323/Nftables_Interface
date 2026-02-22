@@ -1,15 +1,16 @@
 package ru.selezneva.nftables.Model;
 
 import lombok.Getter;
+import ru.selezneva.nftables.Model.criteria.RuleCriteriaModel;
 
 import java.util.EnumMap;
 
 public abstract class Criteria<T extends Enum<T>> {
-    final Rule owner;
+    final RuleCriteriaModel owner;
     @Getter
     protected EnumMap<T, String> paramerers;
 
-    protected Criteria(Rule owner) {
+    protected Criteria(RuleCriteriaModel owner) {
         this.owner = owner;
     }
 

@@ -7,6 +7,7 @@ import ru.selezneva.nftables.Model.Root;
 import ru.selezneva.nftables.Model.criteria.CommonCriteriaModel;
 import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataConsumer;
 import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataSupplier;
+import ru.selezneva.nftables.View.Design.DesignUtill;
 import ru.selezneva.nftables.View.Design.enums.Colors;
 import ru.selezneva.nftables.View.Panel.BasePanel;
 import ru.selezneva.nftables.View.utill.PanelUtill;
@@ -71,6 +72,8 @@ public class CommonCriteriaPanel extends BasePanel implements UserChoiceDataSupp
 
         setLayout(new GridBagLayout());
         setBorder(BorderFactory.createLoweredBevelBorder());
+
+        DesignUtill.setDefaultInputDesign(table,chain,sIP,dIP,interfceIn,interfaceOut);
 
         add(new JLabel("Таблица:"), new GridBagConstraints(0, 0, 1, 1, 1.0, 0.0,
                 GridBagConstraints.CENTER, GridBagConstraints.NONE, new Insets(3, 1, 3, 1), 0, 10));

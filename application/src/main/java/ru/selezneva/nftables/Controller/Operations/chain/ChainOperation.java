@@ -5,7 +5,7 @@ import ru.selezneva.nftables.Controller.LinuxCommandExecutor;
 import ru.selezneva.nftables.Controller.Operations.CommandBuilder;
 import ru.selezneva.nftables.Controller.Operations.enums.OperationType;
 import ru.selezneva.nftables.Model.Criteria;
-import ru.selezneva.nftables.Model.criteria.criteriaWithParameter.ChainCriteriaWithParameter;
+import ru.selezneva.nftables.Model.criteria.criteriaWithParameter.ChainCriteriaParameter;
 import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataConsumer;
 import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataSupplier;
 
@@ -13,12 +13,10 @@ import javax.swing.*;
 import java.io.IOException;
 
 
-public class ChainOperation implements DoOperation {
+public class ChainOperation extends DoOperation {
     private UserChoiceDataConsumer consumer;
     private UserChoiceDataSupplier supplier;
     private Criteria criteria;
-
-    private String commandResult;
     private String titleResult;
     private String titleErrorResult;
 
@@ -31,13 +29,13 @@ public class ChainOperation implements DoOperation {
         analyzeDataAndMakeConfirm();
         switch (operationType) {
             case ADD_CHAIN: {
-                commandResult = CommandBuilder.buildNewChain((ChainCriteriaWithParameter) criteria);
+                commandResult = CommandBuilder.buildNewChain((ChainCriteriaParameter) criteria);
                 titleResult = "Успешное создание цепочки!";
                 titleErrorResult = "Ошибка при создании цепочки!";
                 break;
             }
             case DELETE_CHAIN: {
-                commandResult = CommandBuilder.buildDeleteChain((ChainCriteriaWithParameter) criteria);
+                commandResult = CommandBuilder.buildDeleteChain((ChainCriteriaParameter) criteria);
                 titleResult = "Успешное удаление цепочки!";
                 titleErrorResult = "Ошибка при удалении цепочки!";
                 break;
@@ -65,19 +63,9 @@ public class ChainOperation implements DoOperation {
         }
     }
 
-
     private void analyzeDataAndMakeConfirm() {
         this.consumer = supplier.gatherData();
         this.criteria = consumer.createCriteria();
     }
 
-    private int inputCommand() {
-        try {
-            LinuxCommandExecutor executor = LinuxCommandExecutor.getInstance();
-            return executor.execute(commandResult.split(" "));
-        } catch (IOException e) {
-            System.out.println("ERROR inputCommand" + e.getMessage());
-            return -1;
-        }
-    }
 }

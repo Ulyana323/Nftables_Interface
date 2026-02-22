@@ -8,10 +8,9 @@ import ru.selezneva.nftables.Controller.Operations.enums.ParametersVerdict;
 import ru.selezneva.nftables.Controller.Operations.enums.TableName;
 import ru.selezneva.nftables.Model.Chain;
 import ru.selezneva.nftables.Model.IptableNode;
-import ru.selezneva.nftables.Model.Rule;
+import ru.selezneva.nftables.Model.criteria.RuleCriteriaModel;
 
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -24,13 +23,21 @@ public class ChainsParser implements Parser {
     private List<String> rawChains = new LinkedList<>();
     private CommandExecutor commandExecutor;
 
+    /**
+     * @param arg arg[0]- table arg[1]- chain
+     * @return list chains and rules
+     */
     @Override
-    public List<IptableNode> parse(String... table) {
+    public List<IptableNode> parse(String... arg) {
         commandExecutor = LinuxCommandExecutor.getInstance();
         try {
             commandExecutor.execute("update-alternatives", "--set", "iptables", "/usr/sbin/iptables-nft");
-            if (table.length != 0) {
-                commandExecutor.execute(Family.IPTABLES.getName(), "-t", table[0], "--list", "-n", "--line-numbers");
+            if (arg.length != 0) {
+                if (arg.length == 2) {
+                    commandExecutor.execute(Family.IPTABLES.getName(), "-t", arg[0], "-L", arg[1], "-n", "--line-numbers");
+                } else {
+                    commandExecutor.execute(Family.IPTABLES.getName(), "-t", arg[0], "--list", "-n", "--line-numbers");
+                }
             } else {
                 commandExecutor.execute(Family.IPTABLES.getName(), CommandName.LIST.getCommand(), "-n", "--line-numbers");
             }
@@ -38,8 +45,8 @@ public class ChainsParser implements Parser {
             StringBuilder sb = new StringBuilder();
             for (int i = 0; i < rawChains.size(); i++) {
                 TableName tableName = TableName.CUSTOM;
-                if (table.length != 0) {
-                    tableName = TableName.valueOf(table[0]);
+                if (arg.length != 0) {
+                    tableName = TableName.valueOf(arg[0]);
                 }
                 if (rawChains.get(i).contains("Chain")) {
                     try {
@@ -47,12 +54,16 @@ public class ChainsParser implements Parser {
                         Chain c = new Chain(rawChains.get(i + 1),
                                 ParametersVerdict.valueOf(rawChains.get(i + 3).substring(0, rawChains.get(i + 3).length() - extraSpacesAfterPolicy)),
                                 tableName);
-                        parseRules(rawChains.subList(i + extraSpacesToRule, rawChains.size() - 1),c);
+                        if (arg.length != 0) {
+                            parseRules(rawChains.subList(i + extraSpacesToRule, rawChains.size() - 1), c);
+                        }
                         chains.add(c);
                     } catch (IllegalArgumentException e) {
                         System.out.println(e.getMessage());
                         Chain c = new Chain(rawChains.get(i + 1), ParametersVerdict.NO, tableName);
-                        parseRules(rawChains.subList(i + extraSpacesToRule, rawChains.size() - 1),c);
+                        if (arg.length != 0) {
+                            parseRules(rawChains.subList(i + extraSpacesToRule, rawChains.size() - 1), c);
+                        }
                         chains.add(c);
                     }
                 }
@@ -65,7 +76,7 @@ public class ChainsParser implements Parser {
         return chains;
     }
 
-    private void parseRules(List<String> subList,Chain c) {
+    private void parseRules(List<String> subList, Chain c) {
         int curNum = 1;
 
         for (int i = 0; i < subList.size(); i++) {
@@ -74,16 +85,30 @@ public class ChainsParser implements Parser {
                 return;
             }
             if (str.equals("\n" + curNum)) {
-                Rule rule = new Rule();
-                rule.setNum(String.valueOf(str));
-                rule.setTarget(subList.get(i + 1));
-                rule.setProt(subList.get(i + 2));
-                rule.setOpt(subList.get(i + 3));
-                rule.setSource(subList.get(i + 4));
-                rule.setDestination(subList.get(i + 5));
+                //todo предусмотреть когда target = 0
+                RuleCriteriaModel rule = RuleCriteriaModel.builder()
+                        .number(String.valueOf(str))
+                        .target(getFromSubList(subList, i + 1))
+                        .prot(getFromSubList(subList, i + 2))
+                        .opt(getFromSubList(subList, i + 3))
+                        .source(getFromSubList(subList, i + 4))
+                        .destination(getFromSubList(subList, i + 5))
+                        .chain(c.getChainName())
+                        .table(c.getTableName())
+                        .build();
                 c.addSimpleRule(rule);
                 curNum++;
             }
+        }
+    }
+
+    private String getFromSubList(List<String> subList, int index) {
+        try {
+            String s = subList.get(index);
+            return s;
+        } catch (Exception e) {
+            System.out.println("getFromSubLis ERROR");
+            return "";
         }
     }
 

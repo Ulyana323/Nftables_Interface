@@ -4,6 +4,7 @@ import lombok.Getter;
 import ru.selezneva.nftables.Model.criteria.SpecialCriteriaModel;
 import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataConsumer;
 import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataSupplier;
+import ru.selezneva.nftables.View.Design.DesignUtill;
 import ru.selezneva.nftables.View.Panel.BasePanel;
 import ru.selezneva.nftables.View.utill.PanelUtill;
 
@@ -43,11 +44,14 @@ public class SpecialCriteriaPanel extends BasePanel implements UserChoiceDataSup
     private void initView() {
         setLayout(new GridBagLayout());
 
-        JPanel statPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
+        JPanel statPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 4, 0));
         statPanel.add(stateESTABLISHED);
         statPanel.add(stateRELATED);
         statPanel.add(stateINVAID);
         statPanel.add(stateNEW);
+
+        DesignUtill.setDefaultInputDesign(sMAc,TTL.getEditor());
+        DesignUtill.setDefaultJMenu(stateESTABLISHED,stateRELATED,stateNEW,stateINVAID);
 
 
         add(sourceMACCheckBox, new GridBagConstraints(0, 0, 1, 1, 1.0, 0.0,
