@@ -11,12 +11,18 @@ import ru.selezneva.nftables.View.utill.PanelUtill;
 import javax.swing.*;
 import java.awt.*;
 import java.beans.PropertyChangeSupport;
+import java.util.Objects;
 
 public class LeftShowPanel extends JPanel {
     PropertyChangeSupport pcs = new PropertyChangeSupport(this);
     JPanel choicePanel;
-    JPanel statusPanel;
     private final ShowPanel owner;
+
+    @Getter
+    private String selectedChain = "INPUT";
+    @Getter
+    private String selectedTable= "filter";
+
 
     @Getter
     private RuleCriteriaModel model = RuleCriteriaModel.builder().build();
@@ -35,10 +41,8 @@ public class LeftShowPanel extends JPanel {
 
     private void initLayout() {
         createChoicePanel();
-      //  createStatusPanel();
         setLayout(new BorderLayout());
         add(choicePanel, BorderLayout.NORTH);
-     //   add(statusPanel, BorderLayout.SOUTH);
         setBackground(Colors.DIALOG_BACKGROUND.getColor());
         setBorder(BorderFactory.createLoweredBevelBorder());
     }
@@ -47,10 +51,12 @@ public class LeftShowPanel extends JPanel {
         pcs.addPropertyChangeListener(MainController.get());
         tables.addActionListener(e -> {
             pcs.firePropertyChange("updateRulesTable", 0, tables.getSelectedItem());
+            selectedTable = Objects.requireNonNull(tables.getSelectedItem()).toString();
             owner.updateRules();
         });
         chains.addActionListener(e -> {
             pcs.firePropertyChange("updateRulesChain", 0, chains.getSelectedItem());
+            selectedChain = Objects.requireNonNull(chains.getSelectedItem()).toString();
             owner.updateRules();
         });
     }
@@ -79,21 +85,4 @@ public class LeftShowPanel extends JPanel {
         this.chains = new JComboBox<>(chains);
     }
 
-//    private void createStatusPanel() {
-//        ButtonGroup status = new ButtonGroup();
-//        JRadioButton active = new JRadioButton("активна");
-//        JRadioButton nonactive = new JRadioButton("неактивна");
-//        status.add(active);
-//        status.add(nonactive);
-//
-//        JPanel bottomLeft = new JPanel();
-//        GridLayout gridLayout = new GridLayout(2, 1, 5, 5);
-//        bottomLeft.setLayout(gridLayout);
-//
-//        bottomLeft.add(active);
-//        bottomLeft.add(nonactive);
-//
-//        statusPanel = bottomLeft;
-//
-//    }
 }

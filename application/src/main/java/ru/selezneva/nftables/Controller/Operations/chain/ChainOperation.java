@@ -13,12 +13,10 @@ import javax.swing.*;
 import java.io.IOException;
 
 
-public class ChainOperation implements DoOperation {
+public class ChainOperation extends DoOperation {
     private UserChoiceDataConsumer consumer;
     private UserChoiceDataSupplier supplier;
     private Criteria criteria;
-
-    private String commandResult;
     private String titleResult;
     private String titleErrorResult;
 
@@ -65,19 +63,9 @@ public class ChainOperation implements DoOperation {
         }
     }
 
-
     private void analyzeDataAndMakeConfirm() {
         this.consumer = supplier.gatherData();
         this.criteria = consumer.createCriteria();
     }
 
-    private int inputCommand() {
-        try {
-            LinuxCommandExecutor executor = LinuxCommandExecutor.getInstance();
-            return executor.execute(commandResult.split(" "));
-        } catch (IOException e) {
-            System.out.println("ERROR inputCommand" + e.getMessage());
-            return -1;
-        }
-    }
 }

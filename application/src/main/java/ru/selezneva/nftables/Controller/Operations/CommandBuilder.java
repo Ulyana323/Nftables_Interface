@@ -76,5 +76,14 @@ public class CommandBuilder {
         return String.valueOf(endRuleDefinition);
 
     }
+
+    public static String buildDeleteRule(String num, String chain) {
+
+        StringBuilder endRuleDefinition = new StringBuilder();
+        endRuleDefinition.append("iptables -D ").append(chain).append(" ").append(num);
+
+        return String.valueOf(endRuleDefinition);
+
+    }
 }
 

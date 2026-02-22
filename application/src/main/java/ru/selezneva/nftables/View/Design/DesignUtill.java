@@ -20,4 +20,11 @@ public class DesignUtill {
             component.setFont(new Font(Font.MONOSPACED, Font.BOLD, 15));
         }
     }
+
+    public static void setDefaultTable(JTable table) {
+        table.getSelectionModel().setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        table.setSelectionBackground(Color.GREEN);
+        table.setRowHeight(20);
+        table.getTableHeader().setReorderingAllowed(false);
+    }
 }

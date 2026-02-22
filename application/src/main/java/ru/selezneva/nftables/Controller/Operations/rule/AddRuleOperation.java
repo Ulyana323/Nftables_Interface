@@ -21,12 +21,11 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.stream.Collectors;
 
-public class AddRuleOperation implements DoOperation {
+public class AddRuleOperation extends DoOperation {
     private List<UserChoiceDataConsumer> consumers = new LinkedList<>();
     private final List<UserChoiceDataSupplier> suppliers = new LinkedList<>();
     private List<Criteria> criterias = new LinkedList<>();
 
-    private String commandResult;
 
     public AddRuleOperation(UserChoiceDataSupplier... newRuleDataSuppliers) {
         this.suppliers.addAll(Arrays.asList(newRuleDataSuppliers));
@@ -60,16 +59,6 @@ public class AddRuleOperation implements DoOperation {
         } else {
             System.out.println("NO");
 
-        }
-    }
-
-    private int inputCommand() {
-        try {
-            LinuxCommandExecutor executor = LinuxCommandExecutor.getInstance();
-            return executor.execute(commandResult.split(" "));
-        } catch (IOException e) {
-            System.out.println("ERROR inputCommand" + e.getMessage());
-            return -1;
         }
     }
 

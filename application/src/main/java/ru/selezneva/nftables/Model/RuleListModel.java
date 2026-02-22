@@ -34,6 +34,7 @@ public class RuleListModel extends DefaultTableModel {
         columnNames.add("Критерии");
         columnNames.add("Вердикт");
 
+
         for (IptableNode chain : MainController.get().getCurrentChoiceChains()) {
             Chain c = (Chain) chain;
             for (RuleCriteriaModel rule : ((Chain) chain).getRuleList()) {

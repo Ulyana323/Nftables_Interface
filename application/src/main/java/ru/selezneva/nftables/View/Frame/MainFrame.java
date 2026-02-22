@@ -57,7 +57,7 @@ public class MainFrame extends BaseFrame implements PropertyChangeListener {
     }
 
     private MainFrame() throws ParseException {
-        super("NFTables GUI Manager");
+        super("Iptables GUI");
 
         setLayout(new BorderLayout());
         expertModeDialog = new ExpertModeDialog(this);
@@ -107,6 +107,9 @@ public class MainFrame extends BaseFrame implements PropertyChangeListener {
             }
         });
         JMenuItem deleteRule = new JMenuItem("Удалить выбранное");
+        deleteRule.addActionListener((ActionEvent e) -> {
+            pcs.firePropertyChange("DeleteRule", 0, showPanel);
+        });
         JMenuItem addTable = new JMenuItem("Создать");
         addTable.addActionListener((ActionEvent e) -> {
             if (e.getSource().equals(addTable)) {
@@ -147,13 +150,13 @@ public class MainFrame extends BaseFrame implements PropertyChangeListener {
         JMenu rules = new JMenu("Правила");
         JMenu chains = new JMenu("Цепочки");
         JMenu expert = new JMenu("Эксперт");
-     //   JMenu config = new JMenu("Настройки");
-        JMenu help = new JMenu("Мониторинг");
+        //   JMenu config = new JMenu("Настройки");
+        JMenu help = new JMenu("Помощь");
 
         jMenu.add(rules);
         jMenu.add(chains);
         jMenu.add(expert);
-       // jMenu.add(config);
+        // jMenu.add(config);
         jMenu.add(help);
 
         rules.add(addRule);
@@ -166,7 +169,7 @@ public class MainFrame extends BaseFrame implements PropertyChangeListener {
         help.add(openMonitor);
 
         jMenu.setBackground(Colors.FIELD_FOR_INPUT.getColor());
-        DesignUtill.setDefaultJMenu(rules,chains,expert,help);
+        DesignUtill.setDefaultJMenu(rules, chains, expert, help);
 
 
         return jMenu;
