@@ -5,5 +5,7 @@ public enum OperationType {
     RENAME_CHAIN,
     DELETE_CHAIN,
     ADD_RULE,
-    DELETE_RULE;
+    DELETE_RULE,
+    EDIT_CHAIN,
+    AUTH;
 }

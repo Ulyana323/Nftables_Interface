@@ -28,18 +28,4 @@ public class Chain implements IptableNode {
         ruleList.add(rule);
     }
 
-    @Override
-    public String render() {
-        return chainName + " " + politics.name();
-    }
-
-    @Override
-    public int countNodes() {
-        return 0;
-    }
-
-    @Override
-    public void addChild() {
-
-    }
 }

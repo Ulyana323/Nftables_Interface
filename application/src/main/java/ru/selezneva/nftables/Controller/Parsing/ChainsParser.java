@@ -85,7 +85,6 @@ public class ChainsParser implements Parser {
                 return;
             }
             if (str.equals("\n" + curNum)) {
-                //todo предусмотреть когда target = 0
                 RuleCriteriaModel rule = RuleCriteriaModel.builder()
                         .number(String.valueOf(str))
                         .target(getFromSubList(subList, i + 1))

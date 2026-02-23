@@ -1,6 +1,6 @@
 package ru.selezneva.nftables.Controller.Operations.chain;
 
-import ru.selezneva.nftables.Controller.DoOperation;
+import ru.selezneva.nftables.Controller.Operation;
 import ru.selezneva.nftables.Controller.LinuxCommandExecutor;
 import ru.selezneva.nftables.Controller.Operations.CommandBuilder;
 import ru.selezneva.nftables.Controller.Operations.enums.OperationType;
@@ -10,10 +10,9 @@ import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataConsumer;
 import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataSupplier;
 
 import javax.swing.*;
-import java.io.IOException;
 
 
-public class ChainOperation extends DoOperation {
+public class ChainOperation extends Operation {
     private UserChoiceDataConsumer consumer;
     private UserChoiceDataSupplier supplier;
     private Criteria criteria;

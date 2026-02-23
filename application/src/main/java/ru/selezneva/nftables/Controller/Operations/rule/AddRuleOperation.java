@@ -1,6 +1,6 @@
 package ru.selezneva.nftables.Controller.Operations.rule;
 
-import ru.selezneva.nftables.Controller.DoOperation;
+import ru.selezneva.nftables.Controller.Operation;
 import ru.selezneva.nftables.Controller.LinuxCommandExecutor;
 import ru.selezneva.nftables.Controller.Operations.CommandBuilder;
 import ru.selezneva.nftables.Controller.Operations.enums.OperationType;
@@ -15,13 +15,12 @@ import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataSupplier;
 import ru.selezneva.nftables.View.Dialog.ConfirmNewRuleDialog;
 
 import javax.swing.*;
-import java.io.IOException;
 import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.stream.Collectors;
 
-public class AddRuleOperation extends DoOperation {
+public class AddRuleOperation extends Operation {
     private List<UserChoiceDataConsumer> consumers = new LinkedList<>();
     private final List<UserChoiceDataSupplier> suppliers = new LinkedList<>();
     private List<Criteria> criterias = new LinkedList<>();

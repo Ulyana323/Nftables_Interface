@@ -1,7 +1,7 @@
 package ru.selezneva.nftables.View.Panel.ShowPanel;
 
 import lombok.Getter;
-import ru.selezneva.nftables.Model.RuleListModel;
+import ru.selezneva.nftables.View.model.RuleListModel;
 import ru.selezneva.nftables.View.Design.DesignUtill;
 import ru.selezneva.nftables.View.Design.enums.Colors;
 

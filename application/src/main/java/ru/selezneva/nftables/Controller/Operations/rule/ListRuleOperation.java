@@ -1,17 +1,15 @@
 package ru.selezneva.nftables.Controller.Operations.rule;
 
 import lombok.Setter;
-import ru.selezneva.nftables.Controller.DoOperation;
+import ru.selezneva.nftables.Controller.Operation;
 import ru.selezneva.nftables.Controller.LinuxCommandExecutor;
 import ru.selezneva.nftables.Controller.Operations.CommandBuilder;
 import ru.selezneva.nftables.Controller.Operations.enums.OperationType;
-import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataConsumer;
-import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataSupplier;
 import ru.selezneva.nftables.View.Panel.ShowPanel.RulesShowPanel;
 
 import javax.swing.*;
 
-public class ListRuleOperation extends DoOperation {
+public class ListRuleOperation extends Operation {
 
     @Setter
     private RulesShowPanel rulesShowPanel;

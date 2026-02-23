@@ -16,17 +16,16 @@ import java.util.function.Consumer;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
 
-public class LinuxCommandExecutor implements CommandExecutor{
-    Logger logger= Logger.getLogger(this.getClass().getName());
+public class LinuxCommandExecutor extends CommandExecutor {
+    Logger logger = Logger.getLogger(this.getClass().getName());
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
-    private static String sudoPassword = null;
-    private static String sudoUsername = null;
 
     private static LinuxCommandExecutor instance = new LinuxCommandExecutor();
 
     private LinuxCommandExecutor() {
 
     }
+
     @Override
     public int execute(String... command) throws IOException {
         boolean isWindows = System.getProperty("os.name")
@@ -71,29 +70,29 @@ public class LinuxCommandExecutor implements CommandExecutor{
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             future.cancel(true);
-            logger.warning("Выполнение команды прервано"+ e);
+            logger.warning("Выполнение команды прервано" + e);
         } catch (ExecutionException e) {
-            logger.warning("Ошибка при чтении вывода процесса"+ e);
+            logger.warning("Ошибка при чтении вывода процесса" + e);
         } catch (TimeoutException e) {
             future.cancel(true);
-           logger.warning("Чтение вывода заняло слишком много времени"+ e);
+            logger.warning("Чтение вывода заняло слишком много времени" + e);
         }
         return -5;
     }
 
 
     public boolean authAsRoot(String password) throws IOException {
-        sudoUsername="ulyana";
+        sudoUsername = "ulyana";
         sudoPassword = "mermaid";
         return true;
 //        this.sudoPassword = password;
+        //executeSudoCommand("update-alternatives", "--set", "iptables", "/usr/sbin/iptables-nft");
 //        return executeSudoCommand("whoami") == 0;
     }
 
     public List<String> getLastInputText() {
         return StreamGobber.getInputText();
     }
-
 
 
     private static class StreamGobber implements Runnable {
@@ -105,6 +104,7 @@ public class LinuxCommandExecutor implements CommandExecutor{
             this.inputStream = inputStream;
             this.consumer = consumer;
         }
+
         private void setRootNameFromInput() {
             Root root = Root.get();
             root.setUsername(inputText.substring(20).split(" ")[0]);
@@ -113,13 +113,13 @@ public class LinuxCommandExecutor implements CommandExecutor{
         }
 
         public static List<String> getInputText() {
-            String[] defaultInput= new String[]{"[sudo]","password","for"};
+            String[] defaultInput = new String[]{"[sudo]", "password", "for"};
             List<String> input = new LinkedList<>();
             input = Arrays.stream(inputText.split(" "))
-                    .filter(x->!x.equals(defaultInput[0]))
-                    .filter(x->!x.equals(defaultInput[1]))
-                    .filter(x->!x.equals(defaultInput[2]))
-                    .filter(x->!x.equals(sudoUsername)).collect(Collectors.toList());
+                    .filter(x -> !x.equals(defaultInput[0]))
+                    .filter(x -> !x.equals(defaultInput[1]))
+                    .filter(x -> !x.equals(defaultInput[2]))
+                    .filter(x -> !x.equals(sudoUsername)).collect(Collectors.toList());
             return input;
         }
 
@@ -135,7 +135,7 @@ public class LinuxCommandExecutor implements CommandExecutor{
                 inputText = sb.toString();
                 setRootNameFromInput();
             } catch (IOException e) {
-                System.out.println("Ошибка чтения вывода"+ e);
+                System.out.println("Ошибка чтения вывода" + e);
             }
         }
     }

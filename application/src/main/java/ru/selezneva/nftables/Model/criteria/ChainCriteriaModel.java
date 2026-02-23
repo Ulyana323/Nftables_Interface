@@ -6,7 +6,6 @@ import ru.selezneva.nftables.Model.criteria.criteriaWithParameter.ChainCriteriaP
 import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataConsumer;
 
 public class ChainCriteriaModel implements UserChoiceDataConsumer {
-
     private final String table;
     private final String policy;
     private final String chain;

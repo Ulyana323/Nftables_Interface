@@ -1,6 +1,7 @@
 package ru.selezneva.nftables.Controller;
 
 import lombok.Getter;
+import lombok.Setter;
 import ru.selezneva.nftables.Controller.Operations.chain.ChainOperation;
 import ru.selezneva.nftables.Controller.Operations.enums.OperationType;
 import ru.selezneva.nftables.Controller.Operations.rule.AddRuleOperation;
@@ -12,10 +13,15 @@ import ru.selezneva.nftables.Model.IptableNode;
 import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataSupplier;
 import ru.selezneva.nftables.View.Dialog.ChainCreateDialog;
 import ru.selezneva.nftables.View.Dialog.СhainListDialog;
+import ru.selezneva.nftables.View.Frame.FrameSwitcher;
+import ru.selezneva.nftables.View.Frame.MainFrame;
+import ru.selezneva.nftables.View.Panel.PanelSwitcher;
 import ru.selezneva.nftables.View.Panel.RuleBuildPanels.CommonCriteriaPanel;
 import ru.selezneva.nftables.View.Panel.RuleBuildPanels.SpecialCriteriaPanel;
 import ru.selezneva.nftables.View.Panel.RuleBuildPanels.TransportCriteriaPanel;
 import ru.selezneva.nftables.View.Panel.RuleBuildPanels.VerdictCriteriaPanel;
+import ru.selezneva.nftables.View.Panel.ShowPanel.LeftShowPanel;
+import ru.selezneva.nftables.View.Panel.ShowPanel.RulesShowPanel;
 import ru.selezneva.nftables.View.Panel.ShowPanel.ShowPanel;
 
 import java.beans.PropertyChangeEvent;
@@ -29,14 +35,18 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 
 @Getter
-public class MainController implements PropertyChangeListener {
+public class MainController implements PropertyChangeListener, OperationController {
     PropertyChangeSupport pcs = new PropertyChangeSupport(this);
 
     private CommonCriteriaPanel commonCriteriaPanel;
     private SpecialCriteriaPanel specialCriteriaPanel;
     private TransportCriteriaPanel transportCriteriaPanel;
     private VerdictCriteriaPanel verdictCriteriaPanel;
+    private final FrameSwitcher frameswitcher = FrameSwitcher.get();
+    private final PanelSwitcher panelSwitcher = PanelSwitcher.get();
 
+    @Setter
+    private MainFrame mainFrame;
     @Getter
     private List<IptableNode> chains;
     @Getter
@@ -56,10 +66,6 @@ public class MainController implements PropertyChangeListener {
     private ListRuleOperation listRuleOperation;
 
     private MainController() {
-    }
-
-    public void addPropertyChangeListener(PropertyChangeListener pcl) {
-        pcs.addPropertyChangeListener(pcl);
     }
 
     private void parseAllChains() throws IOException {
@@ -133,66 +139,11 @@ public class MainController implements PropertyChangeListener {
             chainOperation.doOperation(OperationType.DELETE_CHAIN);
             return;
         }
-
-        if (evt.getPropertyName().equals("parse")) {
+        if (evt.getPropertyName().equals("updateRulesList")) {
             try {
-                parseAllChains();
-                parseInterfaces();
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
-            return;
-        }
-        if (evt.getPropertyName().equals("parseTableChains")) {
-            try {
-                initTableChains();
-            } catch (IOException | ExecutionException | InterruptedException e) {
-                throw new RuntimeException(e);
-            }
-            return;
-        }
-        if (evt.getPropertyName().equals("allRulesCriteriaInit")) {
-            initRuleOperation(commonCriteriaPanel, transportCriteriaPanel, specialCriteriaPanel, verdictCriteriaPanel);
-            return;
-        }
-        if (evt.getPropertyName().equals("allChainCriteriaInit")) {
-            initChainOperation((ChainCreateDialog) evt.getNewValue());
-            return;
-        }
-        if (evt.getPropertyName().equals("InitRules")) {
-            try {
-                parseAllChains();
-                parseTableChainRule("filter", "INPUT");
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
-            return;
-        }
-        if (evt.getPropertyName().equals("updateRulesTable")) {
-            try {
-                parseTableChainRule(evt.getNewValue().toString(), "INPUT");
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
-            return;
-        }
-        if (evt.getPropertyName().equals("updateRulesChain")) {
-            try {
-                parseTableChainRule("filter", evt.getNewValue().toString());
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
-            return;
-        }
-        if (evt.getPropertyName().equals("DeleteRule")) {
-            initRuleOperation();
-            listRuleOperation.setRulesShowPanel(((ShowPanel) evt.getNewValue()).getRightShowPanel());
-            listRuleOperation.doOperation(OperationType.DELETE_RULE);
-            try {
-                String chain = ((ShowPanel) evt.getNewValue()).getLeftShowPanel().getSelectedChain();
-                String table = ((ShowPanel) evt.getNewValue()).getLeftShowPanel().getSelectedTable();
-                parseTableChainRule(table, chain);
-                ((ShowPanel) evt.getNewValue()).getRightShowPanel().updateTable();
+                String chain = mainFrame.getShowPanel().getLeftShowPanel().getSelectedChain();
+                String table = mainFrame.getShowPanel().getLeftShowPanel().getSelectedTable();
+                parseTableChainRule(table,chain);
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
@@ -210,6 +161,83 @@ public class MainController implements PropertyChangeListener {
 
     private void initRuleOperation() {
         listRuleOperation = new ListRuleOperation();
+    }
+
+    @Override
+    public void operationDoing(OperationType operationType) {
+        switch (operationType) {
+            case ADD_RULE: {
+                try {
+                    parseAllChains();
+                    parseInterfaces();
+                    mainFrame.initRuleBuilder();
+                    initRuleOperation(commonCriteriaPanel, transportCriteriaPanel, specialCriteriaPanel, verdictCriteriaPanel);
+                    frameswitcher.switchIt("builder");
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+                break;
+            }
+            case ADD_CHAIN: {
+                ChainCreateDialog chainCreateDialog = new ChainCreateDialog(mainFrame);
+                mainFrame.setChainCreateDialog(chainCreateDialog);
+                frameswitcher.addWhatToSwitch(chainCreateDialog, "newChain");
+                initChainOperation(chainCreateDialog);
+                frameswitcher.switchIt("newChain");
+                break;
+            }
+            case DELETE_CHAIN: {
+                break;
+            }
+            case DELETE_RULE: {
+                RulesShowPanel rulesShowPanel = (mainFrame.getShowPanel()).getRightShowPanel();
+                LeftShowPanel leftShowPanel = (mainFrame.getShowPanel()).getLeftShowPanel();
+                initRuleOperation();
+                listRuleOperation.setRulesShowPanel(rulesShowPanel);
+                listRuleOperation.doOperation(OperationType.DELETE_RULE);
+                try {
+                    String chain = leftShowPanel.getSelectedChain();
+                    String table = leftShowPanel.getSelectedTable();
+                    parseTableChainRule(table, chain);
+                    rulesShowPanel.updateTable();
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+                break;
+            }
+            case EDIT_CHAIN: {
+                try {
+                    initTableChains();
+                    СhainListDialog chainListDialog = new СhainListDialog(mainFrame);
+                    frameswitcher.addWhatToSwitch(chainListDialog, "chainList");
+                    frameswitcher.switchIt("chainList");
+                } catch (IOException | ExecutionException | InterruptedException e) {
+                    throw new RuntimeException(e);
+                }
+                break;
+            }
+            case AUTH: {
+                try {
+                    mainFrame.getAuthFrame().setVisible(false);
+
+                    parseAllChains();
+                    parseTableChainRule("filter", "INPUT");
+
+                    mainFrame.setShowPanel(new ShowPanel());
+
+                    panelSwitcher.addWhatToSwitch(mainFrame.getShowPanel(), "show");
+                    mainFrame.pack();
+                    mainFrame.setVisible(true);
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+                break;
+            }
+
+            default: {
+                break;
+            }
+        }
     }
 
     public static class Holder {

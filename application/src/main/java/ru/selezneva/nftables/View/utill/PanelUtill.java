@@ -1,7 +1,5 @@
 package ru.selezneva.nftables.View.utill;
 
-import ru.selezneva.nftables.View.Design.enums.Colors;
-
 import javax.swing.*;
 import java.util.List;
 
@@ -17,10 +15,9 @@ public class PanelUtill {
         });
     }
 
-
     public static String getTargetFromRadioButtons(List<JRadioButton> childs) {
         for (JRadioButton j : childs) {
-            if(j.isSelected()){
+            if (j.isSelected()) {
                 return j.getText().toUpperCase();
             }
         }
@@ -63,7 +60,7 @@ public class PanelUtill {
         if (checkBox.isSelected()) {
             range.append(start.getValue().toString()).append(":").append(end.getValue().toString());
             return range.toString();
-        }else {
+        } else {
             return "не установлен";
         }
     }
@@ -71,7 +68,7 @@ public class PanelUtill {
     public static String getSelectedCriteriaNumberFromSpinner(JCheckBox checkBox, JSpinner port) {
         if (checkBox.isSelected()) {
             return port.getValue().toString();
-        } else{
+        } else {
             return "не установлен";
         }
     }

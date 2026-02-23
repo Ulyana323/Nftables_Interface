@@ -1,10 +1,11 @@
 package ru.selezneva.nftables.Controller;
 
+import lombok.Setter;
 import ru.selezneva.nftables.Controller.Operations.enums.OperationType;
 
 import java.io.IOException;
 
-public abstract class DoOperation {
+public abstract class Operation {
     protected String commandResult;
 
     public abstract void doOperation(OperationType operationType);

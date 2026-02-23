@@ -34,8 +34,6 @@ public class ShowPanel extends BasePanel {
 
     }
 
-
-
     public void updateRules() {
         rightShowPanel.updateTable();
     }

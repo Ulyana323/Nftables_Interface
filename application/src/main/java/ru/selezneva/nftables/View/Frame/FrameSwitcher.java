@@ -6,11 +6,11 @@ import java.awt.*;
 import java.util.HashMap;
 import java.util.Map;
 
-public class Switcher implements Switch {
+public class FrameSwitcher implements Switch {
     Map<String, Component> frames = new HashMap<>();
 
-    public static Switcher get() {
-        return Switcher.Holder.I;
+    public static FrameSwitcher get() {
+        return FrameSwitcher.Holder.I;
     }
 
     @Override
@@ -32,6 +32,6 @@ public class Switcher implements Switch {
     }
 
     private static class Holder {
-        static final Switcher I = new Switcher();
+        static final FrameSwitcher I = new FrameSwitcher();
     }
 }

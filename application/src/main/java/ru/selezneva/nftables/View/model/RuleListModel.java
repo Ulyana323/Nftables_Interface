@@ -1,15 +1,16 @@
-package ru.selezneva.nftables.Model;
+package ru.selezneva.nftables.View.model;
 
 import ru.selezneva.nftables.Controller.MainController;
 import ru.selezneva.nftables.Controller.Operations.enums.ParametersRule;
 import ru.selezneva.nftables.Controller.Operations.enums.ParametersVerdict;
+import ru.selezneva.nftables.Model.Chain;
+import ru.selezneva.nftables.Model.IptableNode;
 import ru.selezneva.nftables.Model.criteria.RuleCriteriaModel;
 
 import javax.swing.table.DefaultTableModel;
 import java.util.Vector;
 
 public class RuleListModel extends DefaultTableModel {
-
     Vector<RuleCriteriaModel> rules = new Vector<>();
     Vector<String> columnNames = new Vector<>();
     Vector<Vector<String>> dataVector = new Vector<>();

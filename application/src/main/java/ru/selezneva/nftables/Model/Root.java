@@ -17,10 +17,6 @@ public class Root {
         support.addPropertyChangeListener(pcl);
     }
 
-    public void removePropertyChangeListener(PropertyChangeListener pcl) {
-        support.removePropertyChangeListener(pcl);
-    }
-
     public void setAuthorized(AuthorizeStatus newAuthorizeStatus) {
         support.firePropertyChange("auth", this.authorizeStatus, newAuthorizeStatus);
         this.authorizeStatus=newAuthorizeStatus;

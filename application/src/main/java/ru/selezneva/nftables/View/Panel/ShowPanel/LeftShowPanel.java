@@ -6,7 +6,6 @@ import ru.selezneva.nftables.Model.Chain;
 import ru.selezneva.nftables.Model.criteria.RuleCriteriaModel;
 import ru.selezneva.nftables.View.Design.DesignUtill;
 import ru.selezneva.nftables.View.Design.enums.Colors;
-import ru.selezneva.nftables.View.utill.PanelUtill;
 
 import javax.swing.*;
 import java.awt.*;
@@ -15,20 +14,20 @@ import java.util.Objects;
 
 public class LeftShowPanel extends JPanel {
     PropertyChangeSupport pcs = new PropertyChangeSupport(this);
-    JPanel choicePanel;
+    private JPanel choicePanel;
     private final ShowPanel owner;
 
     @Getter
     private String selectedChain = "INPUT";
     @Getter
-    private String selectedTable= "filter";
+    private String selectedTable = "filter";
 
 
     @Getter
     private RuleCriteriaModel model = RuleCriteriaModel.builder().build();
     private String[] tableNames = {"filter", "mangle", "nat"};
-    JComboBox<String> chains;
-    JComboBox<String> tables = new JComboBox<>(tableNames);
+    private JComboBox<String> chains;
+    private JComboBox<String> tables = new JComboBox<>(tableNames);
 
 
     public LeftShowPanel(ShowPanel owner) {
@@ -50,15 +49,19 @@ public class LeftShowPanel extends JPanel {
     private void initListeners() {
         pcs.addPropertyChangeListener(MainController.get());
         tables.addActionListener(e -> {
-            pcs.firePropertyChange("updateRulesTable", 0, tables.getSelectedItem());
-            selectedTable = Objects.requireNonNull(tables.getSelectedItem()).toString();
-            owner.updateRules();
+            updateRuleListWhenChangeChoice();
+
         });
         chains.addActionListener(e -> {
-            pcs.firePropertyChange("updateRulesChain", 0, chains.getSelectedItem());
-            selectedChain = Objects.requireNonNull(chains.getSelectedItem()).toString();
-            owner.updateRules();
+            updateRuleListWhenChangeChoice();
         });
+    }
+
+    private void updateRuleListWhenChangeChoice() {
+        selectedTable = Objects.requireNonNull(tables.getSelectedItem()).toString();
+        selectedChain = Objects.requireNonNull(chains.getSelectedItem()).toString();
+        pcs.firePropertyChange("updateRulesList", 0, selectedTable);
+        owner.updateRules();
     }
 
     private void createChoicePanel() {
@@ -70,7 +73,7 @@ public class LeftShowPanel extends JPanel {
         choice.add(tables);
         choice.add(chains);
 
-        DesignUtill.setDefaultInputDesign(tables,chains);
+        DesignUtill.setDefaultInputDesign(tables, chains);
 
         choice.setAlignmentX(Component.LEFT_ALIGNMENT);
         choicePanel = choice;

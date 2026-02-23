@@ -1,6 +1,8 @@
-package ru.selezneva.nftables.Model;
+package ru.selezneva.nftables.View.model;
 
 import ru.selezneva.nftables.Controller.MainController;
+import ru.selezneva.nftables.Model.Chain;
+import ru.selezneva.nftables.Model.IptableNode;
 
 import javax.swing.table.DefaultTableModel;
 import java.io.IOException;
