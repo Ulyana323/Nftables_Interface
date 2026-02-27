@@ -9,7 +9,7 @@ public class ChainCriteriaModel implements UserChoiceDataConsumer {
     private final String table;
     private final String policy;
     private final String chain;
-    private final ChainCriteriaParameter criteria;
+    private final Criteria criteria;
 
     private ChainCriteriaModel(Builder b) {
         this.table = b.table;
@@ -28,7 +28,7 @@ public class ChainCriteriaModel implements UserChoiceDataConsumer {
         private String policy;
         private String chain;
 
-        ChainCriteriaParameter params = new ChainCriteriaParameter(null);
+        ChainCriteriaParameter params = new ChainCriteriaParameter();
 
         public ChainCriteriaModel build() {
             return new ChainCriteriaModel(this);

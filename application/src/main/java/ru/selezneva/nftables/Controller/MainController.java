@@ -1,5 +1,6 @@
 package ru.selezneva.nftables.Controller;
 
+import com.google.common.base.Preconditions;
 import lombok.Getter;
 import lombok.Setter;
 import ru.selezneva.nftables.Controller.Operations.chain.ChainOperation;
@@ -38,6 +39,8 @@ import java.util.concurrent.Future;
 public class MainController implements PropertyChangeListener, OperationController {
     PropertyChangeSupport pcs = new PropertyChangeSupport(this);
 
+    private static MainController instance = new MainController();
+
     private CommonCriteriaPanel commonCriteriaPanel;
     private SpecialCriteriaPanel specialCriteriaPanel;
     private TransportCriteriaPanel transportCriteriaPanel;
@@ -66,6 +69,11 @@ public class MainController implements PropertyChangeListener, OperationControll
     private ListRuleOperation listRuleOperation;
 
     private MainController() {
+    }
+
+    public static MainController get() {
+        Preconditions.checkState(instance != null);
+        return instance;
     }
 
     private void parseAllChains() throws IOException {
@@ -103,9 +111,6 @@ public class MainController implements PropertyChangeListener, OperationControll
         this.interfaces = parseInterfaces.parse();
     }
 
-    public static MainController get() {
-        return Holder.controller;
-    }
 
     @Override
     public void propertyChange(PropertyChangeEvent evt) {
@@ -143,7 +148,7 @@ public class MainController implements PropertyChangeListener, OperationControll
             try {
                 String chain = mainFrame.getShowPanel().getLeftShowPanel().getSelectedChain();
                 String table = mainFrame.getShowPanel().getLeftShowPanel().getSelectedTable();
-                parseTableChainRule(table,chain);
+                parseTableChainRule(table, chain);
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
@@ -239,11 +244,5 @@ public class MainController implements PropertyChangeListener, OperationControll
             }
         }
     }
-
-    public static class Holder {
-        static final MainController controller = new MainController();
-
-    }
-
 
 }

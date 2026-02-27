@@ -8,8 +8,8 @@ import java.util.EnumMap;
 
 public class ChainCriteriaParameter extends Criteria {
 
-    public ChainCriteriaParameter(RuleCriteriaModel owner){
-        super(owner);
+    public ChainCriteriaParameter(){
+        super();
         this.paramerers= new EnumMap<>(ParametersCommon.class);
     }
 

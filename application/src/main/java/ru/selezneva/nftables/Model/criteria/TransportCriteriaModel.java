@@ -20,7 +20,7 @@ public class TransportCriteriaModel implements UserChoiceDataConsumer {
     private final String destRangePort;
     private final String icmpType;
     private String flagsTCP;
-    private final TransportCriteriaParameter criteria;
+    private final Criteria criteria;
     public static Builder Builder() {
         return new Builder();
     }
@@ -57,7 +57,7 @@ public class TransportCriteriaModel implements UserChoiceDataConsumer {
         private String destRangePort = "не установлен";
         private String icmpType = "не установлен";
         private String flagsTCP = "не установлены";
-        private TransportCriteriaParameter criteria = new TransportCriteriaParameter(null);
+        private TransportCriteriaParameter criteria = new TransportCriteriaParameter();
 
         public TransportCriteriaModel build() {
             return new TransportCriteriaModel(this);

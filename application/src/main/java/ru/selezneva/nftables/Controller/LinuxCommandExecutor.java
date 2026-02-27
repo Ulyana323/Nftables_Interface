@@ -23,7 +23,6 @@ public class LinuxCommandExecutor extends CommandExecutor {
     private static LinuxCommandExecutor instance = new LinuxCommandExecutor();
 
     private LinuxCommandExecutor() {
-
     }
 
     @Override

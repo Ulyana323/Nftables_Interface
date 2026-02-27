@@ -9,8 +9,8 @@ import java.util.EnumMap;
 public class RuleCriteriaParameter extends Criteria {
 
 
-    public RuleCriteriaParameter(RuleCriteriaModel owner) {
-        super(owner);
+    public RuleCriteriaParameter() {
+        super();
         this.paramerers = new EnumMap<>(ParametersRule.class);
     }
 

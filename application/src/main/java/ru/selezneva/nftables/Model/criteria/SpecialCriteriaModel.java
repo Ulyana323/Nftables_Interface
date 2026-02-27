@@ -11,7 +11,7 @@ public class SpecialCriteriaModel implements UserChoiceDataConsumer {
     private final String sMAc ;
     private final String state;
     private final String TTL;
-    private final SpecialCriteriaParameter criteria;
+    private final Criteria criteria;
 
     private SpecialCriteriaModel(Builder b) {
         this.sMAc = b.sMAc;
@@ -34,7 +34,7 @@ public class SpecialCriteriaModel implements UserChoiceDataConsumer {
         private String sMAc = "не установлен";
         private String state= "не установлен";
         private String TTL = "не установлен";
-        private SpecialCriteriaParameter criteria = new SpecialCriteriaParameter(null);
+        private SpecialCriteriaParameter criteria = new SpecialCriteriaParameter();
 
         public SpecialCriteriaModel build() {
             return new SpecialCriteriaModel(this);

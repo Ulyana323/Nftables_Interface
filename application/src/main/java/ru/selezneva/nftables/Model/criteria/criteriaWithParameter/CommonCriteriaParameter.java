@@ -9,8 +9,8 @@ import ru.selezneva.nftables.Model.criteria.RuleCriteriaModel;
 import java.util.EnumMap;
 
 public class CommonCriteriaParameter extends Criteria {
-    public CommonCriteriaParameter(RuleCriteriaModel owner) {
-        super(owner);
+    public CommonCriteriaParameter() {
+        super();
         this.paramerers= new EnumMap<>(ParametersCommon.class);
 
     }

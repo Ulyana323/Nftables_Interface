@@ -13,7 +13,7 @@ public class VerdictCriteriaModel implements UserChoiceDataConsumer {
     private final String toChain;
     private final String log_prefix;
     private final String log_level;
-    private final VerdictCriteriaParameter criteria;
+    private final Criteria criteria;
 
 
     private VerdictCriteriaModel(Builder b) {
@@ -40,7 +40,7 @@ public class VerdictCriteriaModel implements UserChoiceDataConsumer {
         private String toChain = "не установлена";
         private String log_prefix = "не установлен";
         private String log_level = "не установлен";
-        private VerdictCriteriaParameter criteria = new VerdictCriteriaParameter(null);
+        private VerdictCriteriaParameter criteria = new VerdictCriteriaParameter();
 
         public VerdictCriteriaModel build() {
             return new VerdictCriteriaModel(this);

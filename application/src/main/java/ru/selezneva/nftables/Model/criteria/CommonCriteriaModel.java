@@ -20,7 +20,7 @@ public class CommonCriteriaModel implements UserChoiceDataConsumer {
     private final String toInterface;
     private final boolean fragments;
     private final String chain;
-    private final CommonCriteriaParameter criteria;
+    private final Criteria criteria;
 
     public static Builder Builder() {
         return new Builder();
@@ -59,7 +59,7 @@ public class CommonCriteriaModel implements UserChoiceDataConsumer {
         private String table;
         private boolean fragments;
         private  String chain;
-        private CommonCriteriaParameter criteria=new CommonCriteriaParameter(null);
+        private CommonCriteriaParameter criteria=new CommonCriteriaParameter();
 
         public CommonCriteriaModel build() {
             return new CommonCriteriaModel(this);
