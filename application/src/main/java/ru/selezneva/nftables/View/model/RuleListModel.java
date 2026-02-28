@@ -1,5 +1,6 @@
 package ru.selezneva.nftables.View.model;
 
+import lombok.Getter;
 import ru.selezneva.nftables.Controller.MainController;
 import ru.selezneva.nftables.Controller.Operations.enums.ParametersRule;
 import ru.selezneva.nftables.Controller.Operations.enums.ParametersVerdict;
@@ -12,6 +13,7 @@ import java.util.Vector;
 
 public class RuleListModel extends DefaultTableModel {
     Vector<RuleCriteriaModel> rules = new Vector<>();
+    @Getter
     Vector<String> columnNames = new Vector<>();
     Vector<Vector<String>> dataVector = new Vector<>();
 

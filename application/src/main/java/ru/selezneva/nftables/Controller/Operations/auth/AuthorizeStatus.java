@@ -1,4 +1,4 @@
-package ru.selezneva.nftables.Controller.Auth;
+package ru.selezneva.nftables.Controller.Operations.auth;
 
 public enum AuthorizeStatus {
     AUTHORIZED,

@@ -1,7 +1,7 @@
 package ru.selezneva.nftables.Model;
 
 import com.google.common.base.Preconditions;
-import ru.selezneva.nftables.Controller.Auth.AuthorizeStatus;
+import ru.selezneva.nftables.Controller.Operations.auth.AuthorizeStatus;
 
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;

@@ -6,7 +6,21 @@ import ru.selezneva.nftables.View.utill.StringUtill;
 import java.io.IOException;
 import java.util.concurrent.ExecutionException;
 
+
+/**
+ * Класс для ввода сырых iptables команд
+ */
 public class ExpertService {
+    private ExpertService() {
+
+    }
+
+    /**
+     * Ввод  iptables команды
+     *
+     * @param command
+     * @return вывод введенной команды
+     */
     public static String enterRawNFTCommand(String... command) throws IOException, ExecutionException, InterruptedException {
         LinuxCommandExecutor linuxCommandExecutor = LinuxCommandExecutor.getInstance();
         linuxCommandExecutor.execute(command);

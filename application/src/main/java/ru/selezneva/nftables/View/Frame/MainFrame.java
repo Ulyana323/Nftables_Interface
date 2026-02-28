@@ -2,7 +2,7 @@ package ru.selezneva.nftables.View.Frame;
 
 import lombok.Getter;
 import lombok.Setter;
-import ru.selezneva.nftables.Controller.Auth.AuthorizeStatus;
+import ru.selezneva.nftables.Controller.Operations.auth.AuthorizeStatus;
 import ru.selezneva.nftables.Controller.MainController;
 import ru.selezneva.nftables.Controller.Operations.enums.OperationType;
 import ru.selezneva.nftables.Model.Root;
@@ -62,11 +62,12 @@ public class MainFrame extends BaseFrame implements PropertyChangeListener {
         setLayout(new BorderLayout());
         setSize(new Dimension(700, 300));
         setVisible(false);
-        pack();
         setJMenuBar(createUpMenu());
         setLocationRelativeTo(null);
         setBackground(Colors.FIELD_FOR_INPUT.getColor());
         add(panelSwitcher, BorderLayout.CENTER);
+
+        pack();
     }
 
     public void initRuleBuilder() {

@@ -1,6 +1,5 @@
 package ru.selezneva.nftables.Controller;
 
-
 import com.google.common.base.Preconditions;
 import ru.selezneva.nftables.Model.Root;
 
@@ -17,6 +16,8 @@ import java.util.logging.Logger;
 import java.util.stream.Collectors;
 
 public class LinuxCommandExecutor extends CommandExecutor {
+    private static String sudoPassword = null;
+    private static String sudoUsername = null;
     Logger logger = Logger.getLogger(this.getClass().getName());
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
 
@@ -50,7 +51,7 @@ public class LinuxCommandExecutor extends CommandExecutor {
 
         StringBuilder cmd = new StringBuilder("sudo -S");
         Arrays.stream(command).forEach(x -> cmd.append(" ").append(x));
-        System.out.println(cmd.toString());
+        System.out.println(cmd);
         builder.command(cmd.toString().split(" "));
         builder.redirectErrorStream(true);
         Process process = builder.start();

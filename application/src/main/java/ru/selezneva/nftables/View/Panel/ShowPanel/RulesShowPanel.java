@@ -6,7 +6,10 @@ import ru.selezneva.nftables.View.Design.DesignUtill;
 import ru.selezneva.nftables.View.Design.enums.Colors;
 
 import javax.swing.*;
+import javax.swing.table.DefaultTableColumnModel;
+import javax.swing.table.TableColumn;
 import java.awt.*;
+import java.util.Vector;
 
 public class RulesShowPanel extends JPanel {
     JPanel rulesPanel;
@@ -34,25 +37,31 @@ public class RulesShowPanel extends JPanel {
 
     private void createRulesPanel() {
         rulesPanel = new JPanel(new BorderLayout());
-        rulesTable = new JTable(new RuleListModel());
+        RuleListModel ruleListModel=new RuleListModel();
+        rulesTable = new JTable(ruleListModel);
+
         JScrollPane scrollPane = new JScrollPane(rulesTable);
         scrollPane.setPreferredSize(new Dimension(800, 300));
         rulesPanel.add(scrollPane, BorderLayout.CENTER);
 
         DesignUtill.setDefaultTable(rulesTable);
         rulesTable.setEditingColumn(JTable.AUTO_RESIZE_OFF);
-        rulesTable.getColumnModel().getColumn(0).setPreferredWidth(5);
-        rulesTable.getColumnModel().getColumn(1).setPreferredWidth(20);
-        rulesTable.getColumnModel().getColumn(2).setPreferredWidth(20);
-        rulesTable.getColumnModel().getColumn(3).setPreferredWidth(20);
-        rulesTable.getColumnModel().getColumn(4).setPreferredWidth(20);
+        setColumnsSizes();
     }
 
     public void updateTable() {
         rulesTable.clearSelection();
-
         rulesTable.setModel(new RuleListModel());
+        setColumnsSizes();
         rulesTable.repaint();
+    }
+
+    private void setColumnsSizes(){
+        rulesTable.getColumnModel().getColumn(0).setMaxWidth(65);
+        rulesTable.getColumnModel().getColumn(1).setPreferredWidth(100);
+        rulesTable.getColumnModel().getColumn(2).setPreferredWidth(200);
+        rulesTable.getColumnModel().getColumn(3).setPreferredWidth(600);
+        rulesTable.getColumnModel().getColumn(4).setPreferredWidth(205);
     }
 
     private void initListeners() {
