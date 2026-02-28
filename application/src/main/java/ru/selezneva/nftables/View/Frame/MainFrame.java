@@ -60,7 +60,7 @@ public class MainFrame extends BaseFrame implements PropertyChangeListener {
 
     private void initLayout() {
         setLayout(new BorderLayout());
-        setSize(new Dimension(700, 300));
+        setMinimumSize(new Dimension(1200, 400));
         setVisible(false);
         setJMenuBar(createUpMenu());
         setLocationRelativeTo(null);
