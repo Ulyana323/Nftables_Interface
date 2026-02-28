@@ -57,11 +57,11 @@ public class RulesShowPanel extends JPanel {
     }
 
     private void setColumnsSizes(){
-        rulesTable.getColumnModel().getColumn(0).setMaxWidth(65);
-        rulesTable.getColumnModel().getColumn(1).setPreferredWidth(100);
-        rulesTable.getColumnModel().getColumn(2).setPreferredWidth(200);
-        rulesTable.getColumnModel().getColumn(3).setPreferredWidth(600);
-        rulesTable.getColumnModel().getColumn(4).setPreferredWidth(205);
+        rulesTable.getColumnModel().getColumn(0).setMinWidth(65);
+        rulesTable.getColumnModel().getColumn(1).setMinWidth(100);
+        rulesTable.getColumnModel().getColumn(2).setMinWidth(150);
+        rulesTable.getColumnModel().getColumn(3).setMinWidth(400);
+        rulesTable.getColumnModel().getColumn(4).setMinWidth(150);
     }
 
     private void initListeners() {
