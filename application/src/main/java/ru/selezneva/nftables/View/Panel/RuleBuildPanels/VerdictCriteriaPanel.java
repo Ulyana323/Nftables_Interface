@@ -178,9 +178,9 @@ public class VerdictCriteriaPanel extends BasePanel implements UserChoiceDataSup
     }
 
     private void initListeners() {
-        PanelUtill.initCheckBoxlistener(logLevelCheckBox, Collections.singletonList(logLevelCheck));
-        PanelUtill.initCheckBoxlistener(logPrefxCheckBox, Collections.singletonList(prefixField));
-        PanelUtill.initCheckBoxlistener(toChainCheckBox, Collections.singletonList(chain));
+        PanelUtill.initCheckBoxListener(logLevelCheckBox, Collections.singletonList(logLevelCheck));
+        PanelUtill.initCheckBoxListener(logPrefxCheckBox, Collections.singletonList(prefixField));
+        PanelUtill.initCheckBoxListener(toChainCheckBox, Collections.singletonList(chain));
         PanelUtill.initRadioButtonlistener(logRudioButton, ImmutableList.of(logLevelCheckBox,logPrefxCheckBox));
         PanelUtill.initRadioButtonlistener(jumpRudioButton, ImmutableList.of(toChainCheckBox, chain));
         addPropertyChangeListener(MainController.get());

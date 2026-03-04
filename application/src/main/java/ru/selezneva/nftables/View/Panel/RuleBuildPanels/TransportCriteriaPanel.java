@@ -11,7 +11,6 @@ import ru.selezneva.nftables.View.utill.PanelUtill;
 
 import javax.swing.*;
 import java.awt.*;
-import java.text.ParseException;
 import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
@@ -104,7 +103,7 @@ public class TransportCriteriaPanel extends BasePanel implements UserChoiceDataS
         gbc.gridx = 1;
         gbc.anchor = GridBagConstraints.WEST;
         add(sP, gbc);
-        PanelUtill.initCheckBoxlistener(sourcePortCheckbox, Collections.singletonList(sP));
+        PanelUtill.initCheckBoxListener(sourcePortCheckbox, Collections.singletonList(sP));
 
         gbc.gridx = 2;
         gbc.anchor = GridBagConstraints.EAST;
@@ -114,7 +113,7 @@ public class TransportCriteriaPanel extends BasePanel implements UserChoiceDataS
         gbc.gridx = 3;
         gbc.anchor = GridBagConstraints.WEST;
         add(sourceStartRangePort, gbc);
-        PanelUtill.initCheckBoxlistener(sourcePortRangeCheckbox, Collections.singletonList(sourceStartRangePort));
+        PanelUtill.initCheckBoxListener(sourcePortRangeCheckbox, Collections.singletonList(sourceStartRangePort));
 
         gbc.gridx = 4;
         gbc.anchor = GridBagConstraints.WEST;
@@ -122,7 +121,7 @@ public class TransportCriteriaPanel extends BasePanel implements UserChoiceDataS
         gbc.gridx = 5;
         gbc.anchor = GridBagConstraints.WEST;
         add(sourceEndRangePort, gbc);
-        PanelUtill.initCheckBoxlistener(sourcePortRangeCheckbox, Collections.singletonList(sourceEndRangePort));
+        PanelUtill.initCheckBoxListener(sourcePortRangeCheckbox, Collections.singletonList(sourceEndRangePort));
         sourcePortRangeCheckbox.setBackground(this.getBackground());
 
         // Порт назначения
@@ -135,7 +134,7 @@ public class TransportCriteriaPanel extends BasePanel implements UserChoiceDataS
         gbc.gridx = 1;
         gbc.anchor = GridBagConstraints.WEST;
         add(dP, gbc);
-        PanelUtill.initCheckBoxlistener(destPortCheckbox, Collections.singletonList(dP));
+        PanelUtill.initCheckBoxListener(destPortCheckbox, Collections.singletonList(dP));
 
         gbc.gridx = 2;
         gbc.anchor = GridBagConstraints.EAST;
@@ -146,7 +145,7 @@ public class TransportCriteriaPanel extends BasePanel implements UserChoiceDataS
         gbc.gridx = 3;
         gbc.anchor = GridBagConstraints.WEST;
         add(destStartRangePort, gbc);
-        PanelUtill.initCheckBoxlistener(destPortRangeCheckbox, Collections.singletonList(destStartRangePort));
+        PanelUtill.initCheckBoxListener(destPortRangeCheckbox, Collections.singletonList(destStartRangePort));
 
 
         gbc.gridx = 4;
@@ -156,7 +155,7 @@ public class TransportCriteriaPanel extends BasePanel implements UserChoiceDataS
         gbc.gridx = 5;
         gbc.anchor = GridBagConstraints.WEST;
         add(destEndRangePort, gbc);
-        PanelUtill.initCheckBoxlistener(destPortRangeCheckbox, Collections.singletonList(destEndRangePort));
+        PanelUtill.initCheckBoxListener(destPortRangeCheckbox, Collections.singletonList(destEndRangePort));
 
         // Флаги TCP
         gbc.gridx = 0;
@@ -178,7 +177,7 @@ public class TransportCriteriaPanel extends BasePanel implements UserChoiceDataS
         }
         add(flagsPanel, gbc);
         flagsPanel.setBackground(this.getBackground());
-        PanelUtill.initCheckBoxlistener(flagsCheckbox, flagsCheck);
+        PanelUtill.initCheckBoxListener(flagsCheckbox, flagsCheck);
 
         // Заголовок ICMP
         gbc.gridx = 0;
@@ -199,7 +198,7 @@ public class TransportCriteriaPanel extends BasePanel implements UserChoiceDataS
         gbc.anchor = GridBagConstraints.WEST;
         ICMPTypes.setPreferredSize(new Dimension(150, 25));
         add(ICMPTypes, gbc);
-        PanelUtill.initCheckBoxlistener(ICMPTypeCheckbox, Collections.singletonList(ICMPTypes));
+        PanelUtill.initCheckBoxListener(ICMPTypeCheckbox, Collections.singletonList(ICMPTypes));
 
 
         setBorder(BorderFactory.createLoweredBevelBorder());

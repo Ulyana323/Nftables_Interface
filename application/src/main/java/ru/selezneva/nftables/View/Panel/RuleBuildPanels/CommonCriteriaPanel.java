@@ -8,19 +8,17 @@ import ru.selezneva.nftables.Model.criteria.CommonCriteriaModel;
 import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataConsumer;
 import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataSupplier;
 import ru.selezneva.nftables.View.Design.DesignUtill;
-import ru.selezneva.nftables.View.Design.enums.Colors;
 import ru.selezneva.nftables.View.Panel.BasePanel;
 import ru.selezneva.nftables.View.utill.PanelUtill;
 
 import javax.swing.*;
-import javax.swing.border.BevelBorder;
 import javax.swing.text.MaskFormatter;
 import java.awt.*;
 import java.io.IOException;
 import java.text.ParseException;
 import java.util.Collections;
 
-import static ru.selezneva.nftables.View.utill.PanelUtill.initCheckBoxlistener;
+import static ru.selezneva.nftables.View.utill.PanelUtill.initCheckBoxListener;
 
 public class CommonCriteriaPanel extends BasePanel implements UserChoiceDataSupplier {
     @Getter
@@ -126,11 +124,11 @@ public class CommonCriteriaPanel extends BasePanel implements UserChoiceDataSupp
 
 
     private void initListeners() {
-        initCheckBoxlistener(sourceIP, Collections.singletonList(sIP));
-        initCheckBoxlistener(destIPCheckbox, Collections.singletonList(dIP));
-        initCheckBoxlistener(interfaceInCheckbox, Collections.singletonList(interfceIn));
-        initCheckBoxlistener(interfaceOutCheckbox, Collections.singletonList(interfaceOut));
-        initCheckBoxlistener(packageLengthCheckbox, Collections.singletonList(packageLength));
+        initCheckBoxListener(sourceIP, Collections.singletonList(sIP));
+        initCheckBoxListener(destIPCheckbox, Collections.singletonList(dIP));
+        initCheckBoxListener(interfaceInCheckbox, Collections.singletonList(interfceIn));
+        initCheckBoxListener(interfaceOutCheckbox, Collections.singletonList(interfaceOut));
+        initCheckBoxListener(packageLengthCheckbox, Collections.singletonList(packageLength));
 
     }
 

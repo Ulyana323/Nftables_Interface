@@ -1,21 +1,49 @@
 package ru.selezneva.nftables.View.utill;
 
-import javax.swing.*;
-import java.util.List;
+import javax.swing.JComboBox;
+import javax.swing.JComponent;
+import javax.swing.JTextField;
+import javax.swing.JCheckBox;
+import javax.swing.JRadioButton;
+import javax.swing.JSpinner;
+import javax.swing.JToggleButton;
 
-public class PanelUtill {
-    public static void initCheckBoxlistener(JCheckBox parent, List<? extends JComponent> childs) {
-        for (JComponent j : childs) {
+
+import java.util.List;
+import java.util.Objects;
+
+/**
+ * Утилитный класс для считывания информации с компонентов панелей.
+ */
+public final class PanelUtill {
+    private PanelUtill() {
+
+    }
+
+    /**
+     * Подписать компоненты на события переключения чекбокса.
+     *
+     * @param parent чекбокс
+     * @param children компоненты
+     */
+    public static void initCheckBoxListener(final JCheckBox parent, final List<? extends JComponent> children) {
+        for (JComponent j : children) {
             j.setEnabled(parent.isSelected());
         }
         parent.addItemListener(e -> {
-            for (JComponent j : childs) {
+            for (JComponent j : children) {
                 j.setEnabled(parent.isSelected());
             }
         });
     }
 
-    public static String getTargetFromRadioButtons(List<JRadioButton> childs) {
+    /**
+     * Получить значения вердикта с кнопок.
+     *
+     * @param childs кнопки.
+     * @return название вердикта или вердикт по умолчанию
+     */
+    public static String getTargetFromRadioButtons(final List<JRadioButton> childs) {
         for (JRadioButton j : childs) {
             if (j.isSelected()) {
                 return j.getText().toUpperCase();
@@ -24,7 +52,14 @@ public class PanelUtill {
         return " -j ACCEPT";
     }
 
-    public static String getStatesFromToggleButtons(JCheckBox parent, JToggleButton... buttons) {
+    /**
+     * Получить значения состояний.
+     *
+     * @param parent  чекбокс условия используется ли сам параметр состояния
+     * @param buttons кнопки со значениями состояний
+     * @return значение параметра состояния или "не установлен", если флаг не установлен
+     */
+    public static String getStatesFromToggleButtons(final JCheckBox parent, final JToggleButton... buttons) {
         StringBuilder str = new StringBuilder();
         if (parent.isSelected()) {
             for (JToggleButton button : buttons) {
@@ -37,7 +72,13 @@ public class PanelUtill {
         return "не установлено";
     }
 
-    public static void initRadioButtonlistener(JRadioButton parent, List<? extends JComponent> childs) {
+    /**
+     * Подписать компоненты на реагирование отображением при изменении состояния кнопки.
+     *
+     * @param parent кнопка
+     * @param childs компоненты
+     */
+    public static void initRadioButtonlistener(final JRadioButton parent, final List<? extends JComponent> childs) {
         for (JComponent j : childs) {
             j.setEnabled(parent.isSelected());
         }
@@ -48,14 +89,29 @@ public class PanelUtill {
         });
     }
 
-    public static String getSelectedCriteriaFieldValue(JCheckBox checkBox, JTextField component) {
+    /**
+     * Получить значение параметра c текстового поля, в зависимости от состояния чекбокса.
+     *
+     * @param checkBox  флаг
+     * @param component поле со значением
+     * @return или "не установлен", если флаг не установлен
+     */
+    public static String getSelectedCriteriaFieldValue(final JCheckBox checkBox, final JTextField component) {
         if (checkBox.isSelected()) {
             return component.getText();
         }
         return "не установлен";
     }
 
-    public static String getSelectedCriteriaRangePort(JCheckBox checkBox, JSpinner start, JSpinner end) {
+    /**
+     * Получить диапазон портов со спиннеров.
+     *
+     * @param checkBox флаг использования параметра правила
+     * @param start    спиннер с начальным портом диапазона
+     * @param end      спиннер с конечным портом диапазона
+     * @return отформатированный диапазон портов или "не установлен", если флаг не установлен
+     */
+    public static String getSelectedCriteriaRangePort(final JCheckBox checkBox, final JSpinner start, final JSpinner end) {
         StringBuilder range = new StringBuilder();
         if (checkBox.isSelected()) {
             range.append(start.getValue().toString()).append(":").append(end.getValue().toString());
@@ -65,7 +121,14 @@ public class PanelUtill {
         }
     }
 
-    public static String getSelectedCriteriaNumberFromSpinner(JCheckBox checkBox, JSpinner port) {
+    /**
+     * Получить значения порта со спиннера.
+     *
+     * @param checkBox флаг использования значения.
+     * @param port     порт.
+     * @return значение параметра или "не установлен", если флаг не установлен
+     */
+    public static String getSelectedCriteriaNumberFromSpinner(final JCheckBox checkBox, final JSpinner port) {
         if (checkBox.isSelected()) {
             return port.getValue().toString();
         } else {
@@ -73,15 +136,28 @@ public class PanelUtill {
         }
     }
 
-
-    public static Object getSelectedCriteriaComboBoxValue(JCheckBox checkBox, JComboBox<String> component) {
+    /**
+     * Получить значение любого параметра с комбокса.
+     *
+     * @param checkBox  флаг используется ли параметр
+     * @param component компонент с введенным пользователем параметром
+     * @return начение параметра или "не установлен", если флаг не установлен
+     */
+    public static Object getSelectedCriteriaComboBoxValue(final JCheckBox checkBox, final JComboBox<String> component) {
         if (checkBox.isSelected()) {
-            return component.getSelectedItem().toString();
+            return Objects.requireNonNull(component.getSelectedItem()).toString();
         }
         return "не установлен";
     }
 
-    public static String getSelectedTCPFlagsFromListCheckBox(JCheckBox parent, List<JCheckBox> flags) {
+    /**
+     * Получить значения для параметра TCP флагов.
+     *
+     * @param parent флаг
+     * @param flags  набор предлагаемый флагов
+     * @return значение параметра или "не установлен", если флаг не установлен
+     */
+    public static String getSelectedTCPFlagsFromListCheckBox(final JCheckBox parent, final List<JCheckBox> flags) {
         StringBuilder result = new StringBuilder();
         if (parent.isSelected()) {
             for (JCheckBox flag : flags) {

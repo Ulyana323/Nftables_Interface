@@ -82,15 +82,15 @@ public class SpecialCriteriaPanel extends BasePanel implements UserChoiceDataSup
             TTL.setEnabled(time.isSelected());
         });
         TTL.setEnabled(time.isSelected());
-        PanelUtill.initCheckBoxlistener(sourseIPCheckBox, Collections.singletonList(ipCombo));
-        PanelUtill.initCheckBoxlistener(operationCheckBox, Collections.singletonList(opCombo));
-        PanelUtill.initCheckBoxlistener(sourceMACCheckBox, Collections.singletonList(sMAc));
+        PanelUtill.initCheckBoxListener(sourseIPCheckBox, Collections.singletonList(ipCombo));
+        PanelUtill.initCheckBoxListener(operationCheckBox, Collections.singletonList(opCombo));
+        PanelUtill.initCheckBoxListener(sourceMACCheckBox, Collections.singletonList(sMAc));
         List<JToggleButton> statesList = new ArrayList<>();
         statesList.add(stateESTABLISHED);
         statesList.add(stateNEW);
         statesList.add(stateINVAID);
         statesList.add(stateRELATED);
-        PanelUtill.initCheckBoxlistener(state,statesList);
+        PanelUtill.initCheckBoxListener(state,statesList);
     }
 
     @Override
