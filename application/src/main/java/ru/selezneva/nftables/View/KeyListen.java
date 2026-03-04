@@ -21,5 +21,4 @@ public abstract class KeyListen implements KeyListener {
 
      protected abstract void key(KeyEvent e);
 
-
 }

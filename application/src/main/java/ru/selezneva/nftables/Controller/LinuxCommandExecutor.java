@@ -1,37 +1,40 @@
 package ru.selezneva.nftables.Controller;
 
-import com.google.common.base.Preconditions;
-import ru.selezneva.nftables.Model.Root;
-
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+
 import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.concurrent.*;
+
+import java.util.concurrent.Executors;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeoutException;
+import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
+
+import com.google.common.base.Preconditions;
+import ru.selezneva.nftables.Model.Root;
 
 /**
  * Класс для выполнения команд в консоли Linux.
  */
 public final class LinuxCommandExecutor extends CommandExecutor {
-    /**
-     * Пароль пользователя.
-     */
-    private static String sudoPassword;
-    /**
-     * username пользователя.
-     */
-    private static String sudoUsername;
-    private Logger logger = Logger.getLogger(this.getClass().getName());
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
-    private static LinuxCommandExecutor instance = new LinuxCommandExecutor();
     private static final int TIMEOUT_SEC = 20;
     private static final int EXIT_FAIL_CODE = -555;
+    private static final int START_OF_INPUT_INDEX = 20;
+    private static LinuxCommandExecutor instance = new LinuxCommandExecutor();
+    private static String sudoPassword = null;
+    private static String sudoUsername = null;
+    private Logger logger = Logger.getLogger(this.getClass().getName());
+    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+
 
     private LinuxCommandExecutor() {
     }
@@ -105,7 +108,7 @@ public final class LinuxCommandExecutor extends CommandExecutor {
      * @return успешная/неуспешная авторизация
      * @throws IOException
      */
-    public boolean authAsRoot(String password) throws IOException {
+    public boolean authAsRoot(final String password) throws IOException {
         sudoUsername = "ulyana";
         sudoPassword = "mermaid";
         return true;
@@ -123,18 +126,18 @@ public final class LinuxCommandExecutor extends CommandExecutor {
 
 
     private static class StreamGobber implements Runnable {
+        private static String inputText;
         private final InputStream inputStream;
         private final Consumer<String> consumer;
-        private static String inputText;
 
-        public StreamGobber(InputStream inputStream, Consumer<String> consumer) {
+         StreamGobber(final InputStream inputStream, final Consumer<String> consumer) {
             this.inputStream = inputStream;
             this.consumer = consumer;
         }
 
         private void setRootNameFromInput() {
             Root root = Root.get();
-            root.setUsername(inputText.substring(20).split(" ")[0]);
+            root.setUsername(inputText.substring(START_OF_INPUT_INDEX).split(" ")[0]);
             System.out.println(root.getUsername());
             sudoUsername = root.getUsername();
         }
