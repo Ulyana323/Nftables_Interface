@@ -15,19 +15,37 @@ import java.util.function.Consumer;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
 
-public class LinuxCommandExecutor extends CommandExecutor {
-    private static String sudoPassword = null;
-    private static String sudoUsername = null;
-    Logger logger = Logger.getLogger(this.getClass().getName());
+/**
+ * Класс для выполнения команд в консоли Linux.
+ */
+public final class LinuxCommandExecutor extends CommandExecutor {
+    /**
+     * Пароль пользователя.
+     */
+    private static String sudoPassword;
+    /**
+     * username пользователя.
+     */
+    private static String sudoUsername;
+    private Logger logger = Logger.getLogger(this.getClass().getName());
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
-
     private static LinuxCommandExecutor instance = new LinuxCommandExecutor();
+    private static final int TIMEOUT_SEC = 20;
+    private static final int EXIT_FAIL_CODE = -555;
 
     private LinuxCommandExecutor() {
     }
 
+    /**
+     * Выполнить команду с правами sudo.
+     *
+     * @param command список слов команды
+     * @return статус код выполнения
+     * @throws IOException
+     */
+
     @Override
-    public int execute(String... command) throws IOException {
+    public int execute(final String... command) throws IOException {
         boolean isWindows = System.getProperty("os.name")
                 .toLowerCase().startsWith("windows");
         if (isWindows) {
@@ -36,7 +54,7 @@ public class LinuxCommandExecutor extends CommandExecutor {
         return executeSudoCommand(command);
     }
 
-    private int executeSudoCommand(String... command) throws IOException {
+    private int executeSudoCommand(final String... command) throws IOException {
         boolean isWindows = System.getProperty("os.name")
                 .toLowerCase().startsWith("windows");
         if (isWindows) {
@@ -64,7 +82,7 @@ public class LinuxCommandExecutor extends CommandExecutor {
 
         try {
             int exitCode = process.waitFor();
-            future.get(20, TimeUnit.SECONDS);
+            future.get(TIMEOUT_SEC, TimeUnit.SECONDS);
             System.out.println("КОД завершения: " + exitCode);
             return exitCode;
         } catch (InterruptedException e) {
@@ -77,10 +95,16 @@ public class LinuxCommandExecutor extends CommandExecutor {
             future.cancel(true);
             logger.warning("Чтение вывода заняло слишком много времени" + e);
         }
-        return -5;
+        return EXIT_FAIL_CODE;
     }
 
-
+    /**
+     * Авторизоваться как sudo с помощью пароля.
+     *
+     * @param password пароль от sudo
+     * @return успешная/неуспешная авторизация
+     * @throws IOException
+     */
     public boolean authAsRoot(String password) throws IOException {
         sudoUsername = "ulyana";
         sudoPassword = "mermaid";
@@ -90,6 +114,9 @@ public class LinuxCommandExecutor extends CommandExecutor {
 //        return executeSudoCommand("whoami") == 0;
     }
 
+    /**
+     * @return вывод результата последней команды
+     */
     public List<String> getLastInputText() {
         return StreamGobber.getInputText();
     }
@@ -112,6 +139,11 @@ public class LinuxCommandExecutor extends CommandExecutor {
             sudoUsername = root.getUsername();
         }
 
+        /**
+         * Получение вывода последней введенной команды.
+         *
+         * @return List<String>
+         */
         public static List<String> getInputText() {
             String[] defaultInput = new String[]{"[sudo]", "password", "for"};
             List<String> input = new LinkedList<>();
@@ -123,6 +155,9 @@ public class LinuxCommandExecutor extends CommandExecutor {
             return input;
         }
 
+        /**
+         * Чтение InputStream процесса.
+         */
         @Override
         public void run() {
             try (BufferedReader buffer = new BufferedReader(new InputStreamReader(inputStream))) {
@@ -140,6 +175,9 @@ public class LinuxCommandExecutor extends CommandExecutor {
         }
     }
 
+    /**
+     * @return LinuxCommandExecutor instance
+     */
     public static LinuxCommandExecutor getInstance() {
         Preconditions.checkState(instance != null);
         return instance;

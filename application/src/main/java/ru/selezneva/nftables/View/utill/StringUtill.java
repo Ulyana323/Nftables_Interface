@@ -2,9 +2,20 @@ package ru.selezneva.nftables.View.utill;
 
 import java.util.List;
 
-public class StringUtill {
+/**
+ * Утилитный класс для преобразования данных в строку.
+ */
+public final class StringUtill {
+    private StringUtill() {
 
-    public static String parseFromPasswordTextField(char[] password) {
+    }
+
+    /**
+     *  Преобразование пароля с текстового поля ввода в строку.
+     * @param password пароль с формы
+     * @return пароль в виде String
+     */
+    public static String parseFromPasswordTextField(final char[] password) {
         StringBuilder string = new StringBuilder();
         for (char c : password) {
             string.append(c);
@@ -12,7 +23,12 @@ public class StringUtill {
         return string.toString();
     }
 
-    public static String fromListToStr(List<String> lst) {
+    /**
+     * Преобразование списка строк в строку.
+     * @param lst список
+     * @return строка
+     */
+    public static String fromListToStr(final List<String> lst) {
         StringBuilder sb = new StringBuilder();
         for (String s : lst) {
             sb.append(s).append(" ");

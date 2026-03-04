@@ -8,20 +8,21 @@ import java.util.concurrent.ExecutionException;
 
 
 /**
- * Класс для ввода сырых iptables команд
+ * Класс для ввода сырых iptables команд.
+ *
  */
-public class ExpertService {
+public final class ExpertService {
     private ExpertService() {
 
     }
 
     /**
-     * Ввод  iptables команды
+     * Ввод  iptables команды.
      *
      * @param command
      * @return вывод введенной команды
      */
-    public static String enterRawNFTCommand(String... command) throws IOException, ExecutionException, InterruptedException {
+    public static String enterRawNFTCommand(final String... command) throws IOException, ExecutionException, InterruptedException {
         LinuxCommandExecutor linuxCommandExecutor = LinuxCommandExecutor.getInstance();
         linuxCommandExecutor.execute(command);
         System.out.println("1 " + linuxCommandExecutor.getLastInputText().toString());

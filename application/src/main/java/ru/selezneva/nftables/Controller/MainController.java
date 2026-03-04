@@ -1,8 +1,21 @@
 package ru.selezneva.nftables.Controller;
 
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
+import java.beans.PropertyChangeSupport;
+
+import java.io.IOException;
+
+import java.util.List;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+
 import com.google.common.base.Preconditions;
 import lombok.Getter;
 import lombok.Setter;
+
 import ru.selezneva.nftables.Controller.Operations.chain.ChainOperation;
 import ru.selezneva.nftables.Controller.Operations.enums.OperationType;
 import ru.selezneva.nftables.Controller.Operations.rule.AddRuleOperation;
@@ -25,19 +38,13 @@ import ru.selezneva.nftables.View.Panel.ShowPanel.LeftShowPanel;
 import ru.selezneva.nftables.View.Panel.ShowPanel.RulesShowPanel;
 import ru.selezneva.nftables.View.Panel.ShowPanel.ShowPanel;
 
-import java.beans.PropertyChangeEvent;
-import java.beans.PropertyChangeListener;
-import java.beans.PropertyChangeSupport;
-import java.io.IOException;
-import java.util.List;
-import java.util.concurrent.ExecutionException;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.Future;
-
+/**
+ * Класс Контроллер-медиатор для событий с главного окна графического интерфейса.
+ */
 @Getter
-public class MainController implements PropertyChangeListener, OperationController {
-    PropertyChangeSupport pcs = new PropertyChangeSupport(this);
+public final class MainController implements PropertyChangeListener, OperationController {
+
+    private PropertyChangeSupport pcs = new PropertyChangeSupport(this);
 
     private static MainController instance = new MainController();
 
@@ -81,6 +88,9 @@ public class MainController implements PropertyChangeListener, OperationControll
         this.chains = parseChains.parse();
     }
 
+    /**
+     * Загрузка существующих на данный момент цепочек.
+     */
     public void initTableChains() throws IOException, ExecutionException, InterruptedException {
         ExecutorService executor = Executors.newFixedThreadPool(3);
 
@@ -100,18 +110,21 @@ public class MainController implements PropertyChangeListener, OperationControll
         return parseChains.parse(table);
     }
 
-    private void parseTableChainRule(String table, String chain) throws IOException {
+    private void parseTableChainRule(final String table, final String chain) throws IOException {
         Parser parseChains = new ChainsParser();
         this.currentChoiceChains = parseChains.parse(table, chain);
     }
-
 
     private void parseInterfaces() throws IOException {
         Parser parseInterfaces = new InterfacesParcer();
         this.interfaces = parseInterfaces.parse();
     }
 
-
+    /**
+     *
+     * @param evt A PropertyChangeEvent object describing the event source
+     *          and the property that has changed.
+     */
     @Override
     public void propertyChange(PropertyChangeEvent evt) {
         if (evt.getPropertyName().equals("commonCriteria")) {
@@ -156,11 +169,11 @@ public class MainController implements PropertyChangeListener, OperationControll
         }
     }
 
-    private void initRuleOperation(UserChoiceDataSupplier... newRuleDataSupplier) {
+    private void initRuleOperation(final UserChoiceDataSupplier... newRuleDataSupplier) {
         addRuleOperation = new AddRuleOperation(newRuleDataSupplier);
     }
 
-    private void initChainOperation(UserChoiceDataSupplier newRuleDataSupplier) {
+    private void initChainOperation(final UserChoiceDataSupplier newRuleDataSupplier) {
         chainOperation = new ChainOperation(newRuleDataSupplier);
     }
 
@@ -168,8 +181,12 @@ public class MainController implements PropertyChangeListener, OperationControll
         listRuleOperation = new ListRuleOperation();
     }
 
+    /**
+     * Метод управляющий запросами пользователя на выполнение операций, представленных функциональными требованиями.
+     * @param operationType тип операции
+     */
     @Override
-    public void operationDoing(OperationType operationType) {
+    public void operationDoing(final OperationType operationType) {
         switch (operationType) {
             case ADD_RULE: {
                 try {
