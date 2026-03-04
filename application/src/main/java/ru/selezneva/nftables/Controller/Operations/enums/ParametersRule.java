@@ -1,5 +1,8 @@
 package ru.selezneva.nftables.Controller.Operations.enums;
 
+/**
+ * Параметры правила при парсинге правил.
+ */
 public enum ParametersRule {
     PROT,
     OPT,
@@ -8,6 +11,7 @@ public enum ParametersRule {
     NUM,
     OPTIONAL,
     TARGET,
+
     TABLE,
     CHAIN
 }

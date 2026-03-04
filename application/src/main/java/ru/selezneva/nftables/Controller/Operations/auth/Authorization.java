@@ -5,11 +5,11 @@ import ru.selezneva.nftables.Model.Root;
 import java.io.IOException;
 
 /**
- * Умеющий проводить авторизацию
+ * Умеющий проводить авторизацию.
  */
 public interface Authorization {
     /**
-     * Метод авторизации
+     * Метод авторизации.
      * @param root
      * @throws IOException
      */

@@ -1,5 +1,8 @@
 package ru.selezneva.nftables.Controller.Operations.enums;
 
+/**
+ * Флаги параметров транспортного протокола для операции создания правила.
+ */
 public enum ParametersTransportProtocol {
     TCP_SOURCE_PORT(" --protocol tcp --sport "),
     TCP_DEST_PORT(" --protocol tcp --dport "),
@@ -14,13 +17,17 @@ public enum ParametersTransportProtocol {
     UDP_MULTUPORT_SP(" --source-port "),
     UDP_MULTUPORT_DP(" --destination-port ");
 
-    public String getCriterion() {
-        return criterion;
-    }
 
     private final String criterion;
 
-    ParametersTransportProtocol(String command) {
+    ParametersTransportProtocol(final String command) {
         this.criterion = command;
+    }
+    /**
+     * Получить значение.
+     * @return  флаг параметра для команды
+     */
+    public String getCriterion() {
+        return criterion;
     }
 }

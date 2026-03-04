@@ -1,5 +1,10 @@
 package ru.selezneva.nftables.Controller.Parsing;
 
+import java.io.IOException;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.stream.Collectors;
+
 import ru.selezneva.nftables.Controller.CommandExecutor;
 import ru.selezneva.nftables.Controller.LinuxCommandExecutor;
 import ru.selezneva.nftables.Controller.Operations.enums.CommandName;
@@ -10,11 +15,10 @@ import ru.selezneva.nftables.Model.Chain;
 import ru.selezneva.nftables.Model.IptableNode;
 import ru.selezneva.nftables.Model.criteria.RuleCriteriaModel;
 
-import java.io.IOException;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.stream.Collectors;
 
+/**
+ * Парсит существующие цепочки.
+ */
 public class ChainsParser implements Parser {
 
     private final int extraSpacesAfterPolicy = 5;
@@ -28,7 +32,7 @@ public class ChainsParser implements Parser {
      * @return list chains and rules
      */
     @Override
-    public List<IptableNode> parse(String... arg) {
+    public List<IptableNode> parse(final String... arg) {
         commandExecutor = LinuxCommandExecutor.getInstance();
         try {
             commandExecutor.execute("update-alternatives", "--set", "iptables", "/usr/sbin/iptables-nft");
@@ -76,7 +80,7 @@ public class ChainsParser implements Parser {
         return chains;
     }
 
-    private void parseRules(List<String> subList, Chain c) {
+    private void parseRules(final List<String> subList, final Chain c) {
         int curNum = 1;
 
         for (int i = 0; i < subList.size(); i++) {
@@ -101,7 +105,7 @@ public class ChainsParser implements Parser {
         }
     }
 
-    private String getFromSubList(List<String> subList, int index) {
+    private String getFromSubList(final List<String> subList, final int index) {
         try {
             String s = subList.get(index);
             return s;

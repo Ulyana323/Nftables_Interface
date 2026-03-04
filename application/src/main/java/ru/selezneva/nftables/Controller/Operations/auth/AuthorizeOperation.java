@@ -6,14 +6,21 @@ import ru.selezneva.nftables.Model.Root;
 
 import java.io.IOException;
 
-public class AuthorizeOperation implements Authorization{
+/**
+ * Операция авторизации.
+ */
+public class AuthorizeOperation implements Authorization {
+    /**
+     * .
+     */
     public AuthorizeOperation() {
     }
 
     /**
+     * Выполнить попытку авторизации.
      */
     @Override
-    public void doAuth(Root root) throws IOException {
+    public void doAuth(final Root root) throws IOException {
         LinuxCommandExecutor commandExecutor = LinuxCommandExecutor.getInstance();
         if ((commandExecutor.authAsRoot(root.getPassword()))) {
             root.setAuthorized(AuthorizeStatus.AUTHORIZED);

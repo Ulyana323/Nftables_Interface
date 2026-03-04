@@ -1,5 +1,8 @@
 package ru.selezneva.nftables.Controller.Operations.enums;
 
+/**
+ * Типы операции, которые может запросить пользователь.
+ */
 public enum OperationType {
     ADD_CHAIN,
     RENAME_CHAIN,

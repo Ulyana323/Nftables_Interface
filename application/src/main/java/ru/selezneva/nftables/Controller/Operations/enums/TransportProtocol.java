@@ -2,6 +2,9 @@ package ru.selezneva.nftables.Controller.Operations.enums;
 
 import lombok.Getter;
 
+/**
+ * Перечисление транспортных протоколов.
+ */
 @Getter
 public enum TransportProtocol {
     tcp("tcp"),
@@ -10,7 +13,7 @@ public enum TransportProtocol {
 
     private final String name;
 
-    TransportProtocol(String name) {
+    TransportProtocol(final String name) {
         this.name = name;
     }
 }
