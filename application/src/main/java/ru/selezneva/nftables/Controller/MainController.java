@@ -44,9 +44,10 @@ import ru.selezneva.nftables.View.Panel.ShowPanel.ShowPanel;
 @Getter
 public final class MainController implements PropertyChangeListener, OperationController {
 
-    private PropertyChangeSupport pcs = new PropertyChangeSupport(this);
-
     private static MainController instance = new MainController();
+    private static final int CHAIN_PARSE_STREAMS = 3;
+
+    private PropertyChangeSupport pcs = new PropertyChangeSupport(this);
 
     private CommonCriteriaPanel commonCriteriaPanel;
     private SpecialCriteriaPanel specialCriteriaPanel;
@@ -78,6 +79,11 @@ public final class MainController implements PropertyChangeListener, OperationCo
     private MainController() {
     }
 
+    /**
+     * Получить singleton экземпляр.
+     *
+     * @return MainController instance
+     */
     public static MainController get() {
         Preconditions.checkState(instance != null);
         return instance;
@@ -92,7 +98,7 @@ public final class MainController implements PropertyChangeListener, OperationCo
      * Загрузка существующих на данный момент цепочек.
      */
     public void initTableChains() throws IOException, ExecutionException, InterruptedException {
-        ExecutorService executor = Executors.newFixedThreadPool(3);
+        ExecutorService executor = Executors.newFixedThreadPool(CHAIN_PARSE_STREAMS);
 
         Future<List<IptableNode>> filterFuture = executor.submit(() -> parseTableChain("filter"));
         Future<List<IptableNode>> mangleFuture = executor.submit(() -> parseTableChain("mangle"));
@@ -105,7 +111,7 @@ public final class MainController implements PropertyChangeListener, OperationCo
         executor.shutdown();
     }
 
-    private List<IptableNode> parseTableChain(String table) throws IOException {
+    private List<IptableNode> parseTableChain(final String table) throws IOException {
         Parser parseChains = new ChainsParser();
         return parseChains.parse(table);
     }
@@ -121,12 +127,11 @@ public final class MainController implements PropertyChangeListener, OperationCo
     }
 
     /**
-     *
      * @param evt A PropertyChangeEvent object describing the event source
-     *          and the property that has changed.
+     *            and the property that has changed.
      */
     @Override
-    public void propertyChange(PropertyChangeEvent evt) {
+    public void propertyChange(final PropertyChangeEvent evt) {
         if (evt.getPropertyName().equals("commonCriteria")) {
             this.commonCriteriaPanel = (CommonCriteriaPanel) evt.getNewValue();
             return;
@@ -183,6 +188,7 @@ public final class MainController implements PropertyChangeListener, OperationCo
 
     /**
      * Метод управляющий запросами пользователя на выполнение операций, представленных функциональными требованиями.
+     *
      * @param operationType тип операции
      */
     @Override
