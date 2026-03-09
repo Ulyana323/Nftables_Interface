@@ -1,25 +1,35 @@
 package ru.selezneva.nftables.View.Panel.ShowPanel;
 
+import java.awt.BorderLayout;
+import java.awt.Dimension;
+
+import javax.swing.BorderFactory;
+import javax.swing.BoxLayout;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+
 import lombok.Getter;
+
 import ru.selezneva.nftables.View.model.RuleListModel;
 import ru.selezneva.nftables.View.Design.DesignUtill;
 import ru.selezneva.nftables.View.Design.enums.Colors;
 
-import javax.swing.*;
-import javax.swing.table.DefaultTableColumnModel;
-import javax.swing.table.TableColumn;
-import java.awt.*;
-import java.util.Vector;
-
+/**
+ * Панель с таблицей правил.
+ */
 public class RulesShowPanel extends JPanel {
-    JPanel rulesPanel;
-    JTable rulesTable;
+    private JPanel rulesPanel;
+    private JTable rulesTable;
 
     @Getter
     private String selectedRuleNum;
     @Getter
     private String selectedRuleChain;
 
+    /**
+     * .
+     */
     public RulesShowPanel() {
         initLayout();
         initListeners();
@@ -37,7 +47,7 @@ public class RulesShowPanel extends JPanel {
 
     private void createRulesPanel() {
         rulesPanel = new JPanel(new BorderLayout());
-        RuleListModel ruleListModel=new RuleListModel();
+        RuleListModel ruleListModel = new RuleListModel();
         rulesTable = new JTable(ruleListModel);
 
         JScrollPane scrollPane = new JScrollPane(rulesTable);
@@ -49,6 +59,9 @@ public class RulesShowPanel extends JPanel {
         setColumnsSizes();
     }
 
+    /**
+     * Обновить таблиц с правилами.
+     */
     public void updateTable() {
         rulesTable.clearSelection();
         rulesTable.setModel(new RuleListModel());
@@ -56,7 +69,7 @@ public class RulesShowPanel extends JPanel {
         rulesTable.repaint();
     }
 
-    private void setColumnsSizes(){
+    private void setColumnsSizes() {
         rulesTable.getColumnModel().getColumn(0).setMinWidth(65);
         rulesTable.getColumnModel().getColumn(1).setMinWidth(100);
         rulesTable.getColumnModel().getColumn(2).setMinWidth(150);

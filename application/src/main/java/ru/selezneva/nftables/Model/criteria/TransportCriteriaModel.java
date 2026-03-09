@@ -13,18 +13,14 @@ import java.util.List;
 
 @Getter
 public class TransportCriteriaModel implements UserChoiceDataConsumer {
-    private List<TransportProtocol> protocols;
     private final String sourcePort;
     private final String destPort;
     private final String sourceRangePort;
     private final String destRangePort;
     private final String icmpType;
-    private String flagsTCP;
     private final Criteria criteria;
-    public static Builder Builder() {
-        return new Builder();
-    }
-
+    private List<TransportProtocol> protocols;
+    private final String flagsTCP;
 
     private TransportCriteriaModel(Builder b) {
         this.sourcePort = b.sourcePort;
@@ -36,6 +32,10 @@ public class TransportCriteriaModel implements UserChoiceDataConsumer {
         this.flagsTCP = b.flagsTCP;
     }
 
+    public static Builder Builder() {
+        return new Builder();
+    }
+
     public List<TransportProtocol> parseProtocol(List<JRadioButton> inputProtocols) {
         protocols = new LinkedList<>();
         for (JRadioButton protocol : inputProtocols) {
@@ -44,6 +44,12 @@ public class TransportCriteriaModel implements UserChoiceDataConsumer {
             }
         }
         return protocols;
+    }
+
+    @Override
+    public Criteria createCriteria() {
+        criteria.printParams();
+        return criteria;
     }
 
     public static class Builder {
@@ -57,7 +63,7 @@ public class TransportCriteriaModel implements UserChoiceDataConsumer {
         private String destRangePort = "не установлен";
         private String icmpType = "не установлен";
         private String flagsTCP = "не установлены";
-        private TransportCriteriaParameter criteria = new TransportCriteriaParameter();
+        private final TransportCriteriaParameter criteria = new TransportCriteriaParameter();
 
         public TransportCriteriaModel build() {
             return new TransportCriteriaModel(this);
@@ -89,6 +95,7 @@ public class TransportCriteriaModel implements UserChoiceDataConsumer {
             }
             return this;
         }
+
         public Builder destPort(String destPort) {
             this.destPort = destPort;
             if (TCP) {
@@ -103,6 +110,7 @@ public class TransportCriteriaModel implements UserChoiceDataConsumer {
             }
             return this;
         }
+
         public Builder sourceRangePort(String sPort) {
             this.sourceRangePort = sPort;
             if (TCP) {
@@ -117,6 +125,7 @@ public class TransportCriteriaModel implements UserChoiceDataConsumer {
             }
             return this;
         }
+
         public Builder destRangePort(String dPort) {
             this.destRangePort = dPort;
             if (TCP) {
@@ -131,9 +140,10 @@ public class TransportCriteriaModel implements UserChoiceDataConsumer {
             }
             return this;
         }
+
         public Builder icmpType(String icmpType) {
             this.icmpType = icmpType;
-          criteria.addParameter(ParametersTransportProtocol.ICMP_TYPE,icmpType);
+            criteria.addParameter(ParametersTransportProtocol.ICMP_TYPE, icmpType);
             return this;
         }
 
@@ -144,10 +154,5 @@ public class TransportCriteriaModel implements UserChoiceDataConsumer {
         }
 
 
-    }
-    @Override
-    public Criteria createCriteria() {
-        criteria.printParams();
-        return criteria;
     }
 }

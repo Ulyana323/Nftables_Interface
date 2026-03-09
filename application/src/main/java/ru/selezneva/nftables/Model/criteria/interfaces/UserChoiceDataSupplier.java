@@ -1,5 +1,12 @@
 package ru.selezneva.nftables.Model.criteria.interfaces;
 
+/**
+ * Отдающий данные с пользовательского ввода.
+ */
 public interface UserChoiceDataSupplier {
-     UserChoiceDataConsumer gatherData();
+    /**
+     * Собирает у себя данные и наполняет UserChoiceDataConsumer.
+     * @return UserChoiceDataConsumer
+     */
+    UserChoiceDataConsumer gatherData();
 }

@@ -1,6 +1,29 @@
 package ru.selezneva.nftables.View.Panel.RuleBuildPanels;
 
+import java.awt.FlowLayout;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Insets;
+
+import javax.swing.BorderFactory;
+import javax.swing.JCheckBox;
+import javax.swing.JComboBox;
+import javax.swing.JFormattedTextField;
+import javax.swing.JPanel;
+import javax.swing.JSpinner;
+import javax.swing.JTextField;
+import javax.swing.JToggleButton;
+import javax.swing.SpinnerNumberModel;
+import javax.swing.text.MaskFormatter;
+
+import java.text.ParseException;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
 import lombok.Getter;
+
 import ru.selezneva.nftables.Model.criteria.SpecialCriteriaModel;
 import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataConsumer;
 import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataSupplier;
@@ -8,33 +31,32 @@ import ru.selezneva.nftables.View.Design.DesignUtill;
 import ru.selezneva.nftables.View.Panel.BasePanel;
 import ru.selezneva.nftables.View.utill.PanelUtill;
 
-import javax.swing.*;
-import javax.swing.text.MaskFormatter;
-import java.awt.*;
-import java.text.ParseException;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Collections;
-
+/**
+ * Панель для ввода значений для специальных параметров при создании правила.
+ */
 public class SpecialCriteriaPanel extends BasePanel implements UserChoiceDataSupplier {
 
+    private final JTextField sMAc = new JFormattedTextField(new MaskFormatter("##:##:##:##:##:##"));
+    private final JComboBox<String> opCombo = new JComboBox<>();
+    private final JComboBox<String> ipCombo = new JComboBox<>();
+    private final JCheckBox sourceMACCheckBox = new JCheckBox("MAC адрес источника:");
+    private final JToggleButton stateINVAID = new JToggleButton("INVALID");
+    private final JToggleButton stateESTABLISHED = new JToggleButton("ESTABLISHED");
+    private final JToggleButton stateNEW = new JToggleButton("NEW");
+    private final JToggleButton stateRELATED = new JToggleButton("RELATED");
+    private final JCheckBox operationCheckBox = new JCheckBox("Операция");
+    private final JCheckBox sourseIPCheckBox = new JCheckBox("IP отправителя");
+    private final JSpinner ttl = new JSpinner(new SpinnerNumberModel(0, 0, 1000, 1));
+    private final JCheckBox state = new JCheckBox("Состояние:");
+    private final JCheckBox time = new JCheckBox("Время жизни:");
     @Getter
     private SpecialCriteriaModel model = SpecialCriteriaModel.Builder().build();
-    JTextField sMAc = new JFormattedTextField(new MaskFormatter("##:##:##:##:##:##"));
-    JComboBox<String> opCombo = new JComboBox<>();
-    JComboBox<String> ipCombo = new JComboBox<>();
-    JCheckBox sourceMACCheckBox = new JCheckBox("MAC адрес источника:");
-    JToggleButton stateINVAID = new JToggleButton("INVALID");
-    JToggleButton stateESTABLISHED = new JToggleButton("ESTABLISHED");
-    JToggleButton stateNEW = new JToggleButton("NEW");
-    JToggleButton stateRELATED = new JToggleButton("RELATED");
-    JCheckBox operationCheckBox = new JCheckBox("Операция");
-    JCheckBox sourseIPCheckBox = new JCheckBox("IP отправителя");
-    JSpinner TTL = new JSpinner(new SpinnerNumberModel(0, 0, 1000, 1));
-    JCheckBox state = new JCheckBox("Состояние:");
-    JCheckBox time = new JCheckBox("Время жизни:");
 
-
+    /**
+     * .
+     *
+     * @throws ParseException MaskFormatter
+     */
     public SpecialCriteriaPanel() throws ParseException {
         super();
         initView();
@@ -50,8 +72,8 @@ public class SpecialCriteriaPanel extends BasePanel implements UserChoiceDataSup
         statPanel.add(stateINVAID);
         statPanel.add(stateNEW);
 
-        DesignUtill.setDefaultInputDesign(sMAc,TTL.getEditor());
-        DesignUtill.setDefaultJMenu(stateESTABLISHED,stateRELATED,stateNEW,stateINVAID);
+        DesignUtill.setDefaultInputDesign(sMAc, ttl.getEditor());
+        DesignUtill.setDefaultJMenu(stateESTABLISHED, stateRELATED, stateNEW, stateINVAID);
 
 
         add(sourceMACCheckBox, new GridBagConstraints(0, 0, 1, 1, 1.0, 0.0,
@@ -71,7 +93,7 @@ public class SpecialCriteriaPanel extends BasePanel implements UserChoiceDataSup
                 GridBagConstraints.WEST, GridBagConstraints.NONE, new Insets(5, 1, 5, 1), 0, 0));
         time.setBackground(this.getBackground());
 
-        add(TTL, new GridBagConstraints(2, 2, 1, 1, 1.0, 0.0,
+        add(ttl, new GridBagConstraints(2, 2, 1, 1, 1.0, 0.0,
                 GridBagConstraints.WEST, GridBagConstraints.NONE, new Insets(5, 1, 5, 1), 0, 0));
 
         setBorder(BorderFactory.createLoweredBevelBorder());
@@ -79,9 +101,9 @@ public class SpecialCriteriaPanel extends BasePanel implements UserChoiceDataSup
 
     private void initListeners() {
         time.addItemListener(e -> {
-            TTL.setEnabled(time.isSelected());
+            ttl.setEnabled(time.isSelected());
         });
-        TTL.setEnabled(time.isSelected());
+        ttl.setEnabled(time.isSelected());
         PanelUtill.initCheckBoxListener(sourseIPCheckBox, Collections.singletonList(ipCombo));
         PanelUtill.initCheckBoxListener(operationCheckBox, Collections.singletonList(opCombo));
         PanelUtill.initCheckBoxListener(sourceMACCheckBox, Collections.singletonList(sMAc));
@@ -90,14 +112,19 @@ public class SpecialCriteriaPanel extends BasePanel implements UserChoiceDataSup
         statesList.add(stateNEW);
         statesList.add(stateINVAID);
         statesList.add(stateRELATED);
-        PanelUtill.initCheckBoxListener(state,statesList);
+        PanelUtill.initCheckBoxListener(state, statesList);
     }
 
+    /**
+     * Собрать значения введенные пользователем.
+     *
+     * @return UserChoiceDataConsumer
+     */
     @Override
     public UserChoiceDataConsumer gatherData() {
         this.model = SpecialCriteriaModel.Builder()
                 .sMac(PanelUtill.getSelectedCriteriaFieldValue(sourceMACCheckBox, sMAc))
-                .TTL(PanelUtill.getSelectedCriteriaNumberFromSpinner(time, TTL))
+                .TTL(PanelUtill.getSelectedCriteriaNumberFromSpinner(time, ttl))
                 .state(PanelUtill.getStatesFromToggleButtons(state, stateESTABLISHED, stateNEW, stateINVAID, stateRELATED))
                 .build();
         return this.model;

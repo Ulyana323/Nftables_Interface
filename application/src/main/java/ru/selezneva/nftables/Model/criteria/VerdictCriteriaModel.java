@@ -24,6 +24,9 @@ public class VerdictCriteriaModel implements UserChoiceDataConsumer {
         this.criteria = b.criteria;
     }
 
+    public static Builder Builder() {
+        return new Builder();
+    }
 
     @Override
     public Criteria createCriteria() {
@@ -31,16 +34,12 @@ public class VerdictCriteriaModel implements UserChoiceDataConsumer {
         return criteria;
     }
 
-    public static Builder Builder() {
-        return new Builder();
-    }
-
     public static class Builder {
         private String target = "не установлена";
         private String toChain = "не установлена";
         private String log_prefix = "не установлен";
         private String log_level = "не установлен";
-        private VerdictCriteriaParameter criteria = new VerdictCriteriaParameter();
+        private final VerdictCriteriaParameter criteria = new VerdictCriteriaParameter();
 
         public VerdictCriteriaModel build() {
             return new VerdictCriteriaModel(this);
@@ -51,31 +50,31 @@ public class VerdictCriteriaModel implements UserChoiceDataConsumer {
             switch (target) {
                 case "ACCEPT": {
                     criteria.addParameter(ParametersVerdict.ACCEPT, "");
-                    criteria.addParameter(ParametersVerdict.TARGET,"принять");
+                    criteria.addParameter(ParametersVerdict.TARGET, "принять");
                     break;
                 }
                 case "DROP": {
                     criteria.addParameter(ParametersVerdict.DROP, "");
-                    criteria.addParameter(ParametersVerdict.TARGET,"отбросить");
+                    criteria.addParameter(ParametersVerdict.TARGET, "отбросить");
                     break;
                 }
                 case "REJECT": {
                     criteria.addParameter(ParametersVerdict.REJECT, "");
-                    criteria.addParameter(ParametersVerdict.TARGET,"не принимать");
+                    criteria.addParameter(ParametersVerdict.TARGET, "не принимать");
                     break;
                 }
                 case "JUMP": {
                     criteria.addParameter(ParametersVerdict.JUMP_TO_CHAIN, toChain);
-                    criteria.addParameter(ParametersVerdict.TARGET,"переход к цепочке");
+                    criteria.addParameter(ParametersVerdict.TARGET, "переход к цепочке");
                     break;
                 }
                 case "LOG": {
                     criteria.addParameter(ParametersVerdict.LOG, "");
-                    criteria.addParameter(ParametersVerdict.TARGET,"логировать");
+                    criteria.addParameter(ParametersVerdict.TARGET, "логировать");
                     break;
                 }
-                default:{
-                    criteria.addParameter(ParametersVerdict.TARGET,"в соответствии с политикой цепочки");
+                default: {
+                    criteria.addParameter(ParametersVerdict.TARGET, "в соответствии с политикой цепочки");
                     break;
                 }
             }

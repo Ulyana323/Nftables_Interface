@@ -1,19 +1,28 @@
 package ru.selezneva.nftables.View.Panel.ShowPanel;
 
+import java.awt.BorderLayout;
+import java.awt.Component;
+import java.awt.GridLayout;
+
+import javax.swing.BorderFactory;
+import javax.swing.JComboBox;
+import javax.swing.JPanel;
+
+import java.beans.PropertyChangeSupport;
+
+import java.util.Objects;
+
 import lombok.Getter;
+
 import ru.selezneva.nftables.Controller.MainController;
 import ru.selezneva.nftables.Model.Chain;
 import ru.selezneva.nftables.Model.criteria.RuleCriteriaModel;
 import ru.selezneva.nftables.View.Design.DesignUtill;
 import ru.selezneva.nftables.View.Design.enums.Colors;
 
-import javax.swing.*;
-import java.awt.*;
-import java.beans.PropertyChangeSupport;
-import java.util.Objects;
 
 public class LeftShowPanel extends JPanel {
-    PropertyChangeSupport pcs = new PropertyChangeSupport(this);
+    private PropertyChangeSupport pcs = new PropertyChangeSupport(this);
     private JPanel choicePanel;
     private final ShowPanel owner;
 
@@ -24,13 +33,16 @@ public class LeftShowPanel extends JPanel {
 
 
     @Getter
-    private RuleCriteriaModel model = RuleCriteriaModel.builder().build();
-    private String[] tableNames = {"filter", "mangle", "nat"};
+    private final RuleCriteriaModel model = RuleCriteriaModel.builder().build();
+    private final String[] tableNames = {"filter", "mangle", "nat"};
     private JComboBox<String> chains;
-    private JComboBox<String> tables = new JComboBox<>(tableNames);
+    private final JComboBox<String> tables = new JComboBox<>(tableNames);
 
-
-    public LeftShowPanel(ShowPanel owner) {
+    /**
+     * Конструктор.
+     * @param owner родительская панель
+     */
+    public LeftShowPanel(final ShowPanel owner) {
         this.owner = owner;
         initChains();
         initLayout();
@@ -50,7 +62,6 @@ public class LeftShowPanel extends JPanel {
         pcs.addPropertyChangeListener(MainController.get());
         tables.addActionListener(e -> {
             updateRuleListWhenChangeChoice();
-
         });
         chains.addActionListener(e -> {
             updateRuleListWhenChangeChoice();

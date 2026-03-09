@@ -18,7 +18,7 @@ import java.beans.PropertyChangeSupport;
 public class СhainListDialog extends BaseDialog implements UserChoiceDataSupplier {
     public PropertyChangeSupport pcs = new PropertyChangeSupport(this);
     private final FrameSwitcher frameSwitcher = FrameSwitcher.get();
-    private ChainCriteriaModel model = ChainCriteriaModel.Builder().build();
+    private ChainCriteriaModel model = ChainCriteriaModel.builder().build();
 
     JButton delete = DesignComponentsFactory.createDesignedButton("Удалить", ButtonTypes.DEFAULT);
     JButton exit = DesignComponentsFactory.createDesignedButton("Назад", ButtonTypes.EXIT);
@@ -172,7 +172,7 @@ public class СhainListDialog extends BaseDialog implements UserChoiceDataSuppli
 
     @Override
     public UserChoiceDataConsumer gatherData() {
-        model = ChainCriteriaModel.Builder()
+        model = ChainCriteriaModel.builder()
                 .chain(selectedChain.getText())
                 .table(selectedChainTable)
                 .build();

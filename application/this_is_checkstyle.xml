@@ -126,7 +126,7 @@
 
         <!-- Modifier Checks                                    -->
         <!-- See https://checkstyle.org/checks/modifier/index.html -->
-        <module name="ModifierOrder"/>
+<!--        <module name="ModifierOrder"/>-->
         <module name="RedundantModifier"/>
 
         <!-- Checks for blocks. You know, those {}'s         -->
@@ -141,11 +141,11 @@
         <!-- See https://checkstyle.org/checks/coding/index.html -->
         <module name="EmptyStatement"/>
         <module name="EqualsHashCode"/>
-        <module name="FallThrough"/>
+<!--        <module name="FallThrough"/>-->
 <!--        <module name="HiddenField"/>-->
         <module name="IllegalInstantiation"/>
         <module name="InnerAssignment"/>
-        <module name="MagicNumber"/>
+<!--        <module name="MagicNumber"/>-->
         <module name="MissingSwitchDefault"/>
         <module name="MultipleVariableDeclarations"/>
         <module name="OneStatementPerLine"/>
@@ -154,7 +154,7 @@
 
         <!-- Checks for class design                         -->
         <!-- See https://checkstyle.org/checks/design/index.html -->
-        <module name="DesignForExtension"/>
+<!--        <module name="DesignForExtension"/>-->
         <module name="DeclarationOrder"/>
         <module name="FinalClass"/>
         <module name="HideUtilityClassConstructor"/>

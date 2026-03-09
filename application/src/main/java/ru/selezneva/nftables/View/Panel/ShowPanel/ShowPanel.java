@@ -1,20 +1,28 @@
 package ru.selezneva.nftables.View.Panel.ShowPanel;
 
+import java.awt.BorderLayout;
+import java.awt.Dimension;
+
+import javax.swing.JSplitPane;
+
 import lombok.Getter;
+
 import ru.selezneva.nftables.View.Design.enums.Colors;
 import ru.selezneva.nftables.View.Panel.BasePanel;
 
-import javax.swing.*;
-import java.awt.*;
-
+/**
+ * Главная панель с отображением правил.
+ */
+@Getter
 public class ShowPanel extends BasePanel {
 
-    @Getter
-    private RulesShowPanel rightShowPanel = new RulesShowPanel();
+    private final RulesShowPanel rightShowPanel = new RulesShowPanel();
 
-    @Getter
-    private LeftShowPanel leftShowPanel = new LeftShowPanel(this);
+    private final LeftShowPanel leftShowPanel = new LeftShowPanel(this);
 
+    /**
+     * Конструктор.
+     */
     public ShowPanel() {
         setLayout(new BorderLayout());
 
@@ -34,6 +42,9 @@ public class ShowPanel extends BasePanel {
 
     }
 
+    /**
+     * Обновить список правил.
+     */
     public void updateRules() {
         rightShowPanel.updateTable();
     }

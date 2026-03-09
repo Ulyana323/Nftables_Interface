@@ -40,6 +40,10 @@ public class RuleCriteriaModel implements UserChoiceDataConsumer {
         this.criteria = b.criteria;
     }
 
+    public static Builder builder() {
+        return new Builder();
+    }
+
     public String getCriteriaInString() {
         return ((RuleCriteriaParameter) criteria).getParamString();
     }
@@ -48,16 +52,13 @@ public class RuleCriteriaModel implements UserChoiceDataConsumer {
         return MainController.get().getChains();
     }
 
-    public static Builder builder() {
-        return new Builder();
-    }
-
     @Override
     public Criteria createCriteria() {
         return criteria;
     }
 
     public static class Builder {
+        private final RuleCriteriaParameter criteria = new RuleCriteriaParameter();
         private String num;
         private ParametersVerdict target;
         private String prot;
@@ -67,7 +68,6 @@ public class RuleCriteriaModel implements UserChoiceDataConsumer {
         private String optional;
         private String chain;
         private TableName table;
-        private final RuleCriteriaParameter criteria = new RuleCriteriaParameter();
 
         public Builder number(String num) {
             this.num = num;

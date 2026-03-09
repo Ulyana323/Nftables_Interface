@@ -1,7 +1,34 @@
 package ru.selezneva.nftables.View.Panel.RuleBuildPanels;
 
+import java.awt.event.ActionEvent;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Insets;
+
+import java.beans.PropertyChangeListener;
+import java.beans.PropertyChangeSupport;
+
+import java.io.IOException;
+
+import javax.swing.BorderFactory;
+import javax.swing.ButtonGroup;
+import javax.swing.JButton;
+import javax.swing.JCheckBox;
+import javax.swing.JComboBox;
+import javax.swing.JPanel;
+import javax.swing.JRadioButton;
+import javax.swing.JTextField;
+
+import java.util.Collections;
+import java.util.LinkedList;
+import java.util.List;
+
 import com.google.common.collect.ImmutableList;
+
 import lombok.Getter;
+
 import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataConsumer;
 import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataSupplier;
 import ru.selezneva.nftables.View.Design.DesignComponentsFactory;
@@ -14,50 +41,37 @@ import ru.selezneva.nftables.Controller.MainController;
 import ru.selezneva.nftables.View.Panel.BasePanel;
 import ru.selezneva.nftables.View.utill.PanelUtill;
 
-import javax.swing.*;
-import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.beans.PropertyChangeListener;
-import java.beans.PropertyChangeSupport;
-import java.io.IOException;
-import java.util.Collections;
-import java.util.LinkedList;
-import java.util.List;
-
+/**
+ * Панель для ввода значений для параметров действия правила.
+ */
 public class VerdictCriteriaPanel extends BasePanel implements UserChoiceDataSupplier {
 
-    public PropertyChangeSupport pcs = new PropertyChangeSupport(this);
-
-    public void addPropertyChangeListener(PropertyChangeListener pcl) {
-        pcs.addPropertyChangeListener(pcl);
-    }
-
-    public void removePropertyChangeListener(PropertyChangeListener pcl) {
-        pcs.removePropertyChangeListener(pcl);
-    }
+    private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
+    private final CommonCriteriaModel criteriaModel = CommonCriteriaModel.builder().build();
+    private final List<JRadioButton> targetsList = new LinkedList<>();
+    private final JRadioButton acceptRadioButton = new JRadioButton("accept");
+    private final JRadioButton dropRadioButton = new JRadioButton("drop");
+    private final JRadioButton rejectRadioButton = new JRadioButton("reject");
+    private final JRadioButton jumpRadioButton = new JRadioButton("jump");
+    private final JRadioButton logRadioButton = new JRadioButton("log");
+    private final JPanel radioPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 5));
+    private final ButtonGroup btg = new ButtonGroup();
+    private final JTextField prefixField = new JTextField();
+    private final JCheckBox logLevelCheckBox = new JCheckBox("Уровень логирования:");
+    private final JCheckBox logPrefixCheckBox = new JCheckBox("Префикс лога:");
+    private final JCheckBox toChainCheckBox = new JCheckBox("Перейти к цепочке:");
+    private final String[] states = {"established", "new"};
+    private final JComboBox<String> logLevelCheck = new JComboBox<>(states);
+    private final JButton next = DesignComponentsFactory.createDesignedButton("Cоздать", ButtonTypes.ENTER);
     @Getter
-    private  VerdictCriteriaModel model= VerdictCriteriaModel.Builder().build();
+    private VerdictCriteriaModel model = VerdictCriteriaModel.Builder().build();
+    private JComboBox<String> chain;
 
-    private CommonCriteriaModel criteriaModel = CommonCriteriaModel.Builder().build();
-
-    private List<JRadioButton> targetsList= new LinkedList<>();
-
-    JRadioButton acceptRudioButton = new JRadioButton("accept");
-    JRadioButton dropRudioButton = new JRadioButton("drop");
-    JRadioButton rejectRudioButton = new JRadioButton("reject");
-    JRadioButton jumpRudioButton = new JRadioButton("jump");
-    JRadioButton logRudioButton = new JRadioButton("log");
-    JPanel radioPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 5));
-    ButtonGroup btg = new ButtonGroup();
-    JTextField prefixField = new JTextField();
-    JCheckBox logLevelCheckBox = new JCheckBox("Уровень логирования:");
-    JCheckBox logPrefxCheckBox = new JCheckBox("Префикс лога:");
-    JCheckBox toChainCheckBox = new JCheckBox("Перейти к цепочке:");
-    private String[] states = {"established", "new"};
-    JComboBox<String> logLevelCheck = new JComboBox<>(states);
-    JComboBox<String> chain;
-    JButton next = DesignComponentsFactory.createDesignedButton("Cоздать", ButtonTypes.ENTER);
-
+    /**
+     * Конструктор.
+     *
+     * @throws IOException ошибка при инициализации цепочек
+     */
     public VerdictCriteriaPanel() throws IOException {
         super();
         initChains();
@@ -65,7 +79,17 @@ public class VerdictCriteriaPanel extends BasePanel implements UserChoiceDataSup
         initListeners();
 
     }
-    private void initChains() throws IOException {
+
+    /**
+     * .
+     *
+     * @param pcl the PropertyChangeListener to be added
+     */
+    public void addPropertyChangeListener(final PropertyChangeListener pcl) {
+        pcs.addPropertyChangeListener(pcl);
+    }
+
+    private void initChains() {
         String[] chains = new String[criteriaModel.getChains().size()];
         for (int i = 0; i < criteriaModel.getChains().size(); i++) {
             Chain curChain = (Chain) criteriaModel.getChains().get(i);
@@ -75,7 +99,7 @@ public class VerdictCriteriaPanel extends BasePanel implements UserChoiceDataSup
     }
 
     private void initView() {
-        DesignUtill.setDefaultInputDesign(prefixField,logLevelCheck,chain);
+        DesignUtill.setDefaultInputDesign(prefixField, logLevelCheck, chain);
 
         setLayout(new GridBagLayout());
         GridBagConstraints constraints = new GridBagConstraints();
@@ -85,46 +109,41 @@ public class VerdictCriteriaPanel extends BasePanel implements UserChoiceDataSup
 
         int row = 0;
 
-
-
-        // Радиокнопки вердикта
         constraints.gridx = 0;
         constraints.gridy = row;
         constraints.gridwidth = 4;
         constraints.anchor = GridBagConstraints.CENTER;
 
+        radioPanel.add(acceptRadioButton);
+        targetsList.add(acceptRadioButton);
+        acceptRadioButton.setBackground(this.getBackground());
 
-        radioPanel.add(acceptRudioButton);
-        targetsList.add(acceptRudioButton);
-        acceptRudioButton.setBackground(this.getBackground());
+        radioPanel.add(dropRadioButton);
+        targetsList.add(dropRadioButton);
+        dropRadioButton.setBackground(this.getBackground());
 
-        radioPanel.add(dropRudioButton);
-        targetsList.add(dropRudioButton);
-        dropRudioButton.setBackground(this.getBackground());
+        radioPanel.add(rejectRadioButton);
+        targetsList.add(rejectRadioButton);
+        rejectRadioButton.setBackground(this.getBackground());
 
-        radioPanel.add(rejectRudioButton);
-        targetsList.add(rejectRudioButton);
-        rejectRudioButton.setBackground(this.getBackground());
+        radioPanel.add(logRadioButton);
+        targetsList.add(logRadioButton);
+        logRadioButton.setBackground(this.getBackground());
 
-        radioPanel.add(logRudioButton);
-        targetsList.add(logRudioButton);
-        logRudioButton.setBackground(this.getBackground());
+        radioPanel.add(jumpRadioButton);
+        targetsList.add(jumpRadioButton);
+        jumpRadioButton.setBackground(this.getBackground());
 
-        radioPanel.add(jumpRudioButton);
-        targetsList.add(jumpRudioButton);
-        jumpRudioButton.setBackground(this.getBackground());
-
-        btg.add(acceptRudioButton);
-        btg.add(dropRudioButton);
-        btg.add(rejectRudioButton);
-        btg.add(logRudioButton);
-        btg.add(jumpRudioButton);
+        btg.add(acceptRadioButton);
+        btg.add(dropRadioButton);
+        btg.add(rejectRadioButton);
+        btg.add(logRadioButton);
+        btg.add(jumpRadioButton);
 
         add(radioPanel, constraints);
         radioPanel.setBackground(this.getBackground());
         row++;
 
-        // Перейти к цепочке
         constraints.gridwidth = 1;
         constraints.gridx = 0;
         constraints.gridy = row;
@@ -140,13 +159,12 @@ public class VerdictCriteriaPanel extends BasePanel implements UserChoiceDataSup
 
         row++;
 
-        // Префикс лога
         constraints.gridwidth = 1;
         constraints.gridx = 0;
         constraints.gridy = row;
         constraints.anchor = GridBagConstraints.EAST;
-        add(logPrefxCheckBox, constraints);
-        logPrefxCheckBox.setBackground(this.getBackground());
+        add(logPrefixCheckBox, constraints);
+        logPrefixCheckBox.setBackground(this.getBackground());
 
         constraints.gridx = 1;
         constraints.gridwidth = 3;
@@ -156,7 +174,6 @@ public class VerdictCriteriaPanel extends BasePanel implements UserChoiceDataSup
 
         row++;
 
-        // Уровень логирования
         constraints.gridwidth = 1;
         constraints.gridx = 0;
         constraints.gridy = row;
@@ -179,56 +196,61 @@ public class VerdictCriteriaPanel extends BasePanel implements UserChoiceDataSup
 
     private void initListeners() {
         PanelUtill.initCheckBoxListener(logLevelCheckBox, Collections.singletonList(logLevelCheck));
-        PanelUtill.initCheckBoxListener(logPrefxCheckBox, Collections.singletonList(prefixField));
+        PanelUtill.initCheckBoxListener(logPrefixCheckBox, Collections.singletonList(prefixField));
         PanelUtill.initCheckBoxListener(toChainCheckBox, Collections.singletonList(chain));
-        PanelUtill.initRadioButtonlistener(logRudioButton, ImmutableList.of(logLevelCheckBox,logPrefxCheckBox));
-        PanelUtill.initRadioButtonlistener(jumpRudioButton, ImmutableList.of(toChainCheckBox, chain));
+        PanelUtill.initRadioButtonlistener(logRadioButton, ImmutableList.of(logLevelCheckBox, logPrefixCheckBox));
+        PanelUtill.initRadioButtonlistener(jumpRadioButton, ImmutableList.of(toChainCheckBox, chain));
         addPropertyChangeListener(MainController.get());
-        jumpRudioButton.addActionListener(e->{
-            if(jumpRudioButton.isSelected()){
+        jumpRadioButton.addActionListener(e -> {
+            if (jumpRadioButton.isSelected()) {
                 logLevelCheckBox.setSelected(false);
-                logPrefxCheckBox.setSelected(false);
+                logPrefixCheckBox.setSelected(false);
             }
         });
-        logRudioButton.addActionListener(e->{
-            if(logRudioButton.isSelected()){
+        logRadioButton.addActionListener(e -> {
+            if (logRadioButton.isSelected()) {
                 toChainCheckBox.setSelected(false);
             }
         });
-        acceptRudioButton.addActionListener(e->{
-            if(acceptRudioButton.isSelected()){
+        acceptRadioButton.addActionListener(e -> {
+            if (acceptRadioButton.isSelected()) {
                 logLevelCheckBox.setSelected(false);
-                logPrefxCheckBox.setSelected(false);
+                logPrefixCheckBox.setSelected(false);
                 toChainCheckBox.setSelected(false);
             }
         });
-        rejectRudioButton.addActionListener(e->{
-            if(rejectRudioButton.isSelected()){
+        rejectRadioButton.addActionListener(e -> {
+            if (rejectRadioButton.isSelected()) {
                 logLevelCheckBox.setSelected(false);
-                logPrefxCheckBox.setSelected(false);
+                logPrefixCheckBox.setSelected(false);
                 toChainCheckBox.setSelected(false);
             }
         });
-        dropRudioButton.addActionListener(e->{
-            if(dropRudioButton.isSelected()){
+        dropRadioButton.addActionListener(e -> {
+            if (dropRadioButton.isSelected()) {
                 logLevelCheckBox.setSelected(false);
-                logPrefxCheckBox.setSelected(false);
+                logPrefixCheckBox.setSelected(false);
                 toChainCheckBox.setSelected(false);
             }
         });
-        next.addActionListener((ActionEvent e) ->{
-            if(e.getSource().equals(next)){
-                pcs.firePropertyChange("AddRule",0,1);
+        next.addActionListener((ActionEvent e) -> {
+            if (e.getSource().equals(next)) {
+                pcs.firePropertyChange("AddRule", 0, 1);
             }
         });
     }
 
+    /**
+     * Собрать данные, введенные пользователем.
+     *
+     * @return UserChoiceDataConsumer
+     */
     @Override
     public UserChoiceDataConsumer gatherData() {
         this.model = VerdictCriteriaModel.Builder()
-               .toChain((String) PanelUtill.getSelectedCriteriaComboBoxValue(toChainCheckBox, chain))
-                .log_prefix(PanelUtill.getSelectedCriteriaFieldValue(logPrefxCheckBox,prefixField))
-                .log_level((String) PanelUtill.getSelectedCriteriaComboBoxValue(logLevelCheckBox,logLevelCheck))
+                .toChain((String) PanelUtill.getSelectedCriteriaComboBoxValue(toChainCheckBox, chain))
+                .log_prefix(PanelUtill.getSelectedCriteriaFieldValue(logPrefixCheckBox, prefixField))
+                .log_level((String) PanelUtill.getSelectedCriteriaComboBoxValue(logLevelCheckBox, logLevelCheck))
                 .target(PanelUtill.getTargetFromRadioButtons(targetsList))
                 .build();
         return this.model;
