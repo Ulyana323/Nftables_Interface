@@ -1,0 +1,16 @@
+package ru.selezneva.iptables.View.Frame;
+
+import javax.swing.*;
+
+public abstract class BaseFrame extends JFrame {
+
+    public BaseFrame(String title) {
+        super(title);
+        ImageIcon imageIcon = new ImageIcon("D:\\JAVA\\nftables_interface\\application\\src\\main\\resources\\icon.png");
+        setDefaultLookAndFeelDecorated(true);
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setIconImage(imageIcon.getImage());
+
+
+    }
+}
