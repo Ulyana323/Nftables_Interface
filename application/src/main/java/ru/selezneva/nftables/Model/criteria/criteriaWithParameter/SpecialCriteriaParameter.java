@@ -1,28 +1,34 @@
 package ru.selezneva.nftables.Model.criteria.criteriaWithParameter;
 
+import java.util.EnumMap;
+
 import ru.selezneva.nftables.Controller.Operations.enums.ParametersSpecial;
 import ru.selezneva.nftables.Model.Criteria;
 import ru.selezneva.nftables.Model.ModelString;
-import ru.selezneva.nftables.Model.criteria.RuleCriteriaModel;
 
-import java.util.EnumMap;
-
+/**
+ * Класс, хранящий параметры специальных критериев для нового правила со значениями.
+ */
 public class SpecialCriteriaParameter extends Criteria {
-
-    public SpecialCriteriaParameter(RuleCriteriaModel owner){
-        super(owner);
-        this.paramerers= new EnumMap<>(ParametersSpecial.class);
+    /**
+     * .
+     */
+    public SpecialCriteriaParameter() {
+        super();
+        this.paramerers = new EnumMap<>(ParametersSpecial.class);
 
     }
+
     @Override
     public String toString() {
         return ModelString.SPECIAL.toString();
     }
+
     @Override
-    public void addParameter(Enum criteria, String value) {
+    public void addParameter(final Enum criteria, final String value) {
         try {
             this.paramerers.put(criteria, value);
-        }catch (NullPointerException e){
+        } catch (NullPointerException e) {
             System.out.println("SpecialCriteriAddParamFail");
         }
     }

@@ -1,5 +1,8 @@
 package ru.selezneva.nftables.Controller.Operations.enums;
 
+/**
+ * Флаги для команд.
+ */
 public enum CommandName {
     APPEND("-A"),
     DELETE("-D"),
@@ -12,14 +15,17 @@ public enum CommandName {
     DELETE_CHAIN("-X"),
     POLICY("-P"),
     RENAME_CHAIN("-E");
+    private final String command;
+    CommandName(final String command) {
+        this.command = command;
+    }
 
+    /**
+     * Получить значение.
+     * @return  флаг параметра для команды
+     */
     public String getCommand() {
         return command;
     }
 
-    private final String command;
-
-    CommandName(String command) {
-        this.command = command;
-    }
 }

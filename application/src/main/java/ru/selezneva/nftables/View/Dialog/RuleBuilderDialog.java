@@ -19,6 +19,7 @@ import java.util.List;
 public class RuleBuilderDialog extends BaseDialog {
     JTabbedPane sections = new JTabbedPane(JTabbedPane.TOP, JTabbedPane.SCROLL_TAB_LAYOUT);
     PanelCreator ruleBuilderPanel = RuleBuilderPanelCreator.get();
+
     List<BasePanel> lst = new ArrayList<>();
     private final CommonCriteriaPanel commonCriteriaPanel;
     private final SpecialCriteriaPanel specialCriteriaPanel;

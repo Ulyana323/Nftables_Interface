@@ -1,5 +1,8 @@
 package ru.selezneva.nftables.Controller.Operations.enums;
 
+/**
+ * Перечисление имен таблиц.
+ */
 public enum TableName {
     filter(""),
     nat(""),
@@ -7,14 +10,19 @@ public enum TableName {
     RAW(""),
     SECURITY(""),
     CUSTOM(" ");
-    public String getName() {
-        return name;
-    }
 
     private final String name;
 
-    TableName(String name) {
+    TableName(final String name) {
         this.name = name;
+    }
+
+    /**
+     * Имя получить.
+     * @return имя
+     */
+    public String getName() {
+        return name;
     }
 
 }

@@ -1,5 +1,8 @@
 package ru.selezneva.nftables.Controller.Operations.enums;
 
+/**
+ * Флаги и значения для вердиктов для операции создания правила.
+ */
 public enum ParametersVerdict {
     ACCEPT(" -j ACCEPT"),
     TARGET(" "),
@@ -11,13 +14,17 @@ public enum ParametersVerdict {
     REJECT(" -j REGECT"),
     NO(" NO");
 
-    public String getCriterion() {
-        return command;
-    }
-
     private final String command;
 
-    ParametersVerdict(String command) {
+    ParametersVerdict(final String command) {
         this.command = command;
+    }
+
+    /**
+     * Получить значение.
+     * @return  флаг и значение параметра для команды
+     */
+    public String getCriterion() {
+        return command;
     }
 }

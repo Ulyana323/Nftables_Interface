@@ -1,11 +1,19 @@
 package ru.selezneva.nftables.Controller.Parsing;
 
-import ru.selezneva.nftables.Model.IptableNode;
-
 import java.io.IOException;
 import java.util.List;
 
-public interface Parser {
+import ru.selezneva.nftables.Model.IptableNode;
 
-    List<IptableNode> parse(String ...arg) throws IOException;
+/**
+ * Парсит таблицы/цепочки/правила.
+ */
+public interface Parser {
+    /**
+     * Парсит что-то.
+     * @param arg доп параметры
+     * @return список таблиц/цепочек/правил
+     * @throws IOException ошибка ввода-вывода
+     */
+    List<IptableNode> parse(String... arg) throws IOException;
 }

@@ -25,7 +25,7 @@ public class RuleCriteriaModel implements UserChoiceDataConsumer {
     private final String optional;
     private final String chain;
     private final TableName table;
-    private final RuleCriteriaParameter criteria;
+    private final Criteria criteria;
 
     private RuleCriteriaModel(Builder b) {
         this.num = b.num;
@@ -40,16 +40,16 @@ public class RuleCriteriaModel implements UserChoiceDataConsumer {
         this.criteria = b.criteria;
     }
 
-    public String getCriteriaInString(){
-       return criteria.getParamString();
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    public String getCriteriaInString() {
+        return ((RuleCriteriaParameter) criteria).getParamString();
     }
 
     public List<IptableNode> getChains() {
         return MainController.get().getChains();
-    }
-
-    public static Builder builder() {
-        return new Builder();
     }
 
     @Override
@@ -58,6 +58,7 @@ public class RuleCriteriaModel implements UserChoiceDataConsumer {
     }
 
     public static class Builder {
+        private final RuleCriteriaParameter criteria = new RuleCriteriaParameter();
         private String num;
         private ParametersVerdict target;
         private String prot;
@@ -67,7 +68,6 @@ public class RuleCriteriaModel implements UserChoiceDataConsumer {
         private String optional;
         private String chain;
         private TableName table;
-        private final RuleCriteriaParameter criteria = new RuleCriteriaParameter(null);
 
         public Builder number(String num) {
             this.num = num;
@@ -125,9 +125,8 @@ public class RuleCriteriaModel implements UserChoiceDataConsumer {
                     criteria.addParameter(ParametersRule.TARGET, target);
                 }
             }
-            if(this.target==null)
-            {
-                this.target=ParametersVerdict.NO;
+            if (this.target == null) {
+                this.target = ParametersVerdict.NO;
                 criteria.addParameter(ParametersRule.TARGET, target);
             }
             return this;

@@ -1,6 +1,13 @@
 package ru.selezneva.nftables.Controller.Operations.rule;
 
-import ru.selezneva.nftables.Controller.DoOperation;
+import javax.swing.JOptionPane;
+
+import java.util.Arrays;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.stream.Collectors;
+
+import ru.selezneva.nftables.Controller.Operation;
 import ru.selezneva.nftables.Controller.LinuxCommandExecutor;
 import ru.selezneva.nftables.Controller.Operations.CommandBuilder;
 import ru.selezneva.nftables.Controller.Operations.enums.OperationType;
@@ -14,46 +21,55 @@ import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataConsumer;
 import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataSupplier;
 import ru.selezneva.nftables.View.Dialog.ConfirmNewRuleDialog;
 
-import javax.swing.*;
-import java.io.IOException;
-import java.util.Arrays;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.stream.Collectors;
-
-public class AddRuleOperation extends DoOperation {
+/**
+ * Операция создания правила.
+ */
+public class AddRuleOperation extends Operation {
     private List<UserChoiceDataConsumer> consumers = new LinkedList<>();
     private final List<UserChoiceDataSupplier> suppliers = new LinkedList<>();
     private List<Criteria> criterias = new LinkedList<>();
 
-
-    public AddRuleOperation(UserChoiceDataSupplier... newRuleDataSuppliers) {
+    /**
+     * Конструктор.
+     * @param newRuleDataSuppliers источники критериев для нового правила.
+     */
+    public AddRuleOperation(final UserChoiceDataSupplier... newRuleDataSuppliers) {
         this.suppliers.addAll(Arrays.asList(newRuleDataSuppliers));
     }
 
+    /**
+     * Создать правило.
+     * @param operationType Тип операции
+     */
     @Override
-    public void doOperation(OperationType operationType) {
+    public void doOperation(final OperationType operationType) {
         analyzeDataAndMakeConfirm();
-        CommonCriteriaParameter common = (CommonCriteriaParameter) criterias.stream().filter(x -> x.toString().equals((ModelString.COMMON.toString()))).collect(Collectors.toList()).get(0);
-        TransportCriteriaParameter transport = (TransportCriteriaParameter) criterias.stream().filter(x -> x.toString().equals(ModelString.TRANSPORT.toString())).collect(Collectors.toList()).get(0);
-        SpecialCriteriaParameter special = (SpecialCriteriaParameter) criterias.stream().filter(x -> x.toString().equals(ModelString.SPECIAL.toString())).collect(Collectors.toList()).get(0);
-        VerdictCriteriaParameter verdict = (VerdictCriteriaParameter) criterias.stream().filter(x -> x.toString().equals(ModelString.VERDICT.toString())).collect(Collectors.toList()).get(0);
+        CommonCriteriaParameter common = (CommonCriteriaParameter) criterias.stream()
+                .filter(x -> x.toString().equals((ModelString.COMMON.toString()))).collect(Collectors.toList()).get(0);
+        TransportCriteriaParameter transport = (TransportCriteriaParameter) criterias.stream()
+                .filter(x -> x.toString().equals(ModelString.TRANSPORT.toString())).collect(Collectors.toList()).get(0);
+        SpecialCriteriaParameter special = (SpecialCriteriaParameter) criterias.stream()
+                .filter(x -> x.toString().equals(ModelString.SPECIAL.toString())).collect(Collectors.toList()).get(0);
+        VerdictCriteriaParameter verdict = (VerdictCriteriaParameter) criterias.stream()
+                .filter(x -> x.toString().equals(ModelString.VERDICT.toString())).collect(Collectors.toList()).get(0);
         ConfirmNewRuleDialog confirmNewRuleDialog = new ConfirmNewRuleDialog(null, common, transport, special, verdict);
         if (confirmNewRuleDialog.next) {
-            commandResult = CommandBuilder.buildNewRule(common, transport, special, verdict);
+           super.setCommandResult(CommandBuilder.buildNewRule(common, transport, special, verdict));
             int result = inputCommand();
             if (result == 0) {
                 JOptionPane.showMessageDialog(confirmNewRuleDialog,
-                        "<html> <h3>Успешное создание правила!</h3> <br> <h4>Созданная команда:</h4> " + commandResult + " </br> </html>", "Результат создания правила",
+                        "<html> <h3>Успешное создание правила!</h3> <br> <h4>Созданная команда:</h4> "
+                                + super.getCommandResult() + " </br> </html>", "Результат создания правила",
                         JOptionPane.INFORMATION_MESSAGE);
             } else {
                 StringBuilder errorMessage = new StringBuilder();
-                LinuxCommandExecutor.getInstance().getLastInputText().stream().forEach(x->{
+                LinuxCommandExecutor.getInstance().getLastInputText().stream().forEach(x -> {
                     errorMessage.append(x).append(" ");
                 });
                 JOptionPane.showMessageDialog(confirmNewRuleDialog,
-                        "<html> <h3>Ошибка при создании правила!</h3> <br> <h4>Созданная команда:</h4> " + commandResult + " </br>" +
-                                " <h4> Вывод ошибки: </h4> " + errorMessage, "Результат создания правила",
+                        "<html> <h3>Ошибка при создании правила!</h3> <br> <h4>Созданная команда:</h4> "
+                                + super.getCommandResult() + " </br>"
+                                + " <h4> Вывод ошибки: </h4> " + errorMessage, "Результат создания правила",
                         JOptionPane.ERROR_MESSAGE);
             }
         } else {

@@ -1,21 +1,43 @@
 package ru.selezneva.nftables.Controller.Operations;
 
-import ru.selezneva.nftables.Controller.Operations.enums.ParametersCommon;
-import ru.selezneva.nftables.Controller.Operations.enums.ParametersSpecial;
-import ru.selezneva.nftables.Controller.Operations.enums.ParametersTransportProtocol;
-import ru.selezneva.nftables.Controller.Operations.enums.ParametersVerdict;
-import ru.selezneva.nftables.Model.criteria.criteriaWithParameter.*;
-
 import java.util.Arrays;
 import java.util.EnumMap;
 import java.util.Map;
 
-public class CommandBuilder {
+import ru.selezneva.nftables.Controller.Operations.enums.ParametersCommon;
+import ru.selezneva.nftables.Controller.Operations.enums.ParametersSpecial;
+import ru.selezneva.nftables.Controller.Operations.enums.ParametersTransportProtocol;
+import ru.selezneva.nftables.Controller.Operations.enums.ParametersVerdict;
 
+import ru.selezneva.nftables.Model.criteria.criteriaWithParameter.ChainCriteriaParameter;
+import ru.selezneva.nftables.Model.criteria.criteriaWithParameter.CommonCriteriaParameter;
+import ru.selezneva.nftables.Model.criteria.criteriaWithParameter.SpecialCriteriaParameter;
+import ru.selezneva.nftables.Model.criteria.criteriaWithParameter.TransportCriteriaParameter;
+import ru.selezneva.nftables.Model.criteria.criteriaWithParameter.VerdictCriteriaParameter;
+
+
+/**
+ * Билдер команд.
+ */
+public final class CommandBuilder {
     private static String[] emptyParameterSign = {"не установлен", "не установлено", "не учитывать", "не установлены"};
 
-    public static String buildNewRule(CommonCriteriaParameter commonCriteriaParameter, TransportCriteriaParameter transportCriteriaParameter, SpecialCriteriaParameter specialCriteriaParameter,
-                                      VerdictCriteriaParameter verdictCriteriaParameter) {
+    private CommandBuilder() {
+
+    }
+
+    /**
+     * Создает команду для создания нового правила, основываясь на полученных критериях.
+     * @param commonCriteriaParameter общие критерии
+     * @param transportCriteriaParameter критерии транспортного протокола
+     * @param specialCriteriaParameter специальные критерии
+     * @param verdictCriteriaParameter критерии действия
+     * @return команду для Linux консоли
+     */
+    public static String buildNewRule(final CommonCriteriaParameter commonCriteriaParameter,
+                                      final TransportCriteriaParameter transportCriteriaParameter,
+                                      final SpecialCriteriaParameter specialCriteriaParameter,
+                                      final VerdictCriteriaParameter verdictCriteriaParameter) {
 
         EnumMap<ParametersCommon, String> commonParameters = commonCriteriaParameter.getParamerers();
         EnumMap<ParametersTransportProtocol, String> transportParameters = transportCriteriaParameter.getParamerers();
@@ -53,7 +75,12 @@ public class CommandBuilder {
         return String.valueOf(endRuleDefinition);
     }
 
-    public static String buildNewChain(ChainCriteriaParameter criteria) {
+    /**
+     * Создает команду для создания новой цепочки.
+     * @param criteria параметры для команды
+     * @return команду для Linux консоли
+     */
+    public static String buildNewChain(final ChainCriteriaParameter criteria) {
         EnumMap<ParametersCommon, String> parameters = criteria.getParamerers();
 
         StringBuilder endRuleDefinition = new StringBuilder();
@@ -66,7 +93,12 @@ public class CommandBuilder {
 
     }
 
-    public static String buildDeleteChain(ChainCriteriaParameter criteria) {
+    /**
+     * Создает команду для удаления цепочки.
+     * @param criteria данные цепочки
+     * @return команду для Linux консоли
+     */
+    public static String buildDeleteChain(final ChainCriteriaParameter criteria) {
         EnumMap<ParametersCommon, String> parameters = criteria.getParamerers();
 
         StringBuilder endRuleDefinition = new StringBuilder();
@@ -77,7 +109,13 @@ public class CommandBuilder {
 
     }
 
-    public static String buildDeleteRule(String num, String chain) {
+    /**
+     * Создает команду для удаления цепочки.
+     * @param num номер правила
+     * @param chain имя цепочки
+     * @return команду для Linux консоли
+     */
+    public static String buildDeleteRule(final String num, final String chain) {
 
         StringBuilder endRuleDefinition = new StringBuilder();
         endRuleDefinition.append("iptables -D ").append(chain).append(" ").append(num);
@@ -85,5 +123,6 @@ public class CommandBuilder {
         return String.valueOf(endRuleDefinition);
 
     }
+
 }
 

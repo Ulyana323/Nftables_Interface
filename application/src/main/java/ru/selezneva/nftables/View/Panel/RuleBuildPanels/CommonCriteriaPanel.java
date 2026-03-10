@@ -1,47 +1,61 @@
 package ru.selezneva.nftables.View.Panel.RuleBuildPanels;
 
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Insets;
+
+import javax.swing.BorderFactory;
+import javax.swing.JCheckBox;
+import javax.swing.JComboBox;
+import javax.swing.JFormattedTextField;
+import javax.swing.JLabel;
+import javax.swing.JTextField;
+import javax.swing.text.MaskFormatter;
+
+import java.io.IOException;
+import java.text.ParseException;
+
+import java.util.Collections;
+
 import lombok.Getter;
+
 import ru.selezneva.nftables.Model.Chain;
 import ru.selezneva.nftables.Model.Interface;
-import ru.selezneva.nftables.Model.Root;
 import ru.selezneva.nftables.Model.criteria.CommonCriteriaModel;
 import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataConsumer;
 import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataSupplier;
 import ru.selezneva.nftables.View.Design.DesignUtill;
-import ru.selezneva.nftables.View.Design.enums.Colors;
 import ru.selezneva.nftables.View.Panel.BasePanel;
 import ru.selezneva.nftables.View.utill.PanelUtill;
 
-import javax.swing.*;
-import javax.swing.border.BevelBorder;
-import javax.swing.text.MaskFormatter;
-import java.awt.*;
-import java.io.IOException;
-import java.text.ParseException;
-import java.util.Collections;
+import static ru.selezneva.nftables.View.utill.PanelUtill.initCheckBoxListener;
 
-import static ru.selezneva.nftables.View.utill.PanelUtill.initCheckBoxlistener;
-
+/**
+ * Панель для ввода значений для общих параметров при создании правила.
+ */
 public class CommonCriteriaPanel extends BasePanel implements UserChoiceDataSupplier {
+    private final String[] tables = {"FILTER", "NAT", "MANGLE"};
+    private final JTextField sIP = new JFormattedTextField(new MaskFormatter("###.###.#.#"));
+    private final JTextField dIP = new JFormattedTextField(new MaskFormatter("###.###.#.#"));
+    private final JTextField packageLength = new JFormattedTextField(new MaskFormatter("#####-####"));
+    private final JCheckBox sourceIP = new JCheckBox("IP отправителя:");
+    private final JCheckBox destIPCheckbox = new JCheckBox("IP получателя:");
+    private final JCheckBox interfaceInCheckbox = new JCheckBox("С интерфейса");
+    private final JCheckBox interfaceOutCheckbox = new JCheckBox("От интерфейса ");
+    private final JCheckBox packageLengthCheckbox = new JCheckBox("Длина пакета");
+    private final JCheckBox fragmentsCheckbox = new JCheckBox("Фрагменты"); //Да/Нет
+    private final JComboBox<String> table = new JComboBox<>(tables);
+    private JComboBox<String> chain;
+    private JComboBox<String> interfceIn;
+    private JComboBox<String> interfaceOut;
     @Getter
-    private CommonCriteriaModel criteriaModel = CommonCriteriaModel.Builder().build();
-    Root root = Root.get();
-    private String[] tables = {"FILTER", "NAT", "MANGLE"};
-    JComboBox<String> table = new JComboBox<>(tables);
-    JComboBox<String> chain;
-    JTextField sIP = new JFormattedTextField(new MaskFormatter("###.###.#.#"));
-    JTextField dIP = new JFormattedTextField(new MaskFormatter("###.###.#.#"));
-    JComboBox<String> interfceIn;
-    JComboBox<String> interfaceOut;
-    JTextField packageLength = new JFormattedTextField(new MaskFormatter("#####-####"));
-    JCheckBox sourceIP = new JCheckBox("IP отправителя:");
-    JCheckBox destIPCheckbox = new JCheckBox("IP получателя:");
-    JCheckBox interfaceInCheckbox = new JCheckBox("С интерфейса");
-    JCheckBox interfaceOutCheckbox = new JCheckBox("От интерфейса ");
-    JCheckBox packageLengthCheckbox = new JCheckBox("Длина пакета");
-    JCheckBox fragmentsCheckbox = new JCheckBox("Фрагменты");//Да/Нет
+    private CommonCriteriaModel criteriaModel = CommonCriteriaModel.builder().build();
 
-
+    /**
+     * .
+     * @throws IOException при инициализации цепочек
+     * @throws ParseException MaskFormatter
+     */
     public CommonCriteriaPanel() throws IOException, ParseException {
         super();
         initChains();
@@ -58,6 +72,7 @@ public class CommonCriteriaPanel extends BasePanel implements UserChoiceDataSupp
         }
         this.chain = new JComboBox<>(chains);
     }
+
     private void initInterfaces() throws IOException {
         String[] interfaces = new String[criteriaModel.getInterfaces().size()];
         for (int i = 0; i < interfaces.length; i++) {
@@ -73,7 +88,7 @@ public class CommonCriteriaPanel extends BasePanel implements UserChoiceDataSupp
         setLayout(new GridBagLayout());
         setBorder(BorderFactory.createLoweredBevelBorder());
 
-        DesignUtill.setDefaultInputDesign(table,chain,sIP,dIP,interfceIn,interfaceOut);
+        DesignUtill.setDefaultInputDesign(table, chain, sIP, dIP, interfceIn, interfaceOut);
 
         add(new JLabel("Таблица:"), new GridBagConstraints(0, 0, 1, 1, 1.0, 0.0,
                 GridBagConstraints.CENTER, GridBagConstraints.NONE, new Insets(3, 1, 3, 1), 0, 10));
@@ -126,17 +141,22 @@ public class CommonCriteriaPanel extends BasePanel implements UserChoiceDataSupp
 
 
     private void initListeners() {
-        initCheckBoxlistener(sourceIP, Collections.singletonList(sIP));
-        initCheckBoxlistener(destIPCheckbox, Collections.singletonList(dIP));
-        initCheckBoxlistener(interfaceInCheckbox, Collections.singletonList(interfceIn));
-        initCheckBoxlistener(interfaceOutCheckbox, Collections.singletonList(interfaceOut));
-        initCheckBoxlistener(packageLengthCheckbox, Collections.singletonList(packageLength));
+        initCheckBoxListener(sourceIP, Collections.singletonList(sIP));
+        initCheckBoxListener(destIPCheckbox, Collections.singletonList(dIP));
+        initCheckBoxListener(interfaceInCheckbox, Collections.singletonList(interfceIn));
+        initCheckBoxListener(interfaceOutCheckbox, Collections.singletonList(interfaceOut));
+        initCheckBoxListener(packageLengthCheckbox, Collections.singletonList(packageLength));
 
     }
 
+    /**
+     * Собрать значения введенные пользователем.
+     *
+     * @return UserChoiceDataConsumer
+     */
     @Override
     public UserChoiceDataConsumer gatherData() {
-        this.criteriaModel = CommonCriteriaModel.Builder().sourceIP(PanelUtill.getSelectedCriteriaFieldValue(sourceIP, sIP))
+        this.criteriaModel = CommonCriteriaModel.builder().sourceIP(PanelUtill.getSelectedCriteriaFieldValue(sourceIP, sIP))
                 .destIP(PanelUtill.getSelectedCriteriaFieldValue(destIPCheckbox, dIP))
                 .fromInterface((String) PanelUtill.getSelectedCriteriaComboBoxValue(interfaceInCheckbox, interfceIn))
                 .toInterface((String) PanelUtill.getSelectedCriteriaComboBoxValue(interfaceOutCheckbox, interfaceOut))

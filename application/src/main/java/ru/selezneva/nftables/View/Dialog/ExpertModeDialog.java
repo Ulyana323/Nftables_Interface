@@ -16,7 +16,7 @@ public class ExpertModeDialog extends BaseDialog {
 
     JTextArea console = new JTextArea("Поле для ввода сырых команд", 10, 30);
     JButton yes = DesignComponentsFactory.createDesignedButton("применить", ButtonTypes.ENTER);
-    JButton no = DesignComponentsFactory.createDesignedButton("отмена", ButtonTypes.EXIT);
+    JButton no = DesignComponentsFactory.createDesignedButton("выйти", ButtonTypes.EXIT);
     JButton check = DesignComponentsFactory.createDesignedButton("очистить", ButtonTypes.DEFAULT);
     Font consoleFont = new Font("Monospaced", Font.PLAIN, 14);
 
@@ -60,8 +60,9 @@ public class ExpertModeDialog extends BaseDialog {
 
     private void enterCommand() {
         try {
-            String answ = ExpertService.enterRawNFTCommand(console.getText().split(" "));
-            if (!answ.contains("iptables")) {
+            String[] outputText = console.getText().split(" ");
+            String answ = ExpertService.enterRawNFTCommand(outputText);
+            if (!console.getText().contains("iptables")) {
                 JOptionPane.showMessageDialog(this, "Это не команда iptables!", "Ошибка!", JOptionPane.ERROR_MESSAGE);
                 return;
             }

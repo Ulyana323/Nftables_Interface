@@ -1,7 +1,7 @@
 package ru.selezneva.nftables.View.Dialog;
 
 import ru.selezneva.nftables.Controller.MainController;
-import ru.selezneva.nftables.Model.ChainListModel;
+import ru.selezneva.nftables.View.model.ChainListModel;
 import ru.selezneva.nftables.Model.criteria.ChainCriteriaModel;
 import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataConsumer;
 import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataSupplier;
@@ -9,7 +9,7 @@ import ru.selezneva.nftables.View.Design.DesignComponentsFactory;
 import ru.selezneva.nftables.View.Design.DesignUtill;
 import ru.selezneva.nftables.View.Design.enums.ButtonTypes;
 import ru.selezneva.nftables.View.Design.enums.Colors;
-import ru.selezneva.nftables.View.Frame.Switcher;
+import ru.selezneva.nftables.View.Frame.FrameSwitcher;
 
 import javax.swing.*;
 import java.awt.*;
@@ -17,8 +17,8 @@ import java.beans.PropertyChangeSupport;
 
 public class СhainListDialog extends BaseDialog implements UserChoiceDataSupplier {
     public PropertyChangeSupport pcs = new PropertyChangeSupport(this);
-    private final Switcher frameSwitcher = Switcher.get();
-    private ChainCriteriaModel model = ChainCriteriaModel.Builder().build();
+    private final FrameSwitcher frameSwitcher = FrameSwitcher.get();
+    private ChainCriteriaModel model = ChainCriteriaModel.builder().build();
 
     JButton delete = DesignComponentsFactory.createDesignedButton("Удалить", ButtonTypes.DEFAULT);
     JButton exit = DesignComponentsFactory.createDesignedButton("Назад", ButtonTypes.EXIT);
@@ -172,7 +172,7 @@ public class СhainListDialog extends BaseDialog implements UserChoiceDataSuppli
 
     @Override
     public UserChoiceDataConsumer gatherData() {
-        model = ChainCriteriaModel.Builder()
+        model = ChainCriteriaModel.builder()
                 .chain(selectedChain.getText())
                 .table(selectedChainTable)
                 .build();

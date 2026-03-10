@@ -1,14 +1,17 @@
 package ru.selezneva.nftables.View.Frame;
 
-import ru.selezneva.nftables.Controller.Auth.AuthorizeStatus;
+import lombok.Getter;
+import lombok.Setter;
+import ru.selezneva.nftables.Controller.Operations.auth.AuthorizeStatus;
 import ru.selezneva.nftables.Controller.MainController;
+import ru.selezneva.nftables.Controller.Operations.enums.OperationType;
 import ru.selezneva.nftables.Model.Root;
 import ru.selezneva.nftables.View.Design.DesignUtill;
 import ru.selezneva.nftables.View.Design.enums.Colors;
 import ru.selezneva.nftables.View.Dialog.ChainCreateDialog;
 import ru.selezneva.nftables.View.Dialog.ExpertModeDialog;
+import ru.selezneva.nftables.View.Dialog.HelpDialog;
 import ru.selezneva.nftables.View.Dialog.RuleBuilderDialog;
-import ru.selezneva.nftables.View.Dialog.СhainListDialog;
 import ru.selezneva.nftables.View.Panel.PanelSwitcher;
 import ru.selezneva.nftables.View.Panel.ShowPanel.ShowPanel;
 
@@ -21,65 +24,53 @@ import java.beans.PropertyChangeSupport;
 import java.text.ParseException;
 
 public class MainFrame extends BaseFrame implements PropertyChangeListener {
-
     PropertyChangeSupport pcs = new PropertyChangeSupport(this);
     private final PanelSwitcher panelSwitcher = PanelSwitcher.get();
-    private final Switcher frameSwitcher = Switcher.get();
-
+    private final FrameSwitcher frameSwitcher = FrameSwitcher.get();
     private final MainController controller = MainController.get();
 
-    JPanel showPanel;
+    @Getter
+    @Setter
+    ShowPanel showPanel;
     RuleBuilderDialog buildRulesDialog;
-    JFrame authFrame;
-    JDialog chainCreateDialog;
-    JDialog expertModeDialog;
-    JDialog chainListDialog;
+    @Getter
+    AuthorizationFrame authFrame = new AuthorizationFrame();
+    @Setter
+    ChainCreateDialog chainCreateDialog;
+    ExpertModeDialog expertModeDialog = new ExpertModeDialog(this);
+    HelpDialog helpWindow;
     JFrame monitoringFrame;
 
-    public static MainFrame get() {
-        return Holder.mainFrame;
-    }
-
-    public static void start() {
-        Holder.mainFrame.frameSwitcher.switchIt("auth");
-    }
-
-    public static class Holder {
-        static final MainFrame mainFrame;
-
-        static {
-            try {
-                mainFrame = new MainFrame();
-            } catch (ParseException e) {
-                throw new RuntimeException(e);
-            }
-        }
-    }
-
-    private MainFrame() throws ParseException {
+    public MainFrame() {
         super("Iptables GUI");
+        init();
+        initLayout();
+        initListeners();
+        frameSwitcher.switchIt("auth");
+    }
 
-        setLayout(new BorderLayout());
-        expertModeDialog = new ExpertModeDialog(this);
-        authFrame = new AuthorizationFrame();
-        monitoringFrame = new MonitoringFrame();
+    private void init() {
+        controller.setMainFrame(this);
 
+        //monitoringFrame = new MonitoringFrame();
         frameSwitcher.addWhatToSwitch(authFrame, "auth");
         frameSwitcher.addWhatToSwitch(expertModeDialog, "expert");
-        frameSwitcher.addWhatToSwitch(monitoringFrame, "monitor");
+        // frameSwitcher.addWhatToSwitch(monitoringFrame, "help");
+    }
 
-        add(panelSwitcher, BorderLayout.CENTER);
-
-        initListeners();
-        setSize(new Dimension(700, 300));
+    private void initLayout() {
+        setLayout(new BorderLayout());
+        setMinimumSize(new Dimension(1200, 400));
         setVisible(false);
-        pack();
         setJMenuBar(createUpMenu());
         setLocationRelativeTo(null);
         setBackground(Colors.FIELD_FOR_INPUT.getColor());
+        add(panelSwitcher, BorderLayout.CENTER);
+
+        pack();
     }
 
-    private void initRuleBuilder() {
+    public void initRuleBuilder() {
         try {
             buildRulesDialog = new RuleBuilderDialog(this);
             frameSwitcher.addWhatToSwitch(buildRulesDialog, "builder");
@@ -100,53 +91,34 @@ public class MainFrame extends BaseFrame implements PropertyChangeListener {
         JMenuItem addRule = new JMenuItem("Создать");
         addRule.addActionListener((ActionEvent e) -> {
             if (e.getSource().equals(addRule)) {
-                pcs.firePropertyChange("parse", 0, 1);
-                initRuleBuilder();
-                pcs.firePropertyChange("allRulesCriteriaInit", 0, buildRulesDialog.getTransportCriteriaPanel());
-                frameSwitcher.switchIt("builder");
+                controller.operationDoing(OperationType.ADD_RULE);
             }
         });
         JMenuItem deleteRule = new JMenuItem("Удалить выбранное");
         deleteRule.addActionListener((ActionEvent e) -> {
-            pcs.firePropertyChange("DeleteRule", 0, showPanel);
+            controller.operationDoing(OperationType.DELETE_RULE);
         });
-        JMenuItem addTable = new JMenuItem("Создать");
-        addTable.addActionListener((ActionEvent e) -> {
-            if (e.getSource().equals(addTable)) {
-                frameSwitcher.switchIt("newTable");
-            }
-        });
+
         JMenuItem addChain = new JMenuItem("Создать");
         addChain.addActionListener((ActionEvent e) -> {
-            if (e.getSource().equals(addChain)) {
-                chainCreateDialog = new ChainCreateDialog(this);
-                frameSwitcher.addWhatToSwitch(chainCreateDialog, "newChain");
-                pcs.firePropertyChange("allChainCriteriaInit", 0, chainCreateDialog);
-                frameSwitcher.switchIt("newChain");
-            }
+            controller.operationDoing(OperationType.ADD_CHAIN);
         });
 
         JMenuItem openExpert = new JMenuItem("Открыть");
         openExpert.addActionListener((ActionEvent e) -> {
-            if (e.getSource().equals(openExpert)) {
-                frameSwitcher.switchIt("expert");
-            }
+            frameSwitcher.switchIt("expert");
         });
-        JMenuItem openMonitor = new JMenuItem("Открыть");
-        openMonitor.addActionListener((ActionEvent e) -> {
-            if (e.getSource().equals(openMonitor)) {
-                frameSwitcher.switchIt("monitor");
-            }
-        });
+
         JMenuItem editChain = new JMenuItem("Редактировать");
         editChain.addActionListener((ActionEvent e) -> {
-            if (e.getSource().equals(editChain)) {
-                pcs.firePropertyChange("parseTableChains", 0, 1);
-                chainListDialog = new СhainListDialog(this);
-                frameSwitcher.addWhatToSwitch(chainListDialog, "chainList");
-                frameSwitcher.switchIt("chainList");
-            }
+            controller.operationDoing(OperationType.EDIT_CHAIN);
         });
+        JMenuItem openHelp = new JMenuItem("Открыть");
+        openHelp.addActionListener((ActionEvent e) -> {
+            helpWindow = new HelpDialog(this);
+            pcs.firePropertyChange("help",0,1);
+        });
+
         JMenu rules = new JMenu("Правила");
         JMenu chains = new JMenu("Цепочки");
         JMenu expert = new JMenu("Эксперт");
@@ -166,7 +138,8 @@ public class MainFrame extends BaseFrame implements PropertyChangeListener {
         chains.add(editChain);
 
         expert.add(openExpert);
-        help.add(openMonitor);
+
+        help.add(openHelp);
 
         jMenu.setBackground(Colors.FIELD_FOR_INPUT.getColor());
         DesignUtill.setDefaultJMenu(rules, chains, expert, help);
@@ -179,20 +152,11 @@ public class MainFrame extends BaseFrame implements PropertyChangeListener {
         pcs.addPropertyChangeListener(pcl);
     }
 
-    public void removePropertyChangeListener(PropertyChangeListener pcl) {
-        pcs.removePropertyChangeListener(pcl);
-    }
-
     @Override
     public void propertyChange(PropertyChangeEvent evt) {
         if (evt.getPropertyName().equals("auth")) {
             if (evt.getNewValue().equals(AuthorizeStatus.AUTHORIZED)) {
-                authFrame.setVisible(false);
-                pcs.firePropertyChange("InitRules", 0, showPanel);
-                showPanel = new ShowPanel();
-                panelSwitcher.addWhatToSwitch(showPanel, "show");
-                pack();
-                this.setVisible(true);
+                controller.operationDoing(OperationType.AUTH);
             } else if (evt.getNewValue().equals(AuthorizeStatus.ERROR_WHILE_AUTHORIZING)) {
                 JOptionPane.showMessageDialog(authFrame, "Упс) Неверный пароль!", "Ошибка авторизации", JOptionPane.ERROR_MESSAGE);
             }

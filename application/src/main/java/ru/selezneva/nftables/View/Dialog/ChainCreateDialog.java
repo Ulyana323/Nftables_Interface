@@ -24,7 +24,7 @@ public class ChainCreateDialog extends BaseDialog implements UserChoiceDataSuppl
     private final JCheckBox policy = new JCheckBox("Политика по умолчанию");
     private final JComboBox<String> tables = new JComboBox<>(tableNames);
     private final JComboBox<String> politics = new JComboBox<>(policyNames);
-    private ChainCriteriaModel model = ChainCriteriaModel.Builder().build();
+    private ChainCriteriaModel model = ChainCriteriaModel.builder().build();
 
     public ChainCreateDialog(JFrame owner) {
         super("Создание новой цепочки: ", owner);
@@ -83,7 +83,7 @@ public class ChainCreateDialog extends BaseDialog implements UserChoiceDataSuppl
 
     @Override
     public UserChoiceDataConsumer gatherData() {
-        this.model = ChainCriteriaModel.Builder()
+        this.model = ChainCriteriaModel.builder()
                 .table(this.tables.getSelectedItem().toString())
                 .chain(this.chainName.getText())
                 .policy(policy.isSelected() ? politics.getSelectedItem().toString() : null)

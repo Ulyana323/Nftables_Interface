@@ -1,4 +1,4 @@
-package ru.selezneva.nftables.Controller.Auth;
+package ru.selezneva.nftables.Controller.Operations.auth;
 
 import ru.selezneva.nftables.Controller.LinuxCommandExecutor;
 import ru.selezneva.nftables.Controller.Parsing.InterfacesParcer;
@@ -6,8 +6,21 @@ import ru.selezneva.nftables.Model.Root;
 
 import java.io.IOException;
 
-public class AuthorizeService {
-    public static void Auth(Root root) throws IOException, InterruptedException {
+/**
+ * Операция авторизации.
+ */
+public class AuthorizeOperation implements Authorization {
+    /**
+     * .
+     */
+    public AuthorizeOperation() {
+    }
+
+    /**
+     * Выполнить попытку авторизации.
+     */
+    @Override
+    public void doAuth(final Root root) throws IOException {
         LinuxCommandExecutor commandExecutor = LinuxCommandExecutor.getInstance();
         if ((commandExecutor.authAsRoot(root.getPassword()))) {
             root.setAuthorized(AuthorizeStatus.AUTHORIZED);
@@ -19,5 +32,4 @@ public class AuthorizeService {
         interfacesParcer.parse();
         System.out.println("авторизация : " + commandExecutor.execute(root.getPassword()));
     }
-
 }

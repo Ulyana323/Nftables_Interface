@@ -1,7 +1,30 @@
 package ru.selezneva.nftables.View.Panel.RuleBuildPanels;
 
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Insets;
+
+import javax.swing.BorderFactory;
+import javax.swing.ButtonGroup;
+import javax.swing.JCheckBox;
+import javax.swing.JComboBox;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JRadioButton;
+import javax.swing.JSeparator;
+import javax.swing.JSpinner;
+import javax.swing.SpinnerNumberModel;
+
+import java.util.Collections;
+import java.util.LinkedList;
+import java.util.List;
+
 import com.google.common.collect.ImmutableList;
+
 import lombok.Getter;
+
 import ru.selezneva.nftables.Model.criteria.TransportCriteriaModel;
 import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataConsumer;
 import ru.selezneva.nftables.Model.criteria.interfaces.UserChoiceDataSupplier;
@@ -9,40 +32,40 @@ import ru.selezneva.nftables.View.Design.DesignUtill;
 import ru.selezneva.nftables.View.Panel.BasePanel;
 import ru.selezneva.nftables.View.utill.PanelUtill;
 
-import javax.swing.*;
-import java.awt.*;
-import java.text.ParseException;
-import java.util.Collections;
-import java.util.LinkedList;
-import java.util.List;
-
+/**
+ * Панель для ввода значений для параметров транспортных протоколов при создании правила.
+ */
 public class TransportCriteriaPanel extends BasePanel implements UserChoiceDataSupplier {
+    private final String[] tcpFlags = {"syn", "ack", "rst", "psh", "ecn", "cwr"};
+    private final String[] icmpTypes = {"any", "echo-reply",
+            "redirect", "echo-request", "parameter-problem", "destination-unreachable",
+            "source-quench", "router-advertisement", "timestamp-request", "timestamp-reply"};
+    private final JRadioButton tcpRdioButton = new JRadioButton("tcp");
+    private final JRadioButton udpRdioButton = new JRadioButton("udp");
+    private final JRadioButton icmpRdioButton = new JRadioButton("icmp");
+    private final List<JRadioButton> protocolCheck = new LinkedList<>();
+    private final List<JCheckBox> flagsCheck = new LinkedList<>();
+    private final JCheckBox icmpTypeCheckbox = new JCheckBox("Тип");
+    private final JCheckBox sourcePortCheckbox = new JCheckBox("Порт источника:");
+    private final JCheckBox sourcePortRangeCheckbox = new JCheckBox("Диапазон:");
+    private final JCheckBox destPortCheckbox = new JCheckBox("Порт назначения:");
+    private final JCheckBox destPortRangeCheckbox = new JCheckBox("Диапазон:");
+    private final JCheckBox flagsCheckbox = new JCheckBox("Для TCP пропускать флаги:");
+    private final JSpinner sP = new JSpinner(new SpinnerNumberModel(0, 0, 65535, 1));
+    private final JSpinner sourceStartRangePort = new JSpinner(new SpinnerNumberModel(0, 0, 65535, 1));
+    private final JSpinner sourceEndRangePort = new JSpinner(new SpinnerNumberModel(0, 0, 65535, 1));
+    private final JSpinner dP = new JSpinner(new SpinnerNumberModel(0, 0, 65535, 1));
+    private final JSpinner destStartRangePort = new JSpinner(new SpinnerNumberModel(0, 0, 65535, 1));
+    private final JSpinner destEndRangePort = new JSpinner(new SpinnerNumberModel(0, 0, 65535, 1));
+    private final JPanel flagsPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 5));
+    private final JComboBox<String> icmpType = new JComboBox<>(icmpTypes);
+
     @Getter
     private TransportCriteriaModel model = TransportCriteriaModel.Builder().build();
-    private String[] tcpFlags = {"syn", "ack", "rst", "psh", "ecn", "cwr"};
-    private String[] icmpTypes = {"any", "echo-reply", "redirect", "echo-request", "parameter-problem"
-            , "destination-unreachable","source-quench","router-advertisement","timestamp-request","timestamp-reply"};
 
-    JRadioButton tcpRdioButton = new JRadioButton("tcp");
-    JRadioButton udpRdioButton = new JRadioButton("udp");
-    JRadioButton icmpRdioButton = new JRadioButton("icmp");
-    List<JRadioButton> protocolCheck = new LinkedList<>();
-    List<JCheckBox> flagsCheck = new LinkedList<>();
-    JCheckBox ICMPTypeCheckbox = new JCheckBox("Тип");
-    JCheckBox sourcePortCheckbox = new JCheckBox("Порт источника:");
-    JCheckBox sourcePortRangeCheckbox = new JCheckBox("Диапазон:");
-    JCheckBox destPortCheckbox = new JCheckBox("Порт назначения:");
-    JCheckBox destPortRangeCheckbox = new JCheckBox("Диапазон:");
-    JCheckBox flagsCheckbox = new JCheckBox("Для TCP пропускать флаги:");
-    JComboBox<String> ICMPTypes = new JComboBox<>(icmpTypes);
-    JSpinner sP = new JSpinner(new SpinnerNumberModel(0, 0, 65535, 1));
-    JSpinner sourceStartRangePort = new JSpinner(new SpinnerNumberModel(0, 0, 65535, 1));
-    JSpinner sourceEndRangePort = new JSpinner(new SpinnerNumberModel(0, 0, 65535, 1));
-    JSpinner dP = new JSpinner(new SpinnerNumberModel(0, 0, 65535, 1));
-    JSpinner destStartRangePort = new JSpinner(new SpinnerNumberModel(0, 0, 65535, 1));
-    JSpinner destEndRangePort = new JSpinner(new SpinnerNumberModel(0, 0, 65535, 1));
-    JPanel flagsPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 5));
-
+    /**
+     * .
+     */
     public TransportCriteriaPanel() {
         super();
         initView();
@@ -50,21 +73,20 @@ public class TransportCriteriaPanel extends BasePanel implements UserChoiceDataS
     }
 
     private void initView() {
-        DesignUtill.setDefaultInputDesign(ICMPTypes,sourceEndRangePort.getEditor(),sourceStartRangePort.getEditor(),sP.getEditor(),dP.getEditor(),
-                destStartRangePort,destEndRangePort);
+        DesignUtill.setDefaultInputDesign(icmpType, sourceEndRangePort.getEditor(),
+                sourceStartRangePort.getEditor(), sP.getEditor(), dP.getEditor(),
+                destStartRangePort, destEndRangePort);
 
         setLayout(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.fill = GridBagConstraints.HORIZONTAL;
         gbc.insets = new Insets(3, 3, 3, 3);
         gbc.weightx = 1.0;
-        ButtonGroup bg= new ButtonGroup();
+        ButtonGroup bg = new ButtonGroup();
         bg.add(tcpRdioButton);
         bg.add(udpRdioButton);
         bg.add(icmpRdioButton);
 
-
-        // Протокол
         gbc.gridx = 0;
         gbc.gridy = 0;
         gbc.gridwidth = 4;
@@ -86,14 +108,12 @@ public class TransportCriteriaPanel extends BasePanel implements UserChoiceDataS
         gbc.gridwidth = 6;
         add(new JSeparator(), gbc);
 
-        // Заголовок TCP/UDP
         gbc.gridx = 0;
         gbc.gridy = 2;
         gbc.gridwidth = 4;
         gbc.anchor = GridBagConstraints.CENTER;
         add(new JLabel("Для TCP/UDP:"), gbc);
 
-        // Порт источника
         gbc.gridx = 0;
         gbc.gridy = 3;
         gbc.gridwidth = 1;
@@ -104,7 +124,7 @@ public class TransportCriteriaPanel extends BasePanel implements UserChoiceDataS
         gbc.gridx = 1;
         gbc.anchor = GridBagConstraints.WEST;
         add(sP, gbc);
-        PanelUtill.initCheckBoxlistener(sourcePortCheckbox, Collections.singletonList(sP));
+        PanelUtill.initCheckBoxListener(sourcePortCheckbox, Collections.singletonList(sP));
 
         gbc.gridx = 2;
         gbc.anchor = GridBagConstraints.EAST;
@@ -114,7 +134,7 @@ public class TransportCriteriaPanel extends BasePanel implements UserChoiceDataS
         gbc.gridx = 3;
         gbc.anchor = GridBagConstraints.WEST;
         add(sourceStartRangePort, gbc);
-        PanelUtill.initCheckBoxlistener(sourcePortRangeCheckbox, Collections.singletonList(sourceStartRangePort));
+        PanelUtill.initCheckBoxListener(sourcePortRangeCheckbox, Collections.singletonList(sourceStartRangePort));
 
         gbc.gridx = 4;
         gbc.anchor = GridBagConstraints.WEST;
@@ -122,10 +142,9 @@ public class TransportCriteriaPanel extends BasePanel implements UserChoiceDataS
         gbc.gridx = 5;
         gbc.anchor = GridBagConstraints.WEST;
         add(sourceEndRangePort, gbc);
-        PanelUtill.initCheckBoxlistener(sourcePortRangeCheckbox, Collections.singletonList(sourceEndRangePort));
+        PanelUtill.initCheckBoxListener(sourcePortRangeCheckbox, Collections.singletonList(sourceEndRangePort));
         sourcePortRangeCheckbox.setBackground(this.getBackground());
 
-        // Порт назначения
         gbc.gridx = 0;
         gbc.gridy = 4;
         gbc.anchor = GridBagConstraints.EAST;
@@ -135,7 +154,7 @@ public class TransportCriteriaPanel extends BasePanel implements UserChoiceDataS
         gbc.gridx = 1;
         gbc.anchor = GridBagConstraints.WEST;
         add(dP, gbc);
-        PanelUtill.initCheckBoxlistener(destPortCheckbox, Collections.singletonList(dP));
+        PanelUtill.initCheckBoxListener(destPortCheckbox, Collections.singletonList(dP));
 
         gbc.gridx = 2;
         gbc.anchor = GridBagConstraints.EAST;
@@ -146,8 +165,7 @@ public class TransportCriteriaPanel extends BasePanel implements UserChoiceDataS
         gbc.gridx = 3;
         gbc.anchor = GridBagConstraints.WEST;
         add(destStartRangePort, gbc);
-        PanelUtill.initCheckBoxlistener(destPortRangeCheckbox, Collections.singletonList(destStartRangePort));
-
+        PanelUtill.initCheckBoxListener(destPortRangeCheckbox, Collections.singletonList(destStartRangePort));
 
         gbc.gridx = 4;
         gbc.anchor = GridBagConstraints.WEST;
@@ -156,9 +174,8 @@ public class TransportCriteriaPanel extends BasePanel implements UserChoiceDataS
         gbc.gridx = 5;
         gbc.anchor = GridBagConstraints.WEST;
         add(destEndRangePort, gbc);
-        PanelUtill.initCheckBoxlistener(destPortRangeCheckbox, Collections.singletonList(destEndRangePort));
+        PanelUtill.initCheckBoxListener(destPortRangeCheckbox, Collections.singletonList(destEndRangePort));
 
-        // Флаги TCP
         gbc.gridx = 0;
         gbc.gridy = 5;
         gbc.fill = GridBagConstraints.NONE;
@@ -178,49 +195,54 @@ public class TransportCriteriaPanel extends BasePanel implements UserChoiceDataS
         }
         add(flagsPanel, gbc);
         flagsPanel.setBackground(this.getBackground());
-        PanelUtill.initCheckBoxlistener(flagsCheckbox, flagsCheck);
+        PanelUtill.initCheckBoxListener(flagsCheckbox, flagsCheck);
 
-        // Заголовок ICMP
         gbc.gridx = 0;
         gbc.gridy = 6;
         gbc.gridwidth = 1;
         add(new JLabel("Для ICMP:"), gbc);
 
-        // Тип ICMP
         gbc.gridwidth = 1;
         gbc.gridx = 0;
         gbc.gridy = 7;
         gbc.anchor = GridBagConstraints.EAST;
-        add(ICMPTypeCheckbox, gbc);
-        ICMPTypeCheckbox.setBackground(this.getBackground());
+        add(icmpTypeCheckbox, gbc);
+        icmpTypeCheckbox.setBackground(this.getBackground());
 
         gbc.gridx = 1;
         gbc.gridwidth = 2;
         gbc.anchor = GridBagConstraints.WEST;
-        ICMPTypes.setPreferredSize(new Dimension(150, 25));
-        add(ICMPTypes, gbc);
-        PanelUtill.initCheckBoxlistener(ICMPTypeCheckbox, Collections.singletonList(ICMPTypes));
+        icmpType.setPreferredSize(new Dimension(150, 25));
+        add(icmpType, gbc);
+        PanelUtill.initCheckBoxListener(icmpTypeCheckbox, Collections.singletonList(icmpType));
 
 
         setBorder(BorderFactory.createLoweredBevelBorder());
     }
 
     private void initListeners() {
-        PanelUtill.initRadioButtonlistener(tcpRdioButton, ImmutableList.of(sourcePortCheckbox, destPortCheckbox, flagsCheckbox, sourcePortRangeCheckbox, destPortRangeCheckbox));
-        PanelUtill.initRadioButtonlistener(udpRdioButton, ImmutableList.of(sourcePortCheckbox, destPortCheckbox, sourcePortRangeCheckbox, destPortRangeCheckbox));
-        PanelUtill.initRadioButtonlistener(icmpRdioButton, ImmutableList.of(ICMPTypeCheckbox));
+        PanelUtill.initRadioButtonlistener(tcpRdioButton, ImmutableList.of(sourcePortCheckbox, destPortCheckbox,
+                flagsCheckbox, sourcePortRangeCheckbox, destPortRangeCheckbox));
+        PanelUtill.initRadioButtonlistener(udpRdioButton, ImmutableList.of(sourcePortCheckbox, destPortCheckbox,
+                sourcePortRangeCheckbox, destPortRangeCheckbox));
+        PanelUtill.initRadioButtonlistener(icmpRdioButton, ImmutableList.of(icmpTypeCheckbox));
     }
 
+    /**
+     * Cобрать данные, введенные пользователем.
+     *
+     * @return UserChoiceDataConsumer
+     */
     @Override
     public UserChoiceDataConsumer gatherData() {
         this.model = TransportCriteriaModel.Builder()
                 .transportProtocols(model.parseProtocol(protocolCheck))
                 .sourcePort(PanelUtill.getSelectedCriteriaNumberFromSpinner(sourcePortCheckbox, sP))
                 .destPort(PanelUtill.getSelectedCriteriaNumberFromSpinner(destPortCheckbox, dP))
-                .flagsTCP(PanelUtill.getSelectedTCPFlagsFromListCheckBox(flagsCheckbox,flagsCheck))
-                .sourceRangePort(PanelUtill.getSelectedCriteriaRangePort(sourcePortRangeCheckbox,sourceStartRangePort,sourceEndRangePort))
-                .icmpType((String) PanelUtill.getSelectedCriteriaComboBoxValue(ICMPTypeCheckbox,ICMPTypes))
-                .destRangePort(PanelUtill.getSelectedCriteriaRangePort(destPortRangeCheckbox,destStartRangePort,destEndRangePort)).build();
+                .flagsTCP(PanelUtill.getSelectedTCPFlagsFromListCheckBox(flagsCheckbox, flagsCheck))
+                .sourceRangePort(PanelUtill.getSelectedCriteriaRangePort(sourcePortRangeCheckbox, sourceStartRangePort, sourceEndRangePort))
+                .icmpType((String) PanelUtill.getSelectedCriteriaComboBoxValue(icmpTypeCheckbox, icmpType))
+                .destRangePort(PanelUtill.getSelectedCriteriaRangePort(destPortRangeCheckbox, destStartRangePort, destEndRangePort)).build();
         return this.model;
     }
 

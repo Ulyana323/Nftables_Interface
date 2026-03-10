@@ -1,6 +1,7 @@
 package ru.selezneva.nftables.View.Panel.AuthPanel;
 
-import ru.selezneva.nftables.Controller.Auth.AuthorizeService;
+import ru.selezneva.nftables.Controller.Operations.auth.Authorization;
+import ru.selezneva.nftables.Controller.Operations.auth.AuthorizeOperation;
 import ru.selezneva.nftables.View.Design.DesignComponentsFactory;
 import ru.selezneva.nftables.View.Design.enums.ButtonTypes;
 import ru.selezneva.nftables.View.Design.enums.Colors;
@@ -129,8 +130,9 @@ public class AuthorizationPanel extends BasePanel {
             Root root = Root.get();
             root.setPassword(StringUtill.parseFromPasswordTextField(passwordField.getPassword()));
             try {
-                AuthorizeService.Auth(root);
-            } catch (IOException | InterruptedException ex) {
+                Authorization authorization = new AuthorizeOperation();
+                authorization.doAuth(root);
+            } catch (IOException ex) {
                 throw new RuntimeException(ex);
             }
             System.out.println("Авторизация c паролем: " + StringUtill.parseFromPasswordTextField(passwordField.getPassword()));
