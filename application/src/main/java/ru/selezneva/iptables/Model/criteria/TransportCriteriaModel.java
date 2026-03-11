@@ -1,5 +1,10 @@
 package ru.selezneva.iptables.Model.criteria;
 
+import javax.swing.JRadioButton;
+
+import java.util.LinkedList;
+import java.util.List;
+
 import lombok.Getter;
 import ru.selezneva.iptables.Controller.Operations.enums.ParametersTransportProtocol;
 import ru.selezneva.iptables.Controller.Operations.enums.TransportProtocol;
@@ -7,12 +12,12 @@ import ru.selezneva.iptables.Model.Criteria;
 import ru.selezneva.iptables.Model.criteria.criteriaWithParameter.TransportCriteriaParameter;
 import ru.selezneva.iptables.Model.criteria.interfaces.UserChoiceDataConsumer;
 
-import javax.swing.*;
-import java.util.LinkedList;
-import java.util.List;
 
+/**
+ * Модель параметров транспортных протоколов правила.
+ */
 @Getter
-public class TransportCriteriaModel implements UserChoiceDataConsumer {
+public final class TransportCriteriaModel implements UserChoiceDataConsumer {
     private final String sourcePort;
     private final String destPort;
     private final String sourceRangePort;
@@ -22,7 +27,7 @@ public class TransportCriteriaModel implements UserChoiceDataConsumer {
     private List<TransportProtocol> protocols;
     private final String flagsTCP;
 
-    private TransportCriteriaModel(Builder b) {
+    private TransportCriteriaModel(final Builder b) {
         this.sourcePort = b.sourcePort;
         this.destPort = b.destPort;
         this.sourceRangePort = b.sourceRangePort;
@@ -32,11 +37,20 @@ public class TransportCriteriaModel implements UserChoiceDataConsumer {
         this.flagsTCP = b.flagsTCP;
     }
 
-    public static Builder Builder() {
+    /**
+     * builder.
+     * @return Builder
+     */
+    public static Builder builder() {
         return new Builder();
     }
 
-    public List<TransportProtocol> parseProtocol(List<JRadioButton> inputProtocols) {
+    /**
+     * Определить протоколы с кнопок.
+     * @param inputProtocols кнопки с протоколами
+     * @return список протоколов
+     */
+    public List<TransportProtocol> parseProtocol(final List<JRadioButton> inputProtocols) {
         protocols = new LinkedList<>();
         for (JRadioButton protocol : inputProtocols) {
             if (protocol.isSelected()) {
@@ -46,16 +60,23 @@ public class TransportCriteriaModel implements UserChoiceDataConsumer {
         return protocols;
     }
 
+    /**
+     * Cоздать критерий.
+     * @return Criteria
+     */
     @Override
     public Criteria createCriteria() {
         criteria.printParams();
         return criteria;
     }
 
+    /**
+     * Билдер.
+     */
     public static class Builder {
-        private boolean TCP;
-        private boolean UDP;
-        private boolean ICMP;
+        private boolean tcp;
+        private boolean udp;
+        private boolean icmp;
         private List<TransportProtocol> protocols;
         private String sourcePort = "не установлен";
         private String destPort = "не установлен";
@@ -65,75 +86,101 @@ public class TransportCriteriaModel implements UserChoiceDataConsumer {
         private String flagsTCP = "не установлены";
         private final TransportCriteriaParameter criteria = new TransportCriteriaParameter();
 
+        /**
+         * build.
+         * @return TransportCriteriaModel
+         */
         public TransportCriteriaModel build() {
             return new TransportCriteriaModel(this);
         }
 
-        public Builder transportProtocols(List<TransportProtocol> protocols) {
+        /**
+         * Установить протоколы.
+         * @param protocols протоколы
+         * @return Builder
+         */
+        public Builder transportProtocols(final List<TransportProtocol> protocols) {
             this.protocols = protocols;
             setProtocols(protocols);
             return this;
         }
 
-        private void setProtocols(List<TransportProtocol> p) {
-            this.TCP = p.contains(TransportProtocol.tcp);
-            this.UDP = p.contains(TransportProtocol.udp);
-            this.ICMP = p.contains(TransportProtocol.icmp);
+        private void setProtocols(final List<TransportProtocol> p) {
+            this.tcp = p.contains(TransportProtocol.tcp);
+            this.udp = p.contains(TransportProtocol.udp);
+            this.icmp = p.contains(TransportProtocol.icmp);
         }
 
-        public Builder sourcePort(String sourcePort) {
+        /**
+         * Установить порт источника TCP/UDP.
+         * @param sourcePort порт
+         * @return Builder
+         */
+        public Builder sourcePort(final String sourcePort) {
             this.sourcePort = sourcePort;
-            if (TCP) {
+            if (tcp) {
                 criteria.addParameter(ParametersTransportProtocol.TCP_SOURCE_PORT, sourcePort);
             } else {
                 criteria.addParameter(ParametersTransportProtocol.TCP_SOURCE_PORT, "не установлен");
             }
-            if (UDP) {
+            if (udp) {
                 criteria.addParameter(ParametersTransportProtocol.UDP_SOURCE_PORT, sourcePort);
             } else {
                 criteria.addParameter(ParametersTransportProtocol.UDP_SOURCE_PORT, "не установлен");
             }
             return this;
         }
-
-        public Builder destPort(String destPort) {
+        /**
+         * Установить порт получателя TCP/UDP.
+         * @param destPort порт
+         * @return Builder
+         */
+        public Builder destPort(final String destPort) {
             this.destPort = destPort;
-            if (TCP) {
+            if (tcp) {
                 criteria.addParameter(ParametersTransportProtocol.TCP_DEST_PORT, destPort);
             } else {
                 criteria.addParameter(ParametersTransportProtocol.TCP_DEST_PORT, "не установлен");
             }
-            if (UDP) {
+            if (udp) {
                 criteria.addParameter(ParametersTransportProtocol.UDP_DEST_PORT, destPort);
             } else {
                 criteria.addParameter(ParametersTransportProtocol.UDP_DEST_PORT, "не установлен");
             }
             return this;
         }
-
-        public Builder sourceRangePort(String sPort) {
+        /**
+         * Установить диапазон портов источника TCP/UDP.
+         * @param sPort порт
+         * @return Builder
+         */
+        public Builder sourceRangePort(final String sPort) {
             this.sourceRangePort = sPort;
-            if (TCP) {
+            if (tcp) {
                 criteria.addParameter(ParametersTransportProtocol.TCP_MULTUPORT_SP, sPort);
             } else {
                 criteria.addParameter(ParametersTransportProtocol.TCP_MULTUPORT_SP, "не установлен");
             }
-            if (UDP) {
+            if (udp) {
                 criteria.addParameter(ParametersTransportProtocol.UDP_MULTUPORT_SP, sPort);
             } else {
                 criteria.addParameter(ParametersTransportProtocol.UDP_MULTUPORT_SP, "не установлен");
             }
             return this;
         }
-
-        public Builder destRangePort(String dPort) {
+        /**
+         * Установить диапазон портов назначения TCP/UDP.
+         * @param dPort порт
+         * @return Builder
+         */
+        public Builder destRangePort(final String dPort) {
             this.destRangePort = dPort;
-            if (TCP) {
+            if (tcp) {
                 criteria.addParameter(ParametersTransportProtocol.TCP_MULTUPORT_DP, dPort);
             } else {
                 criteria.addParameter(ParametersTransportProtocol.TCP_MULTUPORT_DP, "не установлен");
             }
-            if (UDP) {
+            if (udp) {
                 criteria.addParameter(ParametersTransportProtocol.UDP_MULTUPORT_DP, dPort);
             } else {
                 criteria.addParameter(ParametersTransportProtocol.UDP_MULTUPORT_DP, "не установлен");
@@ -141,13 +188,22 @@ public class TransportCriteriaModel implements UserChoiceDataConsumer {
             return this;
         }
 
-        public Builder icmpType(String icmpType) {
+        /**
+         * Установить тип icmp.
+         * @param icmpType тип
+         * @return Builder
+         */
+        public Builder icmpType(final String icmpType) {
             this.icmpType = icmpType;
             criteria.addParameter(ParametersTransportProtocol.ICMP_TYPE, icmpType);
             return this;
         }
-
-        public Builder flagsTCP(String flags) {
+        /**
+         * Установить флаги TCP.
+         * @param flags название флага
+         * @return Builder
+         */
+        public Builder flagsTCP(final String flags) {
             this.flagsTCP = flagsTCP;
             criteria.addParameter(ParametersTransportProtocol.TCP_FLAGS, flags);
             return this;

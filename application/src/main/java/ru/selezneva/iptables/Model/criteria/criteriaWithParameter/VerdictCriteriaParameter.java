@@ -15,7 +15,7 @@ public class VerdictCriteriaParameter extends Criteria {
      */
     public VerdictCriteriaParameter() {
         super();
-        this.paramerers = new EnumMap(ParametersVerdict.class);
+       setParamerers(new EnumMap(ParametersVerdict.class));
     }
 
     @Override
@@ -26,7 +26,7 @@ public class VerdictCriteriaParameter extends Criteria {
     @Override
     public void addParameter(final Enum criteria, final String value) {
         try {
-            this.paramerers.put(criteria, value);
+            this.getParamerers().put(criteria, value);
         } catch (NullPointerException e) {
             System.out.println("VerdictCriteriaParameFail");
         }

@@ -15,7 +15,7 @@ public class TransportCriteriaParameter extends Criteria {
      */
     public TransportCriteriaParameter() {
         super();
-        this.paramerers = new EnumMap<>(ParametersTransportProtocol.class);
+        setParamerers(new EnumMap<>(ParametersTransportProtocol.class));
 
     }
 
@@ -27,7 +27,7 @@ public class TransportCriteriaParameter extends Criteria {
     @Override
     public void addParameter(final Enum criteria, final String value) {
         try {
-            this.paramerers.put(criteria, value);
+            this.getParamerers().put(criteria, value);
         } catch (NullPointerException e) {
             System.out.println("TransportCriteriAddParamFail");
         }

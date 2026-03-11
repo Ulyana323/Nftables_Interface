@@ -50,7 +50,7 @@ public class SpecialCriteriaPanel extends BasePanel implements UserChoiceDataSup
     private final JCheckBox state = new JCheckBox("Состояние:");
     private final JCheckBox time = new JCheckBox("Время жизни:");
     @Getter
-    private SpecialCriteriaModel model = SpecialCriteriaModel.Builder().build();
+    private SpecialCriteriaModel model = SpecialCriteriaModel.builder().build();
 
     /**
      * .
@@ -122,9 +122,9 @@ public class SpecialCriteriaPanel extends BasePanel implements UserChoiceDataSup
      */
     @Override
     public UserChoiceDataConsumer gatherData() {
-        this.model = SpecialCriteriaModel.Builder()
+        this.model = SpecialCriteriaModel.builder()
                 .sMac(PanelUtill.getSelectedCriteriaFieldValue(sourceMACCheckBox, sMAc))
-                .TTL(PanelUtill.getSelectedCriteriaNumberFromSpinner(time, ttl))
+                .ttl(PanelUtill.getSelectedCriteriaNumberFromSpinner(time, ttl))
                 .state(PanelUtill.getStatesFromToggleButtons(state, stateESTABLISHED, stateNEW, stateINVAID, stateRELATED))
                 .build();
         return this.model;

@@ -15,7 +15,7 @@ public class SpecialCriteriaParameter extends Criteria {
      */
     public SpecialCriteriaParameter() {
         super();
-        this.paramerers = new EnumMap<>(ParametersSpecial.class);
+        setParamerers(new EnumMap<>(ParametersSpecial.class));
 
     }
 
@@ -27,7 +27,7 @@ public class SpecialCriteriaParameter extends Criteria {
     @Override
     public void addParameter(final Enum criteria, final String value) {
         try {
-            this.paramerers.put(criteria, value);
+            this.getParamerers().put(criteria, value);
         } catch (NullPointerException e) {
             System.out.println("SpecialCriteriAddParamFail");
         }

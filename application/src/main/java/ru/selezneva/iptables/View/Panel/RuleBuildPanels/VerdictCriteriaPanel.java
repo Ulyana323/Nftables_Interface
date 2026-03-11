@@ -64,7 +64,7 @@ public class VerdictCriteriaPanel extends BasePanel implements UserChoiceDataSup
     private final JComboBox<String> logLevelCheck = new JComboBox<>(states);
     private final JButton next = DesignComponentsFactory.createDesignedButton("Cоздать", ButtonTypes.ENTER);
     @Getter
-    private VerdictCriteriaModel model = VerdictCriteriaModel.Builder().build();
+    private VerdictCriteriaModel model = VerdictCriteriaModel.builder().build();
     private JComboBox<String> chain;
 
     /**
@@ -247,10 +247,10 @@ public class VerdictCriteriaPanel extends BasePanel implements UserChoiceDataSup
      */
     @Override
     public UserChoiceDataConsumer gatherData() {
-        this.model = VerdictCriteriaModel.Builder()
+        this.model = VerdictCriteriaModel.builder()
                 .toChain((String) PanelUtill.getSelectedCriteriaComboBoxValue(toChainCheckBox, chain))
-                .log_prefix(PanelUtill.getSelectedCriteriaFieldValue(logPrefixCheckBox, prefixField))
-                .log_level((String) PanelUtill.getSelectedCriteriaComboBoxValue(logLevelCheckBox, logLevelCheck))
+                .logPrefix(PanelUtill.getSelectedCriteriaFieldValue(logPrefixCheckBox, prefixField))
+                .logLevel((String) PanelUtill.getSelectedCriteriaComboBoxValue(logLevelCheckBox, logLevelCheck))
                 .target(PanelUtill.getTargetFromRadioButtons(targetsList))
                 .build();
         return this.model;

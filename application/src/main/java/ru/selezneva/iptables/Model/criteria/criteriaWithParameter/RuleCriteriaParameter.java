@@ -16,13 +16,13 @@ public class RuleCriteriaParameter extends Criteria {
      */
     public RuleCriteriaParameter() {
         super();
-        this.paramerers = new EnumMap<>(ParametersRule.class);
+        setParamerers(new EnumMap<>(ParametersRule.class));
     }
 
     @Override
     public void addParameter(final Enum criteria, final String value) {
         try {
-            this.paramerers.put(criteria, value);
+            this.getParamerers().put(criteria, value);
         } catch (NullPointerException e) {
             System.out.println("RuleCriteriaAddParamFail");
         }
@@ -36,8 +36,8 @@ public class RuleCriteriaParameter extends Criteria {
     public String getParamString() {
         StringBuilder str = new StringBuilder();
         for (ParametersRule value : ParametersRule.values()) {
-            if (paramerers.get(value) != null) {
-                str.append(paramerers.get(value)).append(" ");
+            if (getParamerers().get(value) != null) {
+                str.append(getParamerers().get(value)).append(" ");
             }
         }
         return String.valueOf(str);

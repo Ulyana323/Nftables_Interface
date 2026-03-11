@@ -61,7 +61,7 @@ public class TransportCriteriaPanel extends BasePanel implements UserChoiceDataS
     private final JComboBox<String> icmpType = new JComboBox<>(icmpTypes);
 
     @Getter
-    private TransportCriteriaModel model = TransportCriteriaModel.Builder().build();
+    private TransportCriteriaModel model = TransportCriteriaModel.builder().build();
 
     /**
      * .
@@ -235,7 +235,7 @@ public class TransportCriteriaPanel extends BasePanel implements UserChoiceDataS
      */
     @Override
     public UserChoiceDataConsumer gatherData() {
-        this.model = TransportCriteriaModel.Builder()
+        this.model = TransportCriteriaModel.builder()
                 .transportProtocols(model.parseProtocol(protocolCheck))
                 .sourcePort(PanelUtill.getSelectedCriteriaNumberFromSpinner(sourcePortCheckbox, sP))
                 .destPort(PanelUtill.getSelectedCriteriaNumberFromSpinner(destPortCheckbox, dP))
