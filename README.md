@@ -1,2 +1,2 @@
-# NftablesInterface
-interface for managing nftables
+# IptablesInterface
+GUI for managing netfilter
