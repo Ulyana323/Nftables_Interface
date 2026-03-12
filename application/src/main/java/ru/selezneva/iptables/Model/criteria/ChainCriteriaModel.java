@@ -48,7 +48,7 @@ public final class ChainCriteriaModel implements UserChoiceDataConsumer {
         private String chain;
 
         /**
-         * Созждать экземпляр модели.
+         * Создать экземпляр модели.
          *
          * @return ChainCriteriaModel
          */

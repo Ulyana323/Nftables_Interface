@@ -1,16 +1,39 @@
 package ru.selezneva.iptables.View.Design.button;
 
-import javax.swing.*;
+import javax.swing.JButton;
 
-public class ButtonFactory {
-    public static JButton createEnterButton(String name) {return new GreenButton(name);}
+/**
+ * Фабрика кнопок.
+ */
+public final class ButtonFactory {
 
+    private ButtonFactory() {
 
-    public static JButton createExitButton(String name) {
-        return new RedButton(name);
     }
 
-    public static JButton createDefaultButton(String name) {
+    /**
+     * Создать зеленую кнопку.
+     * @param name надпись на кнопке
+     * @return JButton
+     */
+    public static JButton createEnterButton(final String name) {
+        return new GreenButton(name);
+    }
+
+    /**
+     * Создать красную кнопку.
+     * @param name надпись на кнопке
+     * @return JButton
+     */
+    public static JButton createExitButton(final String name) {
+        return new RedButton(name);
+    }
+    /**
+     * Создать серую кнопку.
+     * @param name надпись на кнопке
+     * @return JButton
+     */
+    public static JButton createDefaultButton(final String name) {
         return new GrayButton(name);
     }
 }

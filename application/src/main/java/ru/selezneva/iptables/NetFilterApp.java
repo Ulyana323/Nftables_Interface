@@ -1,9 +1,20 @@
 package ru.selezneva.iptables;
 
-import javax.swing.*;
+import javax.swing.SwingUtilities;
 
+/**
+ * Главный класс.
+ */
 public final class NetFilterApp {
-    public static void main(String[] args) {
+    private NetFilterApp() {
+
+    }
+
+    /**
+     * Точка входа.
+     * @param args args
+     */
+    public static void main(final String[] args) {
         GUIConctructor guiConctructor = new GUIConctructor();
         SwingUtilities.invokeLater(guiConctructor);
    }

@@ -1,35 +1,46 @@
 package ru.selezneva.iptables.View.model;
 
+import java.io.IOException;
+
+import javax.swing.table.DefaultTableModel;
+
+import java.util.Vector;
+import java.util.concurrent.ExecutionException;
+
 import ru.selezneva.iptables.Controller.MainController;
 import ru.selezneva.iptables.Model.Chain;
 import ru.selezneva.iptables.Model.IptableNode;
 
-import javax.swing.table.DefaultTableModel;
-import java.io.IOException;
-import java.util.Vector;
-import java.util.concurrent.ExecutionException;
-
+/**
+ * Модель таблицы со списком цепочек.
+ */
 public class ChainListModel extends DefaultTableModel {
 
-    Vector<Chain> chains = new Vector<>();
+    private final Vector<Chain> chains = new Vector<>();
+    private final Vector<String> columnNames = new Vector<>();
+    private final Vector<Vector<String>> dataVector = new Vector<>();
 
-    Vector<String> columnNames = new Vector<>();
-
-    Vector<Vector<String>> dataVector = new Vector<>();
-
-
-    @Override
-    public void removeRow(int row) {
-        super.removeRow(row);
-    }
-
+    /**
+     * Конструктор.
+     */
     public ChainListModel() {
         super();
         initChains();
         super.setDataVector(dataVector, columnNames);
     }
 
+    /**
+     * Удалить ряд.
+     * @param row the row index of the row to be removed
+     */
+    @Override
+    public void removeRow(final int row) {
+        super.removeRow(row);
+    }
 
+    /**
+     * Иницииализация цепочек.
+     */
     private void initChains() {
         columnNames.add("Имя");
         columnNames.add("Таблица");
@@ -67,8 +78,14 @@ public class ChainListModel extends DefaultTableModel {
 
     }
 
+    /**
+     * Редактируемы ли ячейки.
+     * @param row             the row whose value is to be queried
+     * @param column          the column whose value is to be queried
+     * @return boolean
+     */
     @Override
-    public boolean isCellEditable(int row, int column) {
+    public boolean isCellEditable(final int row, final int column) {
         return false;
     }
 }
