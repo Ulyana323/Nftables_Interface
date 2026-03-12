@@ -25,8 +25,9 @@ import ru.selezneva.iptables.Controller.Parsing.InterfacesParcer;
 import ru.selezneva.iptables.Controller.Parsing.Parser;
 import ru.selezneva.iptables.Model.IptableNode;
 import ru.selezneva.iptables.Model.criteria.interfaces.UserChoiceDataSupplier;
+
 import ru.selezneva.iptables.View.Dialog.ChainCreateDialog;
-import ru.selezneva.iptables.View.Dialog.СhainListDialog;
+import ru.selezneva.iptables.View.Dialog.ChainListDialog;
 import ru.selezneva.iptables.View.Frame.FrameSwitcher;
 import ru.selezneva.iptables.View.Frame.MainFrame;
 import ru.selezneva.iptables.View.Panel.PanelSwitcher;
@@ -158,7 +159,7 @@ public final class MainController implements PropertyChangeListener, OperationCo
             return;
         }
         if (evt.getPropertyName().equals("DelChain")) {
-            initChainOperation((СhainListDialog) evt.getNewValue());
+            initChainOperation((ChainListDialog) evt.getNewValue());
             chainOperation.doOperation(OperationType.DELETE_CHAIN);
             return;
         }
@@ -236,7 +237,7 @@ public final class MainController implements PropertyChangeListener, OperationCo
             case EDIT_CHAIN: {
                 try {
                     initTableChains();
-                    СhainListDialog chainListDialog = new СhainListDialog(mainFrame);
+                    ChainListDialog chainListDialog = new ChainListDialog(mainFrame);
                     frameswitcher.addWhatToSwitch(chainListDialog, "chainList");
                     frameswitcher.switchIt("chainList");
                 } catch (IOException | ExecutionException | InterruptedException e) {

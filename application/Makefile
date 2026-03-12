@@ -44,6 +44,8 @@ start:
 
 all: clean package deb install path source start
 
+build: clean package deb install path source
+
 
 
 

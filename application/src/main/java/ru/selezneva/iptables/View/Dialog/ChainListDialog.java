@@ -15,7 +15,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.beans.PropertyChangeSupport;
 
-public class СhainListDialog extends BaseDialog implements UserChoiceDataSupplier {
+public class ChainListDialog extends BaseDialog implements UserChoiceDataSupplier {
     public PropertyChangeSupport pcs = new PropertyChangeSupport(this);
     private final FrameSwitcher frameSwitcher = FrameSwitcher.get();
     private ChainCriteriaModel model = ChainCriteriaModel.builder().build();
@@ -29,7 +29,7 @@ public class СhainListDialog extends BaseDialog implements UserChoiceDataSuppli
 
     JTable chainList = new JTable();
 
-    public СhainListDialog(JFrame owner) {
+    public ChainListDialog(JFrame owner) {
         super("управление цепочками", owner);
         setSize(600, 400);
 
