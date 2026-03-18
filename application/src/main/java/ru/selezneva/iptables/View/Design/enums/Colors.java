@@ -1,7 +1,10 @@
 package ru.selezneva.iptables.View.Design.enums;
 
-import java.awt.*;
+import java.awt.Color;
 
+/**
+ * Перечисение цветов
+ */
 public enum Colors {
     ACCEPT_BUTTON_NOT_PRESSED(new Color(0, 100, 0)),
     ACCEPT_BUTTON_PRESSED(new Color(0, 128, 0)),
@@ -14,10 +17,14 @@ public enum Colors {
 
     private Color color;
 
-    Colors(Color color) {
+    Colors(final Color color) {
         this.color = color;
     }
 
+    /**
+     * Получть значение
+     * @return цвет
+     */
     public Color getColor() {
         return color;
     }

@@ -1,7 +1,24 @@
 package ru.selezneva.iptables.View.Frame;
 
+import java.awt.BorderLayout;
+import java.awt.Dimension;
+
+import javax.swing.JFrame;
+import javax.swing.JMenu;
+import javax.swing.JMenuBar;
+import javax.swing.JMenuItem;
+import javax.swing.JOptionPane;
+
+import java.beans.PropertyChangeSupport;
+
 import lombok.Getter;
 import lombok.Setter;
+
+import java.awt.event.ActionEvent;
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
+import java.text.ParseException;
+
 import ru.selezneva.iptables.Controller.Operations.auth.AuthorizeStatus;
 import ru.selezneva.iptables.Controller.MainController;
 import ru.selezneva.iptables.Controller.Operations.enums.OperationType;
@@ -15,13 +32,6 @@ import ru.selezneva.iptables.View.Dialog.RuleBuilderDialog;
 import ru.selezneva.iptables.View.Panel.PanelSwitcher;
 import ru.selezneva.iptables.View.Panel.ShowPanel.ShowPanel;
 
-import javax.swing.*;
-import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.beans.PropertyChangeEvent;
-import java.beans.PropertyChangeListener;
-import java.beans.PropertyChangeSupport;
-import java.text.ParseException;
 
 public class MainFrame extends BaseFrame implements PropertyChangeListener {
     PropertyChangeSupport pcs = new PropertyChangeSupport(this);

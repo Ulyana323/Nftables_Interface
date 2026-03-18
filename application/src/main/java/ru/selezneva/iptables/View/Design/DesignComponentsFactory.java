@@ -1,12 +1,27 @@
 package ru.selezneva.iptables.View.Design;
 
+import javax.swing.JButton;
+import javax.swing.JFormattedTextField;
+
 import ru.selezneva.iptables.View.Design.button.ButtonFactory;
 import ru.selezneva.iptables.View.Design.enums.ButtonTypes;
 
-import javax.swing.*;
+/**
+ * Фабрика кастомных графических компонентов.
+ */
+public final class DesignComponentsFactory {
+    private DesignComponentsFactory() {
 
-public class DesignComponentsFactory {
-    public static JButton createDesignedButton(String name, ButtonTypes buttonType) {
+    }
+
+    /**
+     * Конструктор.
+     *
+     * @param name       надпись на кнопке
+     * @param buttonType тип кнопки
+     * @return кнопка
+     */
+    public static JButton createDesignedButton(final String name, final ButtonTypes buttonType) {
         switch (buttonType) {
             case ENTER: {
                 return ButtonFactory.createEnterButton(name);
@@ -20,11 +35,19 @@ public class DesignComponentsFactory {
         }
     }
 
-    public static JFormattedTextField createDesignedTextField(String text, boolean isText) {
+    /**
+     * Создать текстовое поле.
+     *
+     * @param text   текст
+     * @param isText с текстом ли
+     * @return текстовое поле
+     */
+    public static JFormattedTextField createDesignedTextField(final String text, final boolean isText) {
         if (isText) {
             return new LoweredGrayTextField(text);
-        } else return new LoweredGrayTextField();
+        } else {
+            return new LoweredGrayTextField();
+        }
     }
 
-    // public abstract JComponent createDesignedComponent(DesignedComponent);
 }

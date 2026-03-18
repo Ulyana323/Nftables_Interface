@@ -1,11 +1,15 @@
 package ru.selezneva.iptables.View.Dialog;
 
+import javax.swing.JDialog;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+
+import java.io.IOException;
+
 import ru.selezneva.iptables.Controller.LinuxCommandExecutor;
 import ru.selezneva.iptables.View.Design.enums.Colors;
 import ru.selezneva.iptables.View.utill.StringUtill;
-
-import javax.swing.*;
-import java.io.IOException;
 
 public class HelpDialog extends JDialog  {
 

@@ -1,9 +1,17 @@
 package ru.selezneva.iptables.View.Design;
 
-import javax.swing.*;
-import java.awt.*;
+import java.awt.Color;
 
+import javax.swing.BorderFactory;
+import javax.swing.JComboBox;
+
+/**
+ * Кастомный выпадающий список
+ */
 public class LoweredGrayComboBox extends JComboBox<String> {
+    /**
+     * Конструктор
+     */
     public LoweredGrayComboBox() {
         super();
         this.setBackground(Color.LIGHT_GRAY);

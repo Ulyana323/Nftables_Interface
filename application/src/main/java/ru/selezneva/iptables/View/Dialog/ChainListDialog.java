@@ -1,5 +1,23 @@
 package ru.selezneva.iptables.View.Dialog;
 
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Insets;
+
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JTable;
+import javax.swing.JTextField;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+
+import java.beans.PropertyChangeSupport;
+
 import ru.selezneva.iptables.Controller.MainController;
 import ru.selezneva.iptables.View.model.ChainListModel;
 import ru.selezneva.iptables.Model.criteria.ChainCriteriaModel;
@@ -11,25 +29,29 @@ import ru.selezneva.iptables.View.Design.enums.ButtonTypes;
 import ru.selezneva.iptables.View.Design.enums.Colors;
 import ru.selezneva.iptables.View.Frame.FrameSwitcher;
 
-import javax.swing.*;
-import java.awt.*;
-import java.beans.PropertyChangeSupport;
-
+/**
+ * Диалог с выводом всех цепочек
+ */
 public class ChainListDialog extends BaseDialog implements UserChoiceDataSupplier {
-    public PropertyChangeSupport pcs = new PropertyChangeSupport(this);
+    private PropertyChangeSupport pcs = new PropertyChangeSupport(this);
     private final FrameSwitcher frameSwitcher = FrameSwitcher.get();
     private ChainCriteriaModel model = ChainCriteriaModel.builder().build();
 
-    JButton delete = DesignComponentsFactory.createDesignedButton("Удалить", ButtonTypes.DEFAULT);
-    JButton exit = DesignComponentsFactory.createDesignedButton("Назад", ButtonTypes.EXIT);
-    JTextField selectedChain = new JTextField(15);
-    JButton create = DesignComponentsFactory.createDesignedButton("Новая цепочка", ButtonTypes.ENTER);
+    private JButton delete = DesignComponentsFactory.createDesignedButton("Удалить", ButtonTypes.DEFAULT);
+    private JButton exit = DesignComponentsFactory.createDesignedButton("Назад", ButtonTypes.EXIT);
+    private JTextField selectedChain = new JTextField(15);
+    private JButton create = DesignComponentsFactory.createDesignedButton("Новая цепочка", ButtonTypes.ENTER);
 
     private String selectedChainTable;
 
-    JTable chainList = new JTable();
+    private JTable chainList = new JTable();
 
-    public ChainListDialog(JFrame owner) {
+    /**
+     * Конструктор
+     *
+     * @param owner окно
+     */
+    public ChainListDialog(final JFrame owner) {
         super("управление цепочками", owner);
         setSize(600, 400);
 
@@ -37,14 +59,14 @@ public class ChainListDialog extends BaseDialog implements UserChoiceDataSupplie
         initListeners();
     }
 
-    private void initLayout(){
+    private void initLayout() {
         getContentPane().add(createNorthPanel(), BorderLayout.NORTH);
-        getContentPane().add(сreateCenterPanel(), BorderLayout.CENTER);
-        getContentPane().add(сreateBottomPanel(), BorderLayout.SOUTH);
+        getContentPane().add(createCenterPanel(), BorderLayout.CENTER);
+        getContentPane().add(createBottomPanel(), BorderLayout.SOUTH);
     }
 
 
-    private JPanel сreateCenterPanel() {
+    private JPanel createCenterPanel() {
 
         chainList.setModel(new ChainListModel());
         DesignUtill.setDefaultTable(chainList);
@@ -63,10 +85,10 @@ public class ChainListDialog extends BaseDialog implements UserChoiceDataSupplie
         return center;
     }
 
-    private JPanel сreateBottomPanel() {
+    private JPanel createBottomPanel() {
         JPanel bottom = new JPanel();
         bottom.setLayout(new GridBagLayout());
-        JPanel panel= new JPanel();
+        JPanel panel = new JPanel();
         panel.setBackground(Colors.FIELD_FOR_INPUT.getColor());
         bottom.add(panel, new GridBagConstraints(0, 0, 1, 1, 1.0, 0.0,
                 GridBagConstraints.EAST, GridBagConstraints.HORIZONTAL, new Insets(3, 0, 3, 3), 60, 0));
@@ -85,17 +107,17 @@ public class ChainListDialog extends BaseDialog implements UserChoiceDataSupplie
         JPanel north = new JPanel();
         north.setLayout(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
-        JLabel label =  new JLabel("Цепочка: ");
+        JLabel label = new JLabel("Цепочка: ");
         label.setBackground(Colors.FIELD_FOR_INPUT.getColor());
 
-        JPanel panel= new JPanel();
+        JPanel panel = new JPanel();
         panel.add(label);
         panel.add(selectedChain);
         selectedChain.setBackground(Color.LIGHT_GRAY);
         selectedChain.setBorder(BorderFactory.createLoweredBevelBorder());
 
         panel.setBackground(Colors.FIELD_FOR_INPUT.getColor());
-       north.add(panel, new GridBagConstraints(0, 0, 1, 1, 1.0, 0.0,
+        north.add(panel, new GridBagConstraints(0, 0, 1, 1, 1.0, 0.0,
                 GridBagConstraints.WEST, GridBagConstraints.NONE, new Insets(3, 1, 3, 1), 0, 0));
 
         JPanel buttonPanel = new JPanel();
@@ -121,7 +143,6 @@ public class ChainListDialog extends BaseDialog implements UserChoiceDataSupplie
 
         delete.addActionListener(e -> {
             if (e.getSource().equals(delete)) {
-                // int modelRow = rulesList.convertRowIndexToModel(rulesList.getSelectedRow());
                 String tableName = (String) chainList.getModel().getValueAt(chainList.getSelectedRow(), 0);
 
                 int confirm = JOptionPane.showConfirmDialog(
@@ -170,6 +191,11 @@ public class ChainListDialog extends BaseDialog implements UserChoiceDataSupplie
 
     }
 
+    /**
+     * Собрать введеные данные
+     *
+     * @return UserChoiceDataConsumer
+     */
     @Override
     public UserChoiceDataConsumer gatherData() {
         model = ChainCriteriaModel.builder()

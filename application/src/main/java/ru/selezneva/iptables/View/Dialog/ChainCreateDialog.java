@@ -1,5 +1,24 @@
 package ru.selezneva.iptables.View.Dialog;
 
+import java.awt.Color;
+import java.awt.FlowLayout;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Insets;
+
+import java.awt.event.ActionEvent;
+
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JCheckBox;
+import javax.swing.JComboBox;
+import javax.swing.JFormattedTextField;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+
+import java.beans.PropertyChangeSupport;
+
 import ru.selezneva.iptables.Controller.MainController;
 import ru.selezneva.iptables.Model.criteria.ChainCriteriaModel;
 import ru.selezneva.iptables.Model.criteria.interfaces.UserChoiceDataConsumer;
@@ -8,17 +27,14 @@ import ru.selezneva.iptables.View.Design.DesignComponentsFactory;
 import ru.selezneva.iptables.View.Design.enums.ButtonTypes;
 import ru.selezneva.iptables.View.Design.enums.Colors;
 
-import javax.swing.*;
-import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.beans.PropertyChangeSupport;
-
+/**
+ * Диалог для операции по созданию цепочки
+ */
 public class ChainCreateDialog extends BaseDialog implements UserChoiceDataSupplier {
-    public PropertyChangeSupport pcs = new PropertyChangeSupport(this);
-
+    private PropertyChangeSupport pcs = new PropertyChangeSupport(this);
     private final String[] policyNames = {"ACCEPT", "DROP", "REJECT", "LOG"};
     private final String[] tableNames = {"filter", "nat", "mangle"};
-    JFormattedTextField chainName = DesignComponentsFactory.createDesignedTextField("Название",true);
+    private JFormattedTextField chainName = DesignComponentsFactory.createDesignedTextField("Название", true);
     private final JButton yes = DesignComponentsFactory.createDesignedButton("Создать", ButtonTypes.ENTER);
     private final JButton no = DesignComponentsFactory.createDesignedButton("Отмена", ButtonTypes.EXIT);
     private final JCheckBox policy = new JCheckBox("Политика по умолчанию");
@@ -26,7 +42,12 @@ public class ChainCreateDialog extends BaseDialog implements UserChoiceDataSuppl
     private final JComboBox<String> politics = new JComboBox<>(policyNames);
     private ChainCriteriaModel model = ChainCriteriaModel.builder().build();
 
-    public ChainCreateDialog(JFrame owner) {
+    /**
+     * Конструктор
+     *
+     * @param owner окно
+     */
+    public ChainCreateDialog(final JFrame owner) {
         super("Создание новой цепочки: ", owner);
         initView();
         initListeners();
@@ -81,6 +102,11 @@ public class ChainCreateDialog extends BaseDialog implements UserChoiceDataSuppl
         revalidate();
     }
 
+    /**
+     * Собрать введенные данные
+     *
+     * @return UserChoiceDataConsumer
+     */
     @Override
     public UserChoiceDataConsumer gatherData() {
         this.model = ChainCriteriaModel.builder()

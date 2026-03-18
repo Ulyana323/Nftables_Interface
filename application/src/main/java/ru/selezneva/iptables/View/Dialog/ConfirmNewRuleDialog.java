@@ -1,5 +1,20 @@
 package ru.selezneva.iptables.View.Dialog;
 
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Insets;
+
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+
 import ru.selezneva.iptables.Controller.Operations.enums.ParametersCommon;
 import ru.selezneva.iptables.Controller.Operations.enums.ParametersSpecial;
 import ru.selezneva.iptables.Controller.Operations.enums.ParametersTransportProtocol;
@@ -12,10 +27,7 @@ import ru.selezneva.iptables.View.Design.DesignComponentsFactory;
 import ru.selezneva.iptables.View.Design.enums.ButtonTypes;
 import ru.selezneva.iptables.View.Design.enums.Colors;
 
-import javax.swing.*;
-import java.awt.*;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
+
 
 
 public class ConfirmNewRuleDialog extends BaseDialog {

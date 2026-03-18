@@ -1,12 +1,24 @@
 package ru.selezneva.iptables.View.Design.button;
 
+import java.awt.Color;
+import java.awt.Cursor;
+import java.awt.Dimension;
+
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JComponent;
+
 import ru.selezneva.iptables.View.Design.DesignedComponent;
 
-import javax.swing.*;
-import java.awt.*;
-
+/**
+ * Серая кнопка.
+ */
 public class GrayButton extends JButton implements DesignedComponent {
-    public GrayButton(String name) {
+    /**
+     * Конструктор.
+     * @param name надпись на кнопке
+     */
+    public GrayButton(final String name) {
         super(name);
         setPreferredSize(new Dimension((int) (super.getPreferredSize().width + (super.getPreferredSize().width * 0.4)), 30));
         setForeground(new Color(105, 105, 105));
@@ -18,12 +30,12 @@ public class GrayButton extends JButton implements DesignedComponent {
         setFocusPainted(false);
         setCursor(new Cursor(Cursor.HAND_CURSOR));
         addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseEntered(java.awt.event.MouseEvent evt) {
+            public void mouseEntered(final java.awt.event.MouseEvent evt) {
                 setBackground(new Color(105, 105, 105));
                 setForeground(Color.WHITE);
             }
 
-            public void mouseExited(java.awt.event.MouseEvent evt) {
+            public void mouseExited(final java.awt.event.MouseEvent evt) {
                 setBackground(Color.WHITE);
                 setForeground(new Color(105, 105, 105));
             }

@@ -1,5 +1,13 @@
 package ru.selezneva.iptables.View.Dialog;
 
+import javax.swing.JFrame;
+import javax.swing.JTabbedPane;
+import javax.swing.JPanel;
+
+import java.text.ParseException;
+import java.util.ArrayList;
+import java.util.List;
+
 import lombok.Getter;
 import ru.selezneva.iptables.View.Panel.BasePanel;
 import ru.selezneva.iptables.View.Panel.PanelCreator;
@@ -10,10 +18,6 @@ import ru.selezneva.iptables.View.Panel.RuleBuildPanels.TransportCriteriaPanel;
 import ru.selezneva.iptables.View.Panel.RuleBuildPanels.VerdictCriteriaPanel;
 import ru.selezneva.iptables.View.Panel.RuleBuilderPanelCreator;
 
-import javax.swing.*;
-import java.text.ParseException;
-import java.util.ArrayList;
-import java.util.List;
 
 @Getter
 public class RuleBuilderDialog extends BaseDialog {

@@ -7,19 +7,19 @@ PATH = /opt/netfilter-gui/bin
 DEB_FILE = netfilter-gui_1.0_amd64.deb
 DEB_NAME = netfilter-gui
 
-PATH := /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/jvm/java-21-openjdk-amd64/bin:/bin/sudo:/usr/bin/sudo
+PATH := /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/opt/local/bin:/opt/netfilter-gui/bin
 export PATH #системная переменная, которая содержит список директорий, где оболочка (shell) ищет исполняемые файлы, когда вы вводите команду.
 
-#JAVA_HOME = /usr/lib/jvm/java-21-openjdk-amd64
-#export JAVA_HOME
+JAVA_HOME = /usr/lib/jvm/java-21-openjdk-amd64
+export JAVA_HOME
 
 clean:
 	$(MVN) clean
 
-package: clean
+package:
 	$(MVN) package assembly:single
 
-deb: package
+deb:
 	jpackage --input target/ \
       --name Netfilter_GUI \
       --main-jar $(JAR) \
@@ -30,8 +30,8 @@ deb: package
 install: deb uninstall
 	sudo dpkg -i $(DEB_FILE)
 
-path: install
-	echo 'export PATH=$PATH:/opt/netfilter-gui/bin' >> ~/.bashrc
+path:
+	echo 'export PATH=${PATH}:/opt/netfilter-gui/bin' >> ~/.bashrc
 
 source: path
 	 source ~/.bashrc
@@ -45,6 +45,7 @@ start:
 all: clean package deb install path source start
 
 build: clean package deb install path source
+
 
 
 

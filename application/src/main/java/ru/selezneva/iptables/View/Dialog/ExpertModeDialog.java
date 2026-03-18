@@ -1,17 +1,29 @@
 package ru.selezneva.iptables.View.Dialog;
 
+import java.awt.BorderLayout;
+import java.awt.Font;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Insets;
+
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JComponent;
+import javax.swing.JFrame;
+import javax.swing.JTextArea;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+
+import java.awt.event.KeyEvent;
+import java.io.IOException;
+import java.util.concurrent.ExecutionException;
+
 import ru.selezneva.iptables.Controller.ExpertMode.ExpertService;
 import ru.selezneva.iptables.View.Design.DesignComponentsFactory;
 import ru.selezneva.iptables.View.Design.enums.ButtonTypes;
 import ru.selezneva.iptables.View.Design.enums.Colors;
 import ru.selezneva.iptables.View.KeyListen;
-
-import javax.swing.*;
-import java.awt.*;
-import java.awt.event.KeyEvent;
-import java.io.IOException;
-import java.util.concurrent.ExecutionException;
-
 public class ExpertModeDialog extends BaseDialog {
 
     JTextArea console = new JTextArea("Поле для ввода сырых команд", 10, 30);

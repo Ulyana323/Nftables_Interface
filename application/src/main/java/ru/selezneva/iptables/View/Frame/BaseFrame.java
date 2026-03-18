@@ -1,6 +1,7 @@
 package ru.selezneva.iptables.View.Frame;
 
-import javax.swing.*;
+import javax.swing.JFrame;
+import javax.swing.ImageIcon;
 
 public abstract class BaseFrame extends JFrame {
 

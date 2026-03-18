@@ -2,7 +2,7 @@ package ru.selezneva.iptables.View.Frame;
 
 import ru.selezneva.iptables.View.Panel.AuthPanel.AuthorizationPanel;
 
-import java.awt.*;
+import java.awt.Dimension;
 
 public class AuthorizationFrame extends BaseFrame {
     public AuthorizationFrame() {

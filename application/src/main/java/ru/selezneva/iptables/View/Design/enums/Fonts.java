@@ -1,7 +1,10 @@
 package ru.selezneva.iptables.View.Design.enums;
 
-import java.awt.*;
+import java.awt.Font;
 
+/**
+ * Шрифты
+ */
 public enum Fonts {
     H1_LABEL("Bahnschrift", Font.BOLD, 20);
 
@@ -9,12 +12,18 @@ public enum Fonts {
     private int style;
     private int size;
 
-    Fonts(String name, int style, int size) {
-        this.name=name;
-        this.style=style;
-        this.size=size;
+    Fonts(final String name, final int style, final int size) {
+        this.name = name;
+        this.style = style;
+        this.size = size;
     }
+
+    /**
+     * Получить шрифт
+     *
+     * @return шрифт
+     */
     public Font getFont() {
-        return new Font(this.name,this.style,size);
+        return new Font(this.name, this.style, size);
     }
 }

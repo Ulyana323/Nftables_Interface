@@ -1,10 +1,20 @@
 package ru.selezneva.iptables.View.Design;
 
-import javax.swing.*;
-import java.awt.*;
+import java.awt.Font;
+
+import javax.swing.UIDefaults;
+import javax.swing.UIManager;
+
 import java.util.Enumeration;
 
-public class CommonGUIDesign {
+/**
+ * Класс для задания общих параметров внешнего вида графических элементов.
+ */
+public final class CommonGUIDesign {
+
+    private CommonGUIDesign() {
+
+    }
     //    public static void setOptionPaneIcon(ImageIcon icon) {
 //
 //        UIManager.put("OptionPane.informationIcon", icon);
@@ -12,7 +22,12 @@ public class CommonGUIDesign {
 //        UIManager.put("OptionPane.errorIcon", icon);
 //        UIManager.put("OptionPane.questionIcon", icon);
 //    }
-    public static void setCommonFont(Font defaultFont) {
+
+    /**
+     * Установка общего шрифта для приложения.
+     * @param defaultFont шрифт
+     */
+    public static void setCommonFont(final Font defaultFont) {
         UIDefaults defaults = UIManager.getDefaults();
         Enumeration<Object> keys = defaults.keys();
 

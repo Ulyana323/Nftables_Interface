@@ -2,7 +2,8 @@ package ru.selezneva.iptables.View.Frame;
 
 import ru.selezneva.iptables.View.Switch;
 
-import java.awt.*;
+import java.awt.Component;
+
 import java.util.HashMap;
 import java.util.Map;
 
