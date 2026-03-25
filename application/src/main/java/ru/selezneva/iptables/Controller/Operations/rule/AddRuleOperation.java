@@ -53,7 +53,7 @@ public class AddRuleOperation extends Operation {
         VerdictCriteriaParameter verdict = (VerdictCriteriaParameter) criterias.stream()
                 .filter(x -> x.toString().equals(ModelString.VERDICT.toString())).collect(Collectors.toList()).get(0);
         ConfirmNewRuleDialog confirmNewRuleDialog = new ConfirmNewRuleDialog(null, common, transport, special, verdict);
-        if (confirmNewRuleDialog.next) {
+        if (confirmNewRuleDialog.isNext()) {
            super.setCommandResult(CommandBuilder.buildNewRule(common, transport, special, verdict));
             int result = inputCommand();
             if (result == 0) {

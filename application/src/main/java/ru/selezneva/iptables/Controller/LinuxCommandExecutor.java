@@ -109,9 +109,6 @@ public final class LinuxCommandExecutor extends CommandExecutor {
      * @throws IOException
      */
     public boolean authAsRoot(final String password) throws IOException {
-//        sudoUsername = "ulyana";
-//        sudoPassword = "mermaid";
-//        return true;
         this.sudoPassword = password;
         executeSudoCommand("update-alternatives", "--set", "iptables", "/usr/sbin/iptables-nft");
         return executeSudoCommand("whoami") == 0;

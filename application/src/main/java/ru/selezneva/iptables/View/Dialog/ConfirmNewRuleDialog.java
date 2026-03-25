@@ -15,6 +15,8 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
+import lombok.Getter;
+import lombok.Setter;
 import ru.selezneva.iptables.Controller.Operations.enums.ParametersCommon;
 import ru.selezneva.iptables.Controller.Operations.enums.ParametersSpecial;
 import ru.selezneva.iptables.Controller.Operations.enums.ParametersTransportProtocol;
@@ -73,6 +75,14 @@ public class ConfirmNewRuleDialog extends BaseDialog {
         pack();
     }
 
+    /**
+     * следующее
+     * @return next
+     */
+    public boolean isNext()
+    {
+        return next;
+    }
 
     private void initListeners() {
         no.addActionListener(e -> {
