@@ -26,7 +26,7 @@ deb:
       --type deb \
       --java-options '--enable-preview' \
       --linux-deb-maintainer ulya2033@gmail.com
-
+#TODO преустановочные действия
 install: deb uninstall
 	sudo dpkg -i $(DEB_FILE)
 

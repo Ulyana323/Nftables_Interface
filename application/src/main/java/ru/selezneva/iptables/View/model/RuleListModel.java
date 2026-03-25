@@ -11,32 +11,35 @@ import ru.selezneva.iptables.Model.criteria.RuleCriteriaModel;
 import javax.swing.table.DefaultTableModel;
 import java.util.Vector;
 
+/**
+ * Модель для заполнения таблицы со списком правил
+ */
 public class RuleListModel extends DefaultTableModel {
-    Vector<RuleCriteriaModel> rules = new Vector<>();
+    private final Vector<RuleCriteriaModel> rules = new Vector<>();
     @Getter
-    Vector<String> columnNames = new Vector<>();
-    Vector<Vector<String>> dataVector = new Vector<>();
+    private final Vector<String> columnNames = new Vector<>();
+    private final Vector<Vector<String>> dataVector = new Vector<>();
 
-    @Override
-    public void removeRow(int row) {
-        super.removeRow(row);
-    }
-
+    /**
+     * Конструктор
+     */
     public RuleListModel() {
         super();
         initChains();
         super.setDataVector(dataVector, columnNames);
     }
 
+    @Override
+    public void removeRow(final int row) {
+        super.removeRow(row);
+    }
 
     private void initChains() {
-
         columnNames.add("Номер");
         columnNames.add("Таблица");
         columnNames.add("Цепочка");
         columnNames.add("Критерии");
         columnNames.add("Вердикт");
-
 
         for (IptableNode chain : MainController.get().getCurrentChoiceChains()) {
             Chain c = (Chain) chain;
@@ -50,14 +53,15 @@ public class RuleListModel extends DefaultTableModel {
             v.add(rule.getTable().name());
             v.add(rule.getChain());
             v.add(rule.getCriteriaInString());
-            v.add(rule.getTarget().equals(ParametersVerdict.NO) ? rule.getCriteria().getParameterValue(ParametersRule.TARGET).toString() : rule.getTarget().name());
+            v.add(rule.getTarget().equals(ParametersVerdict.NO)
+                    ? rule.getCriteria().getParameterValue(ParametersRule.TARGET).toString()
+                    : rule.getTarget().name());
             dataVector.add(v);
         }
     }
 
-
     @Override
-    public boolean isCellEditable(int row, int column) {
+    public boolean isCellEditable(final int row, final int column) {
         return false;
     }
 }

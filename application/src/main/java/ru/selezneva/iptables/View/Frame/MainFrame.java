@@ -3,7 +3,6 @@ package ru.selezneva.iptables.View.Frame;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 
-import javax.swing.JFrame;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
@@ -32,25 +31,29 @@ import ru.selezneva.iptables.View.Dialog.RuleBuilderDialog;
 import ru.selezneva.iptables.View.Panel.PanelSwitcher;
 import ru.selezneva.iptables.View.Panel.ShowPanel.ShowPanel;
 
-
+/**
+ * Главное окно
+ */
 public class MainFrame extends BaseFrame implements PropertyChangeListener {
-    PropertyChangeSupport pcs = new PropertyChangeSupport(this);
+    private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
     private final PanelSwitcher panelSwitcher = PanelSwitcher.get();
     private final FrameSwitcher frameSwitcher = FrameSwitcher.get();
     private final MainController controller = MainController.get();
 
     @Getter
     @Setter
-    ShowPanel showPanel;
-    RuleBuilderDialog buildRulesDialog;
-    @Getter
-    AuthorizationFrame authFrame = new AuthorizationFrame();
+    private ShowPanel showPanel;
+    private RuleBuilderDialog buildRulesDialog;
     @Setter
-    ChainCreateDialog chainCreateDialog;
-    ExpertModeDialog expertModeDialog = new ExpertModeDialog(this);
-    HelpDialog helpWindow;
-    JFrame monitoringFrame;
+    private ChainCreateDialog chainCreateDialog;
+    @Getter
+    private final AuthorizationFrame authFrame = new AuthorizationFrame();
+    private final ExpertModeDialog expertModeDialog = new ExpertModeDialog(this);
+    private HelpDialog helpWindow;
 
+    /**
+     * Конструктор
+     */
     public MainFrame() {
         super("Iptables GUI");
         init();
@@ -61,11 +64,8 @@ public class MainFrame extends BaseFrame implements PropertyChangeListener {
 
     private void init() {
         controller.setMainFrame(this);
-
-        //monitoringFrame = new MonitoringFrame();
         frameSwitcher.addWhatToSwitch(authFrame, "auth");
         frameSwitcher.addWhatToSwitch(expertModeDialog, "expert");
-        // frameSwitcher.addWhatToSwitch(monitoringFrame, "help");
     }
 
     private void initLayout() {
@@ -80,6 +80,9 @@ public class MainFrame extends BaseFrame implements PropertyChangeListener {
         pack();
     }
 
+    /**
+     * Инициализация диалога для создания нового правила
+     */
     public void initRuleBuilder() {
         try {
             buildRulesDialog = new RuleBuilderDialog(this);
@@ -126,19 +129,17 @@ public class MainFrame extends BaseFrame implements PropertyChangeListener {
         JMenuItem openHelp = new JMenuItem("Открыть");
         openHelp.addActionListener((ActionEvent e) -> {
             helpWindow = new HelpDialog(this);
-            pcs.firePropertyChange("help",0,1);
+            pcs.firePropertyChange("help", 0, 1);
         });
 
         JMenu rules = new JMenu("Правила");
         JMenu chains = new JMenu("Цепочки");
         JMenu expert = new JMenu("Эксперт");
-        //   JMenu config = new JMenu("Настройки");
         JMenu help = new JMenu("Помощь");
 
         jMenu.add(rules);
         jMenu.add(chains);
         jMenu.add(expert);
-        // jMenu.add(config);
         jMenu.add(help);
 
         rules.add(addRule);
@@ -158,12 +159,17 @@ public class MainFrame extends BaseFrame implements PropertyChangeListener {
         return jMenu;
     }
 
-    public void addPropertyChangeListener(PropertyChangeListener pcl) {
+    /**
+     * Добавить слушателя
+     * @param pcl  the PropertyChangeListener to be added
+     *
+     */
+    public void addPropertyChangeListener(final PropertyChangeListener pcl) {
         pcs.addPropertyChangeListener(pcl);
     }
 
     @Override
-    public void propertyChange(PropertyChangeEvent evt) {
+    public void propertyChange(final PropertyChangeEvent evt) {
         if (evt.getPropertyName().equals("auth")) {
             if (evt.getNewValue().equals(AuthorizeStatus.AUTHORIZED)) {
                 controller.operationDoing(OperationType.AUTH);

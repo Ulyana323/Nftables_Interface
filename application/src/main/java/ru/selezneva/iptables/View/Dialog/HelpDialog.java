@@ -11,12 +11,19 @@ import ru.selezneva.iptables.Controller.LinuxCommandExecutor;
 import ru.selezneva.iptables.View.Design.enums.Colors;
 import ru.selezneva.iptables.View.utill.StringUtill;
 
-public class HelpDialog extends JDialog  {
-
-    LinuxCommandExecutor linuxCommandExecutor = LinuxCommandExecutor.getInstance();
+/**
+ * Диалог "Помощь"
+ */
+public class HelpDialog extends JDialog {
+    private final LinuxCommandExecutor linuxCommandExecutor = LinuxCommandExecutor.getInstance();
     private String version;
 
-    public HelpDialog(JFrame owner) {
+    /**
+     * Конструктор
+     *
+     * @param owner owner
+     */
+    public HelpDialog(final JFrame owner) {
         setBackground(Colors.FIELD_FOR_INPUT.getColor());
         setLocationRelativeTo(owner);
         init();
@@ -37,7 +44,7 @@ public class HelpDialog extends JDialog  {
     private void init() {
         try {
             linuxCommandExecutor.execute("iptables", "-V");
-            version = StringUtill.fromListToStr(linuxCommandExecutor.getLastInputText().subList(1,3));
+            version = StringUtill.fromListToStr(linuxCommandExecutor.getLastInputText().subList(1, 3));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

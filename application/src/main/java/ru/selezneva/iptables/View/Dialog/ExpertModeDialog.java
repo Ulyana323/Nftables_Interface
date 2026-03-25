@@ -24,15 +24,23 @@ import ru.selezneva.iptables.View.Design.DesignComponentsFactory;
 import ru.selezneva.iptables.View.Design.enums.ButtonTypes;
 import ru.selezneva.iptables.View.Design.enums.Colors;
 import ru.selezneva.iptables.View.KeyListen;
+
+/**
+ * Диалог окна эксперта
+ */
 public class ExpertModeDialog extends BaseDialog {
 
-    JTextArea console = new JTextArea("Поле для ввода сырых команд", 10, 30);
-    JButton yes = DesignComponentsFactory.createDesignedButton("применить", ButtonTypes.ENTER);
-    JButton no = DesignComponentsFactory.createDesignedButton("выйти", ButtonTypes.EXIT);
-    JButton check = DesignComponentsFactory.createDesignedButton("очистить", ButtonTypes.DEFAULT);
-    Font consoleFont = new Font("Monospaced", Font.PLAIN, 14);
+    private final JTextArea console = new JTextArea("Поле для ввода сырых команд", 10, 30);
+    private final JButton yes = DesignComponentsFactory.createDesignedButton("применить", ButtonTypes.ENTER);
+    private final JButton no = DesignComponentsFactory.createDesignedButton("выйти", ButtonTypes.EXIT);
+    private final JButton check = DesignComponentsFactory.createDesignedButton("очистить", ButtonTypes.DEFAULT);
+    private final Font consoleFont = new Font("Monospaced", Font.PLAIN, 14);
 
-    public ExpertModeDialog(JFrame owner) {
+    /**
+     * Конструктор
+     * @param owner владелец диалога
+     */
+    public ExpertModeDialog(final JFrame owner) {
         super("Режим эксперта - RAW команды", owner);
         setLayout(new BorderLayout(10, 10));
         ((JComponent) getContentPane()).setBorder(
@@ -50,11 +58,11 @@ public class ExpertModeDialog extends BaseDialog {
         scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
 
         JPanel buttonPanel = new JPanel(new GridBagLayout());
-        buttonPanel.add(yes,new GridBagConstraints(0, 0, 1, 1, 1.0, 0.0,
+        buttonPanel.add(yes, new GridBagConstraints(0, 0, 1, 1, 1.0, 0.0,
                 GridBagConstraints.BASELINE, GridBagConstraints.HORIZONTAL, new Insets(3, 5, 3, 5), 0, 0));
-        buttonPanel.add(check,new GridBagConstraints(1, 0, 1, 1, 1.0, 0.0,
+        buttonPanel.add(check, new GridBagConstraints(1, 0, 1, 1, 1.0, 0.0,
                 GridBagConstraints.BASELINE, GridBagConstraints.HORIZONTAL, new Insets(3, 5, 3, 5), 0, 0));
-        buttonPanel.add(no,new GridBagConstraints(2, 0, 1, 1, 1.0, 0.0,
+        buttonPanel.add(no, new GridBagConstraints(2, 0, 1, 1, 1.0, 0.0,
                 GridBagConstraints.BASELINE, GridBagConstraints.HORIZONTAL, new Insets(3, 5, 3, 5), 0, 0));
         buttonPanel.setBackground(Colors.DIALOG_BACKGROUND.getColor());
 
@@ -104,7 +112,7 @@ public class ExpertModeDialog extends BaseDialog {
         });
         console.addKeyListener(new KeyListen() {
             @Override
-            protected void key(KeyEvent e) {
+            protected void key(final KeyEvent e) {
                 if (e.getKeyCode() == KeyEvent.VK_ENTER) {
                     enterCommand();
                 }

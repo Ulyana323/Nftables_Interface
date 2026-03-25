@@ -69,6 +69,8 @@ public final class MainController implements PropertyChangeListener, OperationCo
     private List<IptableNode> mangleChains;
     @Getter
     private List<IptableNode> currentChoiceChains;
+    @Setter
+    private ChainCreateDialog chainCreateDialog;
 
     @Getter
     private List<IptableNode> interfaces;

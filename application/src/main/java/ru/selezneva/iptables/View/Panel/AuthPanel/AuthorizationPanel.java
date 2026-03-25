@@ -1,5 +1,26 @@
 package ru.selezneva.iptables.View.Panel.AuthPanel;
 
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Insets;
+
+import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JPasswordField;
+
+import javax.swing.border.EmptyBorder;
+
+import java.io.IOException;
+
 import ru.selezneva.iptables.Controller.Operations.auth.Authorization;
 import ru.selezneva.iptables.Controller.Operations.auth.AuthorizeOperation;
 import ru.selezneva.iptables.View.Design.DesignComponentsFactory;
@@ -10,20 +31,21 @@ import ru.selezneva.iptables.Model.Root;
 import ru.selezneva.iptables.View.Panel.BasePanel;
 import ru.selezneva.iptables.View.utill.StringUtill;
 
-import javax.swing.*;
-import javax.swing.border.EmptyBorder;
-import java.awt.*;
-import java.io.IOException;
-
+/**
+ * Панель авторизации
+ */
 public class AuthorizationPanel extends BasePanel {
 
-    private JLabel titleLabel = new JLabel("АВТОРИЗАЦИЯ");
-    private JLabel subtitleLabel = new JLabel("Введите пароль администратора");
-    private JLabel passwordLabel = new JLabel("Пароль:");
-    private JPasswordField passwordField = new JPasswordField(17);
-    private JButton exitButton = DesignComponentsFactory.createDesignedButton("выйти".toUpperCase(), ButtonTypes.EXIT);
-    private JButton enterButton = DesignComponentsFactory.createDesignedButton("войти".toUpperCase(), ButtonTypes.ENTER);
+    private final JLabel titleLabel = new JLabel("АВТОРИЗАЦИЯ");
+    private final JLabel subtitleLabel = new JLabel("Введите пароль администратора");
+    private final JLabel passwordLabel = new JLabel("Пароль:");
+    private final JPasswordField passwordField = new JPasswordField(17);
+    private final JButton exitButton = DesignComponentsFactory.createDesignedButton("выйти".toUpperCase(), ButtonTypes.EXIT);
+    private final JButton enterButton = DesignComponentsFactory.createDesignedButton("войти".toUpperCase(), ButtonTypes.ENTER);
 
+    /**
+     * Конструктор
+     */
     public AuthorizationPanel() {
         initUI();
         initListeners();
@@ -49,7 +71,7 @@ public class AuthorizationPanel extends BasePanel {
         mainContainer.add(headerPanel, BorderLayout.NORTH);
         mainContainer.add(formPanel, BorderLayout.CENTER);
 
-        mainPanel.add(mainContainer,BorderLayout.CENTER);
+        mainPanel.add(mainContainer, BorderLayout.CENTER);
 
         add(mainPanel);
     }
@@ -124,7 +146,7 @@ public class AuthorizationPanel extends BasePanel {
         return buttonPanel;
     }
 
-    public void initListeners() {
+    private void initListeners() {
         exitButton.addActionListener(e -> System.exit(0));
         enterButton.addActionListener(e -> {
             Root root = Root.get();

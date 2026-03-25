@@ -18,21 +18,28 @@ import ru.selezneva.iptables.View.Panel.RuleBuildPanels.TransportCriteriaPanel;
 import ru.selezneva.iptables.View.Panel.RuleBuildPanels.VerdictCriteriaPanel;
 import ru.selezneva.iptables.View.Panel.RuleBuilderPanelCreator;
 
-
+/**
+ * Диалог конструктор правила с вкладками
+ */
 @Getter
 public class RuleBuilderDialog extends BaseDialog {
-    JTabbedPane sections = new JTabbedPane(JTabbedPane.TOP, JTabbedPane.SCROLL_TAB_LAYOUT);
-    PanelCreator ruleBuilderPanel = RuleBuilderPanelCreator.get();
+    private final JTabbedPane sections = new JTabbedPane(JTabbedPane.TOP, JTabbedPane.SCROLL_TAB_LAYOUT);
+    private final PanelCreator ruleBuilderPanel = RuleBuilderPanelCreator.get();
 
-    List<BasePanel> lst = new ArrayList<>();
+    private final List<BasePanel> lst = new ArrayList<>();
     private final CommonCriteriaPanel commonCriteriaPanel;
     private final SpecialCriteriaPanel specialCriteriaPanel;
     private final TransportCriteriaPanel transportCriteriaPanel;
     private final VerdictCriteriaPanel verdictCriteriaPanel;
 
-    String[] labels = new String[]{"общие критерии", "транспортные протоколы", "специальные", "вердикт"};
+    private final String[] labels = new String[]{"общие критерии", "транспортные протоколы", "специальные", "вердикт"};
 
-    public RuleBuilderDialog(JFrame owner) throws ParseException {
+    /**
+     * Конструктор
+     * @param owner главное окно
+     * @throws ParseException ошибка при парсинге цепочек
+     */
+    public RuleBuilderDialog(final JFrame owner) throws ParseException {
         super("Конструктор правил", owner);
 
         for (int i = 0; i < labels.length; i++) {

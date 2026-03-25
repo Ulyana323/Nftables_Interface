@@ -1,17 +1,27 @@
 package ru.selezneva.iptables.View.Panel;
 
+import java.io.IOException;
+import java.text.ParseException;
+
 import ru.selezneva.iptables.View.Panel.RuleBuildPanels.CommonCriteriaPanel;
 import ru.selezneva.iptables.View.Panel.RuleBuildPanels.SpecialCriteriaPanel;
 import ru.selezneva.iptables.View.Panel.RuleBuildPanels.TransportCriteriaPanel;
 import ru.selezneva.iptables.View.Panel.RuleBuildPanels.VerdictCriteriaPanel;
 import ru.selezneva.iptables.View.Panel.enums.PanelType;
 
-import java.io.IOException;
-import java.text.ParseException;
-
+/**
+ * Создает панели для окна создания правила
+ */
 public class RuleBuilderPanelCreator extends PanelCreator {
+    /**
+     * Создать панель
+     *
+     * @param panelType тип
+     * @return панель
+     * @throws ParseException ошибка при парсинге цепочек или интерфейсов
+     */
     @Override
-    public BasePanel createPanel(PanelType panelType) throws ParseException {
+    public BasePanel createPanel(final PanelType panelType) throws ParseException {
         BasePanel panel = null;
         switch (panelType) {
             case COMMON_BUILDER: {
@@ -32,9 +42,13 @@ public class RuleBuilderPanelCreator extends PanelCreator {
                     System.out.println(e.getMessage());
                 }
                 break;
-            case SPECIAL_BUILDER:
+            case SPECIAL_BUILDER: {
                 panel = new SpecialCriteriaPanel();
                 break;
+            }
+            default: {
+                break;
+            }
         }
         return panel;
     }
@@ -43,6 +57,10 @@ public class RuleBuilderPanelCreator extends PanelCreator {
         static final RuleBuilderPanelCreator I = new RuleBuilderPanelCreator();
     }
 
+    /**
+     * Получить экземпляр
+     * @return RuleBuilderPanelCreator
+     */
     public static RuleBuilderPanelCreator get() {
         return RuleBuilderPanelCreator.Holder.I;
     }
