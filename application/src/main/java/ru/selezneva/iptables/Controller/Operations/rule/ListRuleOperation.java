@@ -69,8 +69,6 @@ public class ListRuleOperation extends Operation {
                                         + " <h4> Вывод ошибки: </h4> " + errorMessage, "Результат создания правила",
                                 JOptionPane.ERROR_MESSAGE);
                     }
-                } else {
-                    System.out.println("NO");
                 }
             }
             default:

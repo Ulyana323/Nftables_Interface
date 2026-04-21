@@ -24,8 +24,8 @@ public abstract class Criteria<T extends Enum<T>> {
      */
     public void printParams() {
         for (Object key : paramerers.keySet()) {
-            System.out.print(key.toString() + ": ");
-            System.out.println(paramerers.get(key));
+           // System.out.print(key.toString() + ": ");
+            //System.out.println(paramerers.get(key));
         }
     }
 

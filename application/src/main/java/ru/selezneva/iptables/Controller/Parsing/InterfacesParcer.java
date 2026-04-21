@@ -5,6 +5,8 @@ import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import ru.selezneva.iptables.Controller.CommandExecutor;
 import ru.selezneva.iptables.Controller.LinuxCommandExecutor;
 import ru.selezneva.iptables.Model.Interface;
@@ -14,6 +16,7 @@ import ru.selezneva.iptables.Model.IptableNode;
  * Парсит доступные интерфейсы с /sys/class/net/.
  */
 public class InterfacesParcer implements Parser {
+    private final Logger logger = LoggerFactory.getLogger(this.getClass().getName());
     private CommandExecutor commandExecutor;
     private List<IptableNode> interfaces = new LinkedList<>();
     private List<String> rawInput = new LinkedList<>();
@@ -34,13 +37,10 @@ public class InterfacesParcer implements Parser {
             String str = rawInput.get(0);
             String[] interfacesInString = str.split("\n");
             Arrays.stream(interfacesInString).forEach(x -> interfaces.add(new Interface(x)));
-
-            System.out.println("START");
             rawInput.forEach(System.out::println);
-            System.out.println("START");
             return interfaces;
         } catch (IOException e) {
-            System.out.println(e.getMessage());
+            logger.error(e.getMessage());
         }
         return null;
     }

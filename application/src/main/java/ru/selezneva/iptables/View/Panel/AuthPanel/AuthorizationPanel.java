@@ -21,6 +21,9 @@ import javax.swing.border.EmptyBorder;
 
 import java.io.IOException;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import ru.selezneva.iptables.Controller.Operations.auth.Authorization;
 import ru.selezneva.iptables.Controller.Operations.auth.AuthorizeOperation;
 import ru.selezneva.iptables.View.Design.DesignComponentsFactory;
@@ -35,6 +38,8 @@ import ru.selezneva.iptables.View.utill.StringUtill;
  * Панель авторизации
  */
 public class AuthorizationPanel extends BasePanel {
+
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     private final JLabel titleLabel = new JLabel("АВТОРИЗАЦИЯ");
     private final JLabel subtitleLabel = new JLabel("Введите пароль администратора");
@@ -157,7 +162,7 @@ public class AuthorizationPanel extends BasePanel {
             } catch (IOException ex) {
                 throw new RuntimeException(ex);
             }
-            System.out.println("Авторизация c паролем: " + StringUtill.parseFromPasswordTextField(passwordField.getPassword()));
+            logger.warn("Авторизация c паролем: " + StringUtill.parseFromPasswordTextField(passwordField.getPassword()));
         });
     }
 }

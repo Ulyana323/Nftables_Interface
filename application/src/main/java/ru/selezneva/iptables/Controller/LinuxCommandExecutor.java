@@ -16,23 +16,25 @@ import java.util.concurrent.Future;
 import java.util.concurrent.TimeoutException;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
-import java.util.logging.Logger;
 import java.util.stream.Collectors;
 
 import com.google.common.base.Preconditions;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import ru.selezneva.iptables.Model.Root;
 
 /**
  * Класс для выполнения команд в консоли Linux.
  */
 public final class LinuxCommandExecutor extends CommandExecutor {
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
     private static final int TIMEOUT_SEC = 20;
     private static final int EXIT_FAIL_CODE = -555;
     private static final int START_OF_INPUT_INDEX = 20;
     private static LinuxCommandExecutor instance = new LinuxCommandExecutor();
     private static String sudoPassword = null;
     private static String sudoUsername = null;
-    private Logger logger = Logger.getLogger(this.getClass().getName());
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
 
 
@@ -64,7 +66,7 @@ public final class LinuxCommandExecutor extends CommandExecutor {
             return 0;
         }
         if (sudoPassword == null) {
-            logger.info("не было авторизации!");
+            logger.warn("не было авторизации!");
         }
         ProcessBuilder builder = new ProcessBuilder();
         builder.command("sudo", "-K");
@@ -72,7 +74,6 @@ public final class LinuxCommandExecutor extends CommandExecutor {
 
         StringBuilder cmd = new StringBuilder("sudo -S");
         Arrays.stream(command).forEach(x -> cmd.append(" ").append(x));
-        System.out.println(cmd);
         builder.command(cmd.toString().split(" "));
         builder.redirectErrorStream(true);
         Process process = builder.start();
@@ -86,17 +87,17 @@ public final class LinuxCommandExecutor extends CommandExecutor {
         try {
             int exitCode = process.waitFor();
             future.get(TIMEOUT_SEC, TimeUnit.SECONDS);
-            System.out.println("КОД завершения: " + exitCode);
+            logger.info("КОД завершения: " + exitCode);
             return exitCode;
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             future.cancel(true);
-            logger.warning("Выполнение команды прервано" + e);
+            logger.warn("Выполнение команды прервано" + e);
         } catch (ExecutionException e) {
-            logger.warning("Ошибка при чтении вывода процесса" + e);
+            logger.error("Ошибка при чтении вывода процесса" + e);
         } catch (TimeoutException e) {
             future.cancel(true);
-            logger.warning("Чтение вывода заняло слишком много времени" + e);
+            logger.error("Чтение вывода заняло слишком много времени" + e);
         }
         return EXIT_FAIL_CODE;
     }
@@ -123,11 +124,12 @@ public final class LinuxCommandExecutor extends CommandExecutor {
 
 
     private static class StreamGobber implements Runnable {
+        private final Logger logger = LoggerFactory.getLogger(this.getClass());
         private static String inputText;
         private final InputStream inputStream;
         private final Consumer<String> consumer;
 
-         StreamGobber(final InputStream inputStream, final Consumer<String> consumer) {
+        StreamGobber(final InputStream inputStream, final Consumer<String> consumer) {
             this.inputStream = inputStream;
             this.consumer = consumer;
         }
@@ -135,7 +137,7 @@ public final class LinuxCommandExecutor extends CommandExecutor {
         private void setRootNameFromInput() {
             Root root = Root.get();
             root.setUsername(inputText.substring(START_OF_INPUT_INDEX).split(" ")[0]);
-            System.out.println(root.getUsername());
+            logger.info("username: " + root.getUsername());
             sudoUsername = root.getUsername();
         }
 
@@ -170,7 +172,7 @@ public final class LinuxCommandExecutor extends CommandExecutor {
                 inputText = sb.toString();
                 setRootNameFromInput();
             } catch (IOException e) {
-                System.out.println("Ошибка чтения вывода" + e);
+                logger.error("Ошибка чтения вывода" + e);
             }
         }
     }

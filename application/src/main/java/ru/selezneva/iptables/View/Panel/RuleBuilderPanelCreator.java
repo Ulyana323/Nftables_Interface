@@ -3,6 +3,9 @@ package ru.selezneva.iptables.View.Panel;
 import java.io.IOException;
 import java.text.ParseException;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import ru.selezneva.iptables.View.Panel.RuleBuildPanels.CommonCriteriaPanel;
 import ru.selezneva.iptables.View.Panel.RuleBuildPanels.SpecialCriteriaPanel;
 import ru.selezneva.iptables.View.Panel.RuleBuildPanels.TransportCriteriaPanel;
@@ -13,6 +16,8 @@ import ru.selezneva.iptables.View.Panel.enums.PanelType;
  * Создает панели для окна создания правила
  */
 public class RuleBuilderPanelCreator extends PanelCreator {
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
     /**
      * Создать панель
      *
@@ -28,7 +33,7 @@ public class RuleBuilderPanelCreator extends PanelCreator {
                 try {
                     panel = new CommonCriteriaPanel();
                 } catch (IOException e) {
-                    System.out.println(e.getMessage());
+                  logger.error(e.getMessage());
                 }
                 break;
             }
@@ -39,7 +44,7 @@ public class RuleBuilderPanelCreator extends PanelCreator {
                 try {
                     panel = new VerdictCriteriaPanel();
                 } catch (IOException e) {
-                    System.out.println(e.getMessage());
+                    logger.error(e.getMessage());
                 }
                 break;
             case SPECIAL_BUILDER: {

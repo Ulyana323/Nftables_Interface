@@ -2,6 +2,9 @@ package ru.selezneva.iptables.Model.criteria.criteriaWithParameter;
 
 import java.util.EnumMap;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import ru.selezneva.iptables.Controller.Operations.enums.ParametersTransportProtocol;
 import ru.selezneva.iptables.Model.Criteria;
 import ru.selezneva.iptables.Model.ModelString;
@@ -10,6 +13,7 @@ import ru.selezneva.iptables.Model.ModelString;
  * Класс, хранящий параметры транспортного протокола для нового правила со значениями.
  */
 public class TransportCriteriaParameter extends Criteria {
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
     /**
      * .
      */
@@ -29,7 +33,7 @@ public class TransportCriteriaParameter extends Criteria {
         try {
             this.getParamerers().put(criteria, value);
         } catch (NullPointerException e) {
-            System.out.println("TransportCriteriAddParamFail");
+            logger.error("TransportCriteriAddParamFail");
         }
     }
 

@@ -7,6 +7,9 @@ import javax.swing.table.DefaultTableModel;
 import java.util.Vector;
 import java.util.concurrent.ExecutionException;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import ru.selezneva.iptables.Controller.MainController;
 import ru.selezneva.iptables.Model.Chain;
 import ru.selezneva.iptables.Model.IptableNode;
@@ -15,6 +18,7 @@ import ru.selezneva.iptables.Model.IptableNode;
  * Модель таблицы со списком цепочек.
  */
 public class ChainListModel extends DefaultTableModel {
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     private final Vector<Chain> chains = new Vector<>();
     private final Vector<String> columnNames = new Vector<>();
@@ -31,6 +35,7 @@ public class ChainListModel extends DefaultTableModel {
 
     /**
      * Удалить ряд.
+     *
      * @param row the row index of the row to be removed
      */
     @Override
@@ -70,7 +75,7 @@ public class ChainListModel extends DefaultTableModel {
                 dataVector.add(v);
             }
         } catch (IOException e) {
-            System.out.println("initChains in ChainListModel");
+            logger.info("initChains in ChainListModel");
         } catch (ExecutionException | InterruptedException e) {
             throw new RuntimeException(e);
         }
@@ -80,8 +85,9 @@ public class ChainListModel extends DefaultTableModel {
 
     /**
      * Редактируемы ли ячейки.
-     * @param row             the row whose value is to be queried
-     * @param column          the column whose value is to be queried
+     *
+     * @param row    the row whose value is to be queried
+     * @param column the column whose value is to be queried
      * @return boolean
      */
     @Override

@@ -1,17 +1,20 @@
 package ru.selezneva.iptables.Controller.ExpertMode;
 
-import ru.selezneva.iptables.Controller.CommandExecutor;
-import ru.selezneva.iptables.View.utill.StringUtill;
-
 import java.io.IOException;
 import java.util.concurrent.ExecutionException;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import ru.selezneva.iptables.Controller.CommandExecutor;
+import ru.selezneva.iptables.View.utill.StringUtill;
 
 /**
  * Класс для ввода сырых iptables команд.
  *
  */
 public final class ExpertService {
+    private static final Logger logger = LoggerFactory.getLogger(ExpertService.class);
     private ExpertService() {
     }
 
@@ -24,7 +27,7 @@ public final class ExpertService {
      */
     public static String enterRawNFTCommand(final CommandExecutor commandExecutor, final String... command) throws IOException, ExecutionException, InterruptedException {
         commandExecutor.execute(command);
-        System.out.println(StringUtill.fromListToStr(commandExecutor.getLastInputText()));
+        logger.info(StringUtill.fromListToStr(commandExecutor.getLastInputText()));
         return StringUtill.fromListToStr(commandExecutor.getLastInputText());
     }
 }

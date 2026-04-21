@@ -5,6 +5,9 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import ru.selezneva.iptables.Controller.CommandExecutor;
 import ru.selezneva.iptables.Controller.LinuxCommandExecutor;
 import ru.selezneva.iptables.Controller.Operations.enums.CommandName;
@@ -20,6 +23,7 @@ import ru.selezneva.iptables.Model.criteria.RuleCriteriaModel;
  * Парсит существующие цепочки.
  */
 public class ChainsParser implements Parser {
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     private final int extraSpacesAfterPolicy = 5;
     private final int extraSpacesToRule = 9;
@@ -63,7 +67,7 @@ public class ChainsParser implements Parser {
                         }
                         chains.add(c);
                     } catch (IllegalArgumentException e) {
-                        System.out.println(e.getMessage());
+                       logger.error(e.getMessage());
                         Chain c = new Chain(rawChains.get(i + 1), ParametersVerdict.NO, tableName);
                         if (arg.length != 0) {
                             parseRules(rawChains.subList(i + extraSpacesToRule, rawChains.size() - 1), c);
@@ -72,7 +76,6 @@ public class ChainsParser implements Parser {
                     }
                 }
             }
-            System.out.println(sb);
 
         } catch (IOException e) {
             throw new RuntimeException(e.getMessage());
@@ -110,7 +113,7 @@ public class ChainsParser implements Parser {
             String s = subList.get(index);
             return s;
         } catch (Exception e) {
-            System.out.println("getFromSubLis ERROR");
+            logger.error("getFromSubLis ERROR");
             return "";
         }
     }

@@ -2,6 +2,9 @@ package ru.selezneva.iptables.Model.criteria.criteriaWithParameter;
 
 import java.util.EnumMap;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import ru.selezneva.iptables.Controller.Operations.enums.ParametersRule;
 import ru.selezneva.iptables.Model.Criteria;
 
@@ -10,6 +13,7 @@ import ru.selezneva.iptables.Model.Criteria;
  * Класс, хранящий параметры цепочки со значениями.
  */
 public class RuleCriteriaParameter extends Criteria {
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     /**
      * .
@@ -24,7 +28,7 @@ public class RuleCriteriaParameter extends Criteria {
         try {
             this.getParamerers().put(criteria, value);
         } catch (NullPointerException e) {
-            System.out.println("RuleCriteriaAddParamFail");
+           logger.error("RuleCriteriaAddParamFail");
         }
     }
 

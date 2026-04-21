@@ -2,6 +2,9 @@ package ru.selezneva.iptables.Model.criteria.criteriaWithParameter;
 
 import java.util.EnumMap;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import ru.selezneva.iptables.Controller.Operations.enums.ParametersCommon;
 import ru.selezneva.iptables.Model.Criteria;
 import ru.selezneva.iptables.Model.ModelString;
@@ -10,6 +13,7 @@ import ru.selezneva.iptables.Model.ModelString;
  * Класс, хранящий общие параметры со значениями.
  */
 public class CommonCriteriaParameter extends Criteria {
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
     /**
      * .
      */
@@ -24,7 +28,7 @@ public class CommonCriteriaParameter extends Criteria {
         try {
             this.getParamerers().put(criteria, value);
         } catch (NullPointerException e) {
-            System.out.println("CommonCriteriAddParamFail");
+            logger.error("CommonCriteriAddParamFail");
         }
     }
 

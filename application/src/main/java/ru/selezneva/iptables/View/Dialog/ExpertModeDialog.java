@@ -19,6 +19,9 @@ import java.awt.event.KeyEvent;
 import java.io.IOException;
 import java.util.concurrent.ExecutionException;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import ru.selezneva.iptables.Controller.ExpertMode.ExpertService;
 import ru.selezneva.iptables.Controller.LinuxCommandExecutor;
 import ru.selezneva.iptables.View.Design.DesignComponentsFactory;
@@ -30,6 +33,7 @@ import ru.selezneva.iptables.View.KeyListen;
  * Диалог окна эксперта
  */
 public class ExpertModeDialog extends BaseDialog {
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     private final JTextArea console = new JTextArea("Поле для ввода сырых команд", 10, 30);
     private final JButton yes = DesignComponentsFactory.createDesignedButton("применить", ButtonTypes.ENTER);
@@ -91,7 +95,7 @@ public class ExpertModeDialog extends BaseDialog {
             JOptionPane.showMessageDialog(this, "ОК!", "Успешно введена команда!", JOptionPane.INFORMATION_MESSAGE);
         } catch (IOException | ExecutionException | InterruptedException ex) {
             JOptionPane.showMessageDialog(this, "Ошибка при вводе команды iptables!", "Ошибка!", JOptionPane.ERROR_MESSAGE);
-            System.out.println(ex.getMessage());
+            logger.error(ex.getMessage());
         }
     }
 

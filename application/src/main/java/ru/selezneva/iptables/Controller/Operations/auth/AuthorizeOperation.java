@@ -1,5 +1,8 @@
 package ru.selezneva.iptables.Controller.Operations.auth;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import ru.selezneva.iptables.Controller.LinuxCommandExecutor;
 import ru.selezneva.iptables.Controller.Parsing.InterfacesParcer;
 import ru.selezneva.iptables.Model.Root;
@@ -10,6 +13,7 @@ import java.io.IOException;
  * Операция авторизации.
  */
 public class AuthorizeOperation implements Authorization {
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
     /**
      * .
      */
@@ -30,6 +34,6 @@ public class AuthorizeOperation implements Authorization {
         root.setAuthorized(AuthorizeStatus.NON_AUTHORIZED);
         InterfacesParcer interfacesParcer = new InterfacesParcer();
         interfacesParcer.parse();
-        System.out.println("авторизация : " + commandExecutor.execute(root.getPassword()));
+        logger.info("авторизация : " + commandExecutor.execute(root.getPassword()));
     }
 }

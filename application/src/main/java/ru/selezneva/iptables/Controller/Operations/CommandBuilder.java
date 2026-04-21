@@ -71,7 +71,7 @@ public final class CommandBuilder {
                 endRuleDefinition.append(p.getKey().getCriterion() + p.getValue());
             }
         }
-        System.out.println(String.valueOf(endRuleDefinition));
+        //System.out.println(String.valueOf(endRuleDefinition));
         return String.valueOf(endRuleDefinition);
     }
 
