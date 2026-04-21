@@ -1,6 +1,6 @@
 package ru.selezneva.iptables.Controller.ExpertMode;
 
-import ru.selezneva.iptables.Controller.LinuxCommandExecutor;
+import ru.selezneva.iptables.Controller.CommandExecutor;
 import ru.selezneva.iptables.View.utill.StringUtill;
 
 import java.io.IOException;
@@ -13,20 +13,18 @@ import java.util.concurrent.ExecutionException;
  */
 public final class ExpertService {
     private ExpertService() {
-
     }
 
     /**
      * Ввод  iptables команды.
      *
-     * @param command
+     * @param commandExecutor кто введет команду
+     * @param command команда в виде массива строк
      * @return вывод введенной команды
      */
-    public static String enterRawNFTCommand(final String... command) throws IOException, ExecutionException, InterruptedException {
-        LinuxCommandExecutor linuxCommandExecutor = LinuxCommandExecutor.getInstance();
-        linuxCommandExecutor.execute(command);
-        System.out.println("1 " + linuxCommandExecutor.getLastInputText().toString());
-        System.out.println("2 " + StringUtill.fromListToStr(linuxCommandExecutor.getLastInputText()));
-        return StringUtill.fromListToStr(linuxCommandExecutor.getLastInputText());
+    public static String enterRawNFTCommand(final CommandExecutor commandExecutor, final String... command) throws IOException, ExecutionException, InterruptedException {
+        commandExecutor.execute(command);
+        System.out.println(StringUtill.fromListToStr(commandExecutor.getLastInputText()));
+        return StringUtill.fromListToStr(commandExecutor.getLastInputText());
     }
 }

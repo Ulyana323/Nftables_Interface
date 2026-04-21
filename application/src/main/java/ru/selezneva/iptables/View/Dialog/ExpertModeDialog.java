@@ -20,6 +20,7 @@ import java.io.IOException;
 import java.util.concurrent.ExecutionException;
 
 import ru.selezneva.iptables.Controller.ExpertMode.ExpertService;
+import ru.selezneva.iptables.Controller.LinuxCommandExecutor;
 import ru.selezneva.iptables.View.Design.DesignComponentsFactory;
 import ru.selezneva.iptables.View.Design.enums.ButtonTypes;
 import ru.selezneva.iptables.View.Design.enums.Colors;
@@ -81,7 +82,7 @@ public class ExpertModeDialog extends BaseDialog {
     private void enterCommand() {
         try {
             String[] outputText = console.getText().split(" ");
-            String answ = ExpertService.enterRawNFTCommand(outputText);
+            String answ = ExpertService.enterRawNFTCommand(LinuxCommandExecutor.getInstance(), outputText);
             if (!console.getText().contains("iptables")) {
                 JOptionPane.showMessageDialog(this, "Это не команда iptables!", "Ошибка!", JOptionPane.ERROR_MESSAGE);
                 return;
