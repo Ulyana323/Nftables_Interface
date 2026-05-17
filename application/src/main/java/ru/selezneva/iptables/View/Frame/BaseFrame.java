@@ -13,7 +13,7 @@ public abstract class BaseFrame extends JFrame {
      */
     public BaseFrame(final String title) {
         super(title);
-        ImageIcon imageIcon = new ImageIcon("D:\\JAVA\\nftables_interface\\application\\src\\main\\resources\\icon.png");
+        ImageIcon imageIcon = new ImageIcon(ClassLoader.getSystemResource("linux_netfilter-logo-120x120.jpg"));
         setDefaultLookAndFeelDecorated(true);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setIconImage(imageIcon.getImage());

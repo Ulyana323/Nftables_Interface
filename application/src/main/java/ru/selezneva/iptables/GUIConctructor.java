@@ -17,9 +17,9 @@ public class GUIConctructor implements Runnable {
     public void run() {
         try {
             Font defaultFont = new Font(Font.MONOSPACED, Font.BOLD, 15);
-            ImageIcon imageIcon = new ImageIcon("D:\\JAVA\\nftables_interface\\application\\src\\main\\resources\\icon.png");
+            ImageIcon imageIcon = new ImageIcon(ClassLoader.getSystemResource("linux_netfilter-logo-120x120.jpg"));
             CommonGUIDesign.setCommonFont(defaultFont);
-            // CommonGUIDesign.setOptionPaneIcon(imageIcon);
+            //CommonGUIDesign.setOptionPaneIcon(imageIcon);
             new MainFrame();
         } catch (Exception e) {
             throw new RuntimeException(e);

@@ -2,8 +2,7 @@ package ru.selezneva.iptables.View.Design;
 
 import java.awt.Font;
 
-import javax.swing.UIDefaults;
-import javax.swing.UIManager;
+import javax.swing.*;
 
 import java.util.Enumeration;
 
@@ -15,13 +14,13 @@ public final class CommonGUIDesign {
     private CommonGUIDesign() {
 
     }
-    //    public static void setOptionPaneIcon(ImageIcon icon) {
-//
-//        UIManager.put("OptionPane.informationIcon", icon);
-//        UIManager.put("OptionPane.warningIcon", icon);
-//        UIManager.put("OptionPane.errorIcon", icon);
-//        UIManager.put("OptionPane.questionIcon", icon);
-//    }
+        public static void setOptionPaneIcon(ImageIcon icon) {
+
+        UIManager.put("OptionPane.informationIcon", icon);
+        UIManager.put("OptionPane.warningIcon", icon);
+        UIManager.put("OptionPane.errorIcon", icon);
+        UIManager.put("OptionPane.questionIcon", icon);
+    }
 
     /**
      * Установка общего шрифта для приложения.
